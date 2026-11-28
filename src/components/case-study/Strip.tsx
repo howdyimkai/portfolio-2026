@@ -67,7 +67,7 @@ export default function Strip({
             {it.href && (
               <p className="mt-1.5 text-center font-mono text-[12px] leading-[1.5]">
                 <a href={it.href} target="_blank" rel="noopener noreferrer" className="sf-link press-scale inline-block text-ink-primary">
-                  {it.hrefLabel ?? 'Watch on YouTube'} <span aria-hidden="true">↗</span>
+                  {it.hrefLabel ?? 'Watch on YouTube'} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>

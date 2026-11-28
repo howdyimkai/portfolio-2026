@@ -31,8 +31,7 @@ export default function LinkTile({ item, link, eager }: { item: Item; link: NonN
             <span className="pl-name">
               {item.name}
               <span className="pl-arrow" aria-hidden>
-                {' '}
-                ↗
+                {' \u2197\uFE0E'}
               </span>
             </span>
             <span className="pl-meta">

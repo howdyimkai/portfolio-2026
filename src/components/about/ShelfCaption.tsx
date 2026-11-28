@@ -73,7 +73,7 @@ export default function ShelfCaption({
               <div className="flex items-center gap-3">
                 {c.cta && (
                   <a href={c.cta.href} target="_blank" rel="noopener noreferrer" className="about-link font-mono text-xs">
-                    {c.cta.label} <span aria-hidden="true">↗</span>
+                    {c.cta.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
                   </a>
                 )}
                 <div className="ml-auto flex items-center gap-1">

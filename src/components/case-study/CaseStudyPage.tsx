@@ -416,7 +416,7 @@ function VisualBlock({ v, eager = false }: { v: Visual; eager?: boolean }) {
 export function VisualLink({ link, cta }: { link: NonNullable<Visual['link']>; cta?: boolean }) {
   return (
     <a href={link.href} target="_blank" rel="noopener noreferrer" className={cta ? 'cs-cta' : 'sf-link press-scale text-ink-primary'}>
-      {link.label} <span aria-hidden="true" className={cta ? 'cs-cta-arrow' : undefined}>↗</span>
+      {link.label} <span aria-hidden="true" className={cta ? 'cs-cta-arrow' : undefined}>{'\u2197\uFE0E'}</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
@@ -500,7 +500,7 @@ function Browsers({ items, aspect, cols }: { items: NonNullable<Visual['browsers
           {it.note && <p className="mt-1.5 font-mono text-[12px] leading-[1.5] text-ink-faint [text-wrap:pretty]">{it.note}</p>}
           {it.link && (
             <a href={it.link.href} target="_blank" rel="noopener noreferrer" className="sf-link press-scale mt-2 inline-block font-mono text-[12px] text-ink-primary">
-              {it.link.label} <span aria-hidden="true">↗</span>
+              {it.link.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
               {/* Every capture's link reads the same, so a screen reader's link list says which one. */}
               <span className="sr-only">: {it.label}</span>
             </a>

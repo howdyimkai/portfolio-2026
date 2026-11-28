@@ -30,7 +30,7 @@ export default function Inline({ text }: { text: string }) {
           {external && (
             <>
               {' '}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">{'\u2197\uFE0E'}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </>
           )}

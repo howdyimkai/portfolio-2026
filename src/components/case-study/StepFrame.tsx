@@ -63,7 +63,7 @@ export default function StepFrame({ flow }: { flow: Flow }) {
         )}
         {flow.link && (
           <a href={flow.link.href} target="_blank" rel="noopener noreferrer" className="cs-cta ml-auto">
-            {flow.link.label} <span aria-hidden="true" className="cs-cta-arrow">↗</span>
+            {flow.link.label} <span aria-hidden="true" className="cs-cta-arrow">{'\u2197\uFE0E'}</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
