@@ -205,12 +205,16 @@ About copy draft lives in the Positioning Brainstorm doc.
   principles frame sits above the shelves.
   Sources: `design-intent/about-shelf/` (Paper exports), WebPs in `public/about/`.
 - **`PlayGrid`** (`src/components/play/`) — `/play`, "Gallery" picked from `/proto/play` on 2026-11-02
-  (decision + rejected options: `design-intent/play-exploration/NOTES.md`). Nine tiles in four rows
+  (decision + rejected options: `design-intent/play-exploration/NOTES.md`). Ten tiles in four rows
   (`items.ts`; copy and media from the sprint folder's `playground/IMPLEMENTATION_Playground.md`),
   raised on the page color and standing on the /works chalkboard's wooden ledge at half height. Loops
   are muted MP4/WebM in `public/play/` that play only on screen and never under reduced motion
   (posters instead); roasts use the case study Toggle's control, opening on after. The title is
-  Kai's hand-drawn line boil, stepped like the hero's and boiling only on hover. No tile links.
+  Kai's hand-drawn line boil, stepped like the hero's and boiling only on hover. Only two tiles link
+  (`LinkTile`, 2026-11-28, replacing the wide Ruler nav): Taiyaki Tastebook and Kitchen timer open the
+  live prototypes on `lab.howdyimkai.com` (the separate `playground` repo and Vercel project) with the
+  /works paint on hover (`works/cover-paint.css`). Their videos are recordings, so redo them if a
+  prototype's look changes.
   Never use the Design Garden Harvest video here (crew faces).
 - **`Footer`** (`src/components/Footer.tsx` + `footer.css`) — every page but `/`: "Chalkboard", picked
   from `/works/proto-footer` on 2026-11-02 (decision + rejected options:

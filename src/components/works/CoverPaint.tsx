@@ -5,8 +5,9 @@
 // sprint's inspiration/Paintloop.mp4, shown through a mask of six hand-drawn strokes. Each stroke is
 // a path drawn on by its dash offset, with its own width and wobble, and a noise filter frays the
 // edges like bristles. A last thin coat fills whatever the strokes missed. Timing is in
-// project-card.css.
+// cover-paint.css. It shows on hover and focus of a.wk-card (/works) and a.pl-link (/play).
 import { useId, type CSSProperties } from 'react'
+import './cover-paint.css'
 
 // [path, width]. Alternating direction, starting and ending well outside the card: a hidden
 // stroke still has an end, and the fray filter would drag it into view.

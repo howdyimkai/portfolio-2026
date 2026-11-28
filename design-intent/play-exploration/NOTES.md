@@ -41,3 +41,22 @@ Approved as shipped: the Claude & Cursor 101 line ("I designed the poster and ho
 workshop with Ashita Achuthan."), the meta description ("Interactions, concept roasts and
 illustrations by Kai Tran."), and "Ruler nav" as the nav tile's name. Media pipeline notes and open
 items: the brief's "Status" section (sprint folder, `playground/IMPLEMENTATION_Playground.md`).
+
+## Prototype link cards — "Paint", decided from /proto/play-links (Kai, 2026-11-28)
+The wide Ruler nav tile is gone. Two normal tiles took its place, so row one is Taiyaki Tastebook,
+Kitchen timer and Lenny's Lightning Round (ten tiles, still four rows). These two are the only tiles
+that link: they open the live prototypes in a new tab.
+- `https://lab.howdyimkai.com/tastebook` and `https://lab.howdyimkai.com/p/kitchen-timer`.
+- Hover and keyboard focus paint the /works blue behind the piece (`CoverPaint`; its CSS now lives
+  in `components/works/cover-paint.css`). The name carries a ↗ that nudges 2px. Press: tile 0.985.
+- **Tastebook:** zoomed in on a phone with a dark outline like Lightning Round's. Square bottom: the
+  frame runs on past the ledge, so it reads as a zoom, not a short phone. The loop is the app's own
+  chef blinking and waving. Tile #f4ece3, 4:5 below 1024px so the subtitle stays readable.
+- **Kitchen timer:** a 10 second run counting down while the tide rises, "Time's up!" and the wave,
+  a half second fade back (about 12s). A framed screen, so the paint has somewhere to show. Tile #dff2ec.
+- **Media** (`public/play/tastebook*`, `timer-run*`): frames captured from the live prototypes on
+  2026-11-28 (the timer with its clock slowed to a quarter). Encode yuv420p, tv range, bt709, H.264
+  level 4.0; full range JPEG colour looked washed out and threw a decode error at phone width.
+  Record again if either prototype's look changes.
+- **Rejected:** Quiet (only the caption said it was a link) and Pill (a resting "try it ↗" button on
+  the art). A still phone screenshot, a phone with rounded bottom corners, and a still timer.

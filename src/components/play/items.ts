@@ -1,14 +1,13 @@
-// The /play lineup (Kai, 2026-11-02): nine tiles in four rows, the last three normals. Copy is Kai's,
-// from the playground brief (Claude-Workspace projects/2026-10-PortfolioSprint/playground/
+// The /play lineup (Kai, 2026-11-02; two prototype links replaced the wide Ruler nav on 2026-11-28):
+// ten tiles in four rows. Copy is Kai's, from the playground brief (Claude-Workspace projects/2026-10-PortfolioSprint/playground/
 // IMPLEMENTATION_Playground.md); decisions in design-intent/play-exploration/NOTES.md. Media lives in
-// public/play/. No tile links anywhere: each one is the whole story.
+// public/play/. Only the two live prototypes link out; every other tile is the whole story.
 
 export type Loop = { src: string; poster: string; w: number; h: number; alt: string }
 export type Still = { src: string; w: number; h: number; alt: string }
 
-// How a piece sits in its tile: flush on the surface (the nav loop, recorded on the page color),
-// full bleed, contained on its own surface (Gengar), or an object with room around it.
-export type Fit = 'flush' | 'bleed' | 'contain' | 'object'
+// How a piece sits in its tile: full bleed, contained on its own surface (Gengar), or an object with room around it.
+export type Fit = 'bleed' | 'contain' | 'object'
 export type Piece =
   | { kind: 'loop'; loop: Loop; fit: Fit }
   | { kind: 'still'; still: Still; fit: Fit }
@@ -24,6 +23,8 @@ export type Item = {
   // The tile's own surface, where the art brings one (Gengar's navy), in place of the tint.
   surface?: string
   line?: string
+  // A tile that opens a live prototype in a new tab, framed as a zoomed in phone or a screen.
+  link?: { href: string; frame: 'phone' | 'screen' }
   piece: Piece
 }
 
@@ -37,15 +38,29 @@ const loop = (name: string, w: number, h: number, alt: string): Loop => ({
 
 export const ITEMS: Item[] = [
   {
-    id: 'ruler',
-    name: 'Ruler nav',
-    type: 'Interaction',
+    id: 'tastebook',
+    name: 'Taiyaki Tastebook',
+    type: 'Prototype',
     year: '2026',
-    wide: true,
+    surface: '#f4ece3',
+    link: { href: 'https://lab.howdyimkai.com/tastebook', frame: 'phone' },
     piece: {
       kind: 'loop',
-      fit: 'flush',
-      loop: loop('ruler', 1200, 222, 'A nav drawn as a ruler. Its tick marks swell toward the cursor, hovered cells light up blue, and a click moves the selected cell.'),
+      fit: 'object',
+      loop: loop('tastebook', 720, 1154, 'Taiyaki Tastebook on a phone. A taiyaki chef blinks and waves above the words "collect recipes, send them to friends".'),
+    },
+  },
+  {
+    id: 'timer',
+    name: 'Kitchen timer',
+    type: 'Prototype',
+    year: '2026',
+    surface: '#dff2ec',
+    link: { href: 'https://lab.howdyimkai.com/p/kitchen-timer', frame: 'screen' },
+    piece: {
+      kind: 'loop',
+      fit: 'object',
+      loop: loop('timer-run', 750, 900, 'A ten second kitchen timer counting down while the tide rises behind a taiyaki chef, ending on "Time\u2019s up!"'),
     },
   },
   {

@@ -1,0 +1,68 @@
+/* Hover and keyboard focus: the cover's background gets painted blue (CoverPaint.tsx). Six uneven
+   strokes; leaving pulls them all off at once. What was tried and rejected is in
+   design-intent/works-layout-exploration/NOTES.md. */
+.wk-paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Each stroke rests thin (ZEBRA of its full width, --sw from CoverPaint.tsx) and clear. */
+.wk-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: calc(var(--sw) * 0.42px);
+  stroke-opacity: 0;
+  transition:
+    stroke-dashoffset 260ms ease-in,
+    stroke-width 200ms ease-in,
+    stroke-opacity 260ms ease-in;
+}
+.wk-coat {
+  opacity: 0;
+  transition: opacity 160ms ease-in;
+}
+/* Enter (Kai): all six pull in at once, thin and fading up, so for a moment the cover is zebra
+   stripes of blue and paper, which swell to their full width while the coat closes the gaps.
+   Everything starts together and overlaps: the swell is one slow-in, slow-out curve across the
+   whole 540ms, so the stripes come from it starting slowly, not from a pause. (Starting the swell
+   after the pull-in, at 220ms, read as two separate moves and stuttered.) */
+@media (hover: hover) and (pointer: fine) {
+  :is(a.wk-card, a.pl-link):hover .wk-stroke {
+    stroke-dashoffset: 0;
+    stroke-width: calc(var(--sw) * 1px);
+    stroke-opacity: 1;
+    transition:
+      stroke-dashoffset 420ms var(--ease-out-strong),
+      stroke-opacity 240ms ease-out,
+      stroke-width 540ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  :is(a.wk-card, a.pl-link):hover .wk-coat {
+    opacity: 1;
+    transition: opacity 300ms ease-in-out 260ms;
+  }
+}
+:is(a.wk-card, a.pl-link):focus-visible .wk-stroke {
+  stroke-dashoffset: 0;
+  stroke-width: calc(var(--sw) * 1px);
+  stroke-opacity: 1;
+  transition:
+    stroke-dashoffset 420ms var(--ease-out-strong),
+    stroke-opacity 240ms ease-out,
+    stroke-width 540ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+:is(a.wk-card, a.pl-link):focus-visible .wk-coat {
+  opacity: 1;
+  transition: opacity 300ms ease-in-out 260ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-stroke,
+  .wk-coat,
+  :is(a.wk-card, a.pl-link):hover .wk-stroke,
+  :is(a.wk-card, a.pl-link):hover .wk-coat,
+  :is(a.wk-card, a.pl-link):focus-visible .wk-stroke,
+  :is(a.wk-card, a.pl-link):focus-visible .wk-coat {
+    transition: none;
+  }
+}
