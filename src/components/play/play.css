@@ -178,9 +178,12 @@
 /* Taiyaki Tastebook: close up on a phone. The tile's content box is what shows above the ledge, and
    the phone is sized from it so the frame runs off the bottom just under "send them to friends". It
    has no bottom edge, so it reads as a zoom, not a short phone. */
-.pl-tile.pl-m-tastebook { place-items: start center; padding: 18px 0 var(--pl-ledge); container-type: size; }
+/* Lenny's Lightning Round uses the same zoom, with its own screen colour behind the status bar. */
+.pl-tile.pl-m-tastebook,
+.pl-tile.pl-m-lenny { place-items: start center; padding: 18px 0 var(--pl-ledge); container-type: size; }
 @media (max-width: 1023px) {
-  .pl-item:not(.pl-wide) .pl-tile.pl-m-tastebook { aspect-ratio: 4 / 5; }
+  .pl-item:not(.pl-wide) .pl-tile.pl-m-tastebook,
+  .pl-item:not(.pl-wide) .pl-tile.pl-m-lenny { aspect-ratio: 4 / 5; }
 }
 .pl-phone {
   display: block;
@@ -213,6 +216,8 @@
   color: #4a3330;
   font: 600 4.3cqw / 1 var(--font-sans, system-ui);
 }
+.pl-m-lenny .pl-phone-screen,
+.pl-m-lenny .pl-status { background: #faf8f5; }
 .pl-island {
   position: absolute;
   left: 50%;

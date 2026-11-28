@@ -38,6 +38,7 @@ export default function LinkTile({ item, link, eager }: { item: Item; link: NonN
               {item.type} · {item.year}
             </span>
           </span>
+          {item.line && <span className="pl-line">{item.line}</span>}
         </span>
         <span className="sr-only">(opens in a new tab)</span>
       </a>

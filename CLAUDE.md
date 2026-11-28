@@ -210,11 +210,13 @@ About copy draft lives in the Positioning Brainstorm doc.
   raised on the page color and standing on the /works chalkboard's wooden ledge at half height. Loops
   are muted MP4/WebM in `public/play/` that play only on screen and never under reduced motion
   (posters instead); roasts use the case study Toggle's control, opening on after. The title is
-  Kai's hand-drawn line boil, stepped like the hero's and boiling only on hover. Only two tiles link
-  (`LinkTile`, 2026-11-28, replacing the wide Ruler nav): Taiyaki Tastebook and Kitchen timer open the
-  live prototypes on `lab.howdyimkai.com` (the separate `playground` repo and Vercel project) with the
-  /works paint on hover (`works/cover-paint.css`). Their videos are recordings, so redo them if a
-  prototype's look changes.
+  Kai's hand-drawn line boil, stepped like the hero's and boiling only on hover. Only three tiles link
+  (`LinkTile`, 2026-11-28): Taiyaki Tastebook and Kitchen timer (which replaced the wide Ruler nav) and
+  Lenny's Lightning Round (a still of its home screen on muted orange) open the live prototypes on `lab.howdyimkai.com` (the separate `playground` repo and Vercel project) with the
+  /works paint on hover (`works/cover-paint.css`). Their videos and the still are captures, so redo
+  them if a prototype's look changes. All three link cards carry a two line blurb (about 85
+  characters) so the first row balances. **Link arrows:** iOS draws a bare U+2197 as a blue emoji, so
+  write it as `{'\u2197\uFE0E'}` anywhere it appears.
   Never use the Design Garden Harvest video here (crew faces).
 - **`Footer`** (`src/components/Footer.tsx` + `footer.css`) — every page but `/`: "Chalkboard", picked
   from `/works/proto-footer` on 2026-11-02 (decision + rejected options:

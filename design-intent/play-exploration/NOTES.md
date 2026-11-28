@@ -60,3 +60,16 @@ that link: they open the live prototypes in a new tab.
   Record again if either prototype's look changes.
 - **Rejected:** Quiet (only the caption said it was a link) and Pill (a resting "try it ↗" button on
   the art). A still phone screenshot, a phone with rounded bottom corners, and a still timer.
+
+### Lenny's Lightning Round joins the link cards (2026-11-28)
+Links to `https://lab.howdyimkai.com/lightning`. The two phones over a campfire are replaced by the
+Tastebook zoom (dark phone, square bottom) on muted orange `#e3a780`, a softer echo of the badge.
+A still, not a video, so the title and "5 real quotes. 5 guesses." always read. `play/lightning-cover.webp`
+(720×1154) is the live home screen captured at a 360×577 viewport so the type is larger; capture it
+again if that screen changes. The tile keeps its type, year and second line.
+Blurbs (Claude drafted, Kai approved 2026-11-28): all three link cards carry a two line blurb so the
+first row balances at 1440. Keep new ones to about 85 characters.
+
+Lenny's game itself lives in the separate `playground` repo (`app/prototypes/lightning-round`, live at
+`lab.howdyimkai.com/lightning` since 2026-11-28); its HOW_IT_WORKS.md holds the quote, title and
+photo record. Still to check for these three cards: Safari and a real phone.

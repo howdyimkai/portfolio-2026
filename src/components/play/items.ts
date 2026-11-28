@@ -1,7 +1,7 @@
 // The /play lineup (Kai, 2026-11-02; two prototype links replaced the wide Ruler nav on 2026-11-28):
 // ten tiles in four rows. Copy is Kai's, from the playground brief (Claude-Workspace projects/2026-10-PortfolioSprint/playground/
 // IMPLEMENTATION_Playground.md); decisions in design-intent/play-exploration/NOTES.md. Media lives in
-// public/play/. Only the two live prototypes link out; every other tile is the whole story.
+// public/play/. Only the three live prototypes link out; every other tile is the whole story.
 
 export type Loop = { src: string; poster: string; w: number; h: number; alt: string }
 export type Still = { src: string; w: number; h: number; alt: string }
@@ -44,6 +44,7 @@ export const ITEMS: Item[] = [
     year: '2026',
     surface: '#f4ece3',
     link: { href: 'https://lab.howdyimkai.com/tastebook', frame: 'phone' },
+    line: 'Family recipes get buried in group chats. Here, each one becomes a card to share.',
     piece: {
       kind: 'loop',
       fit: 'object',
@@ -57,6 +58,7 @@ export const ITEMS: Item[] = [
     year: '2026',
     surface: '#dff2ec',
     link: { href: 'https://lab.howdyimkai.com/p/kitchen-timer', frame: 'screen' },
+    line: "A tide rises as your time runs out. When it reaches Chef Sammy at the top, time's up.",
     piece: {
       kind: 'loop',
       fit: 'object',
@@ -68,11 +70,13 @@ export const ITEMS: Item[] = [
     name: "Lenny's Lightning Round",
     type: 'Replit buildathon',
     year: '2026',
+    surface: '#e3a780',
+    link: { href: 'https://lab.howdyimkai.com/lightning', frame: 'phone' },
     line: "You answer first, then see who said it and why. Now you're comparing instead of nodding.",
     piece: {
       kind: 'still',
-      fit: 'bleed',
-      still: { src: '/play/lennys-lightning-round.webp', w: 1000, h: 1000, alt: "Two phones over a campfire at dusk. One shows the Lenny's Lightning Round badge and \"5 real quotes. 5 guesses.\"; the other shows an Oracle persona card." },
+      fit: 'object',
+      still: { src: '/play/lightning-cover.webp', w: 720, h: 1154, alt: "Lenny's Lightning Round on a phone: an embroidered campfire badge above the words \"5 real quotes. 5 guesses. Can you trust your gut?\"" },
     },
   },
   {
