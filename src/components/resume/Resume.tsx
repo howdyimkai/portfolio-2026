@@ -37,7 +37,7 @@ const EXPERIENCE = [
     bullets: [
       <>Designed and built the sprint app, with pair matching and weekly check-ins, using Claude Code and Supabase. <strong>37 designers</strong> across four crews have gone through it, with about an 80% pair check-in rate, and 29 more are on the waitlist.</>,
       <>
-        As Sprintfolio, ran 250+ sprint teams on Notion, then built a platform with the team that reached $1K MRR in its first month. <strong>One of 35 teams</strong> picked from 57,000 applicants to build in San Francisco with{' '}
+        As Sprintfolio, ran 250+ sprint teams on Notion, then built a platform with the team that reached $1K MRR in its first month. <strong>One of 30</strong> picked from 57,000 applicants to build in San Francisco with{' '}
         <a href="https://buildspace.so/sf1" target="_blank" rel="noopener noreferrer">Buildspace</a>.
       </>,
     ],
@@ -67,7 +67,7 @@ const EXPERIENCE = [
       </>
     ),
     bullets: [
-      <>Led three designers to design self-service onboarding for the dashboard. In testing, setup went from six to eight weeks to <strong>under three minutes</strong>.</>,
+      <>Led three designers to design self-service onboarding that replaced a custom build of four to eight weeks. In testing, educators built a starter dashboard in <strong>under three minutes</strong>.</>,
     ],
   },
   {

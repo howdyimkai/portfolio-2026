@@ -88,7 +88,7 @@ export const designGarden: CaseStudy = {
         {
           kind: 'scene',
           slug: 'San Francisco, summer 2023',
-          text: 'Out of 5,400 projects, [Buildspace](https://buildspace.so/sf1) picked 35 for its first SF class. Sprintfolio was one of them.',
+          text: 'Out of 57,000 applicants, [Buildspace](https://buildspace.so/sf1) picked 30 to build in San Francisco. I was one of them.',
         },
         // artifacts/02-buildspace (Kai, 2026-10-31: after San Francisco, not Miami as the handoff had it).
         {
