@@ -24,7 +24,7 @@ export default function UnlockForm({ next }: { next: string }) {
         autoFocus
         aria-invalid={state.error ? true : undefined}
         aria-describedby={state.error ? 'unlock-error' : undefined}
-        className="h-11 rounded-lg border border-chip-line bg-white px-3 text-[16px] text-ink-primary outline-none transition-[border-color] duration-150 focus:border-accent-washi-blue"
+        className="h-11 rounded-lg border border-chip-line bg-surface px-3 text-[16px] text-ink-primary outline-none transition-[border-color] duration-150 focus:border-accent-washi-blue"
       />
       <p id="unlock-error" role="alert" className="min-h-[1.25rem] text-[13px] text-accent-orange">
         {state.error}
@@ -32,7 +32,7 @@ export default function UnlockForm({ next }: { next: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="press-scale h-11 rounded-lg bg-ink-primary text-[14px] text-white disabled:opacity-60"
+        className="press-scale h-11 rounded-lg bg-ink-primary text-[14px] text-on-ink disabled:opacity-60"
       >
         {pending ? 'Checking…' : 'Come in'}
       </button>

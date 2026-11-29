@@ -74,7 +74,7 @@ function Compare({ name, before, after, eager }: { name: string; before: Still; 
   const [on, setOn] = useState(1)
   return (
     <div className="pl-compare">
-      <div role="group" aria-label={`${name}: show`} className="inline-flex shrink-0 self-center rounded-full border border-hairline bg-white p-0.5">
+      <div role="group" aria-label={`${name}: show`} className="inline-flex shrink-0 self-center rounded-full border border-hairline bg-surface-high p-0.5">
         {['before', 'after'].map((label, i) => (
           <button
             key={label}

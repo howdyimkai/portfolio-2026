@@ -31,7 +31,7 @@ export default function Toggle({ views, aspect, framed }: { views: NonNullable<V
   return (
     <div className="rounded-[14px] bg-tag px-5 pb-5 pt-5 md:px-10 md:pb-10 md:pt-8">
       {views.length > 1 && (
-      <div role="group" aria-label="Show" className="mb-4 inline-flex rounded-full border border-hairline bg-white p-0.5 md:mb-5">
+      <div role="group" aria-label="Show" className="mb-4 inline-flex rounded-full border border-hairline bg-surface-high p-0.5 md:mb-5">
         {views.map((v, i) => (
           <button
             key={v.label}

@@ -20,6 +20,9 @@ const EDGE = 0.09 // how soft the frontier is, in reveal units
 const NOISE = 0.42 // noise share of the reveal order; the rest is distance from the title
 const GRID_SRC = '/textures/grid-paper.webp'
 const GRID_WIDTH = 336 // matches .grid-paper's background-size
+// Dark: the same tile dark.css prints, over the dark page color.
+const DARK_GRID_SRC = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84'><path d='M.5 0V84M17.3 0V84M34.1 0V84M50.9 0V84M67.7 0V84M0 .5H84M0 17.3H84M0 34.1H84M0 50.9H84M0 67.7H84' stroke='#A59169' stroke-opacity='.09' fill='none'/><path d='M0 .5H6M78 .5H84M.5 0V6M.5 78V84' stroke='#A59169' stroke-opacity='.2' fill='none'/></svg>")}`
+const DARK_GRID_WIDTH = 84
 // No JS by then (slow hydration, an error): the CSS fallback has already started fading the paper,
 // so don't cover it again. Once the script is running before then, it stops the fallback and owns
 // the paper, so slow images can't push the reveal past this and lose it (seen on the Vercel preview,
@@ -118,6 +121,7 @@ export default function HomeFog() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    const dark = document.documentElement.dataset.theme === 'dark'
     if (!on || !firstLoad) return
     firstLoad = false
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now() > LATE_MS) {
@@ -134,7 +138,7 @@ export default function HomeFog() {
     let finished = false
     ;(async () => {
       const late = new Promise<null>((r) => setTimeout(() => r(null), WAIT_MS))
-      const [grid] = await Promise.all([Promise.race([loadImage(GRID_SRC), late]), gardenPainted(WAIT_MS)])
+      const [grid] = await Promise.all([Promise.race([loadImage(dark ? DARK_GRID_SRC : GRID_SRC), late]), gardenPainted(WAIT_MS)])
       const canvas = canvasRef.current
       const ctx = canvas?.getContext('2d')
       if (cancelled) return
@@ -192,7 +196,7 @@ export default function HomeFog() {
       }
 
       const pattern = grid ? ctx.createPattern(grid, 'repeat') : null
-      pattern?.setTransform(new DOMMatrix().scale(GRID_WIDTH / grid!.naturalWidth))
+      pattern?.setTransform(new DOMMatrix().scale((dark ? DARK_GRID_WIDTH : GRID_WIDTH) / grid!.naturalWidth))
 
       const draw = (p: number) => {
         // p runs from just before the first cell to just past the last, so the frontier enters and leaves whole.
@@ -210,7 +214,7 @@ export default function HomeFog() {
         ctx.imageSmoothingEnabled = true
         ctx.drawImage(mask, 0, 0, cols * CELL, rows * CELL)
         ctx.globalCompositeOperation = 'source-in'
-        ctx.fillStyle = '#fff'
+        ctx.fillStyle = dark ? '#1C1914' : '#fff'
         ctx.fillRect(0, 0, W, H)
         if (pattern) {
           ctx.globalCompositeOperation = 'source-atop'

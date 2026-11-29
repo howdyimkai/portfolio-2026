@@ -11,6 +11,7 @@ import { usePathname } from 'next/navigation'
 import { NewTabNote, TOYS, newTab } from './ShelfNav'
 import { SOCIALS } from './socials'
 import SoundToggle from '@/components/SoundToggle'
+import ThemeToggle from '@/components/ThemeToggle'
 import { play } from '@/lib/sfx'
 import './phone-menu.css'
 
@@ -30,6 +31,7 @@ export default function PhoneMenu() {
           <Image src="/nav/shelf/wordmark.webp" alt="" width={309} height={130} draggable={false} unoptimized />
         </Link>
         <div className="pm-bar-end">
+          <ThemeToggle className="pm-sound" />
           {/* Sound sits left of the menu, the phone's version of the shelf's chip (Kai, 2026-11-07). */}
           <SoundToggle iconOnly className="pm-sound" />
           <button ref={burger} type="button" className="pm-burger" aria-expanded={open} aria-haspopup="dialog" aria-label="Menu" onClick={() => setOpen(true)}>

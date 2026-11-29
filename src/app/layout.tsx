@@ -4,6 +4,7 @@ import localFont from 'next/font/local'
 import '../styles/globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import AppShell from '@/components/AppShell'
+import { THEME_SCRIPT } from '@/lib/themeScript'
 
 const bricolage = Bricolage_Grotesque({ 
   subsets: ['latin'],
@@ -80,7 +81,11 @@ export default function RootLayout({
 }) {
   return (
     // Font variables live on <html> so the @theme tokens (resolved at :root) can see them.
-    <html lang="en" className={`${bricolage.variable} ${atkinson.variable} ${commitMono.variable} ${inter.variable} antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${atkinson.variable} ${commitMono.variable} ${inter.variable} antialiased`} suppressHydrationWarning>
+      {/* suppressHydrationWarning: the script below sets data-theme before React loads. */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <AppShell>{children}</AppShell>
         {/* Vercel Web Analytics: page views only, no cookies. Only sends on Vercel deployments. */}

@@ -107,7 +107,7 @@ function Column({ id, title, side, tone }: { id: string; title: string; side: Si
         </span>
         <span className="sr-only"> across 3 runs</span>
       </h2>
-      <div className="rounded-[14px] border border-hairline bg-white p-5">
+      <div className="rounded-[14px] border border-hairline bg-surface p-5">
         <p className="mb-3 flex items-center justify-between gap-3 font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted">
           <span>Run 1 of 3</span>
           <span className="sr-only">, </span>

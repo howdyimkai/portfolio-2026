@@ -4,7 +4,7 @@
 // block (the template can't put a quote beside a visual, and the plan says stack rather than add a
 // layout). Stacks vertically under 640px of column width, the gap still between steps 1 and 2.
 
-const CARD = 'rounded-[14px] border border-hairline bg-white p-4 @min-[640px]:flex-1'
+const CARD = 'rounded-[14px] border border-hairline bg-surface p-4 @min-[640px]:flex-1'
 const TITLE = 'font-display text-[17px] font-medium leading-[1.3] text-ink-primary [text-wrap:balance]'
 const STEP = 'font-body text-[14px] uppercase tracking-[0.08em] text-ink-muted mb-1.5'
 

@@ -59,9 +59,18 @@ const GROOVE_OFFSET = 1 // the light lip shifts -x/-y off the tine center
 const VALLEY_WIDTH = 1.6
 const VALLEY_DEPTH = 0.24
 const VALLEY_SOFTNESS = 0.8
-const VALLEY_HALO_COLOR = `rgba(70,55,38,${VALLEY_DEPTH * 0.45})`
-const VALLEY_CORE_COLOR = `rgba(70,55,38,${VALLEY_DEPTH * 0.6})`
-const LIGHT_COLOR = 'rgba(255,248,232,0.21)'
+// Groove colors per theme. A canvas can't read CSS variables, and every chunk is redrawn each frame,
+// so reading the theme at draw time also recolors live grooves the moment it changes. On the umber
+// sand the brown valley vanishes, so it goes near black and the ridge light softens (2026-11-28).
+const groove = (valley: string, light: string) => ({
+  halo: `rgba(${valley},${VALLEY_DEPTH * 0.45})`,
+  core: `rgba(${valley},${VALLEY_DEPTH * 0.6})`,
+  light,
+})
+const GROOVES = {
+  light: groove('70,55,38', 'rgba(255,248,232,0.21)'),
+  dark: { ...groove('0,0,0', 'rgba(255,248,232,0.12)'), halo: `rgba(0,0,0,${VALLEY_DEPTH * 0.9})`, core: `rgba(0,0,0,${VALLEY_DEPTH * 1.3})` },
+}
 const LIGHT_WIDTH = 1.2
 // The rake head flattens a band slightly wider than the tine span as it carves,
 // erasing whatever pattern it crosses (the carve-over moment in the study video).
@@ -90,7 +99,7 @@ const BLOSSOM_ERASE_RADIUS = 34
 // Notes: design-intent/tool-exit-exploration/NOTES.md.
 const QUIET_ZONE_PAD = 32
 // The résumé bookmark (.rb) hangs beside the shelf, so it gets the same room (2026-10-27).
-const QUIET_ZONE_SELECTOR = '.shelf-wordmark, .shelf-cubby, .shelf-broom, .rb, [data-tool-quiet]'
+const QUIET_ZONE_SELECTOR = '.shelf-wordmark, .shelf-cubby, .shelf-broom, .shelf-theme, .rb, [data-tool-quiet]'
 // Principles hint (Kai, 2026-10-24, "Whisper" from /proto/hint): after this long on the
 // page a hint fades in beside the title pointing at the erase reveal, and it leaves for
 // good the first time the eraser touches the title. Since 2026-11-16 it's Kai's drawn
@@ -407,14 +416,15 @@ function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, alpha: number
   // All four tines in one path so the valley is two stroke calls per chunk, not eight.
   const valleys = new Path2D()
   stroke.tines.forEach((tine) => valleys.addPath(tine.valley))
-  ctx.strokeStyle = VALLEY_HALO_COLOR
+  const colors = GROOVES[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light']
+  ctx.strokeStyle = colors.halo
   ctx.lineWidth = VALLEY_WIDTH + VALLEY_SOFTNESS * 2
   ctx.stroke(valleys)
-  ctx.strokeStyle = VALLEY_CORE_COLOR
+  ctx.strokeStyle = colors.core
   ctx.lineWidth = VALLEY_WIDTH
   ctx.stroke(valleys)
 
-  ctx.strokeStyle = LIGHT_COLOR
+  ctx.strokeStyle = colors.light
   ctx.lineWidth = LIGHT_WIDTH
   stroke.tines.forEach((tine) => ctx.stroke(tine.light))
   ctx.restore()
@@ -1311,6 +1321,9 @@ export default function Garden({ layout }: { layout: Layout }) {
             className={`hidden object-cover md:block ${mode === 'bleed' ? '' : 'rounded-[34px]'}`}
           />
 
+          {/* Dark only: multiplies the beige sand down to deep umber, under the grooves (dark.css). */}
+          <div className="garden-umber absolute inset-0 hidden mix-blend-multiply" aria-hidden />
+
           <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
           {/* Grid paper printed over the sand, viewport-fixed so its lines run straight on
@@ -1359,7 +1372,7 @@ export default function Garden({ layout }: { layout: Layout }) {
             >
               {/* A canvas, so the eraser wipes only what it passes over (EraseCanvas). */}
               <div role="img" aria-label={TITLE_ALT} className="absolute inset-0">
-                <EraseCanvas ref={titleCanvasRef} stillSrc={TITLE_STILL_SRC} stripSrc={TITLE_BOIL_SRC} frames={TITLE_BOIL_FRAMES} ink="alpha" boiling={titleBoiling} />
+                <EraseCanvas ref={titleCanvasRef} stillSrc={TITLE_STILL_SRC} stripSrc={TITLE_BOIL_SRC} frames={TITLE_BOIL_FRAMES} ink="alpha" boiling={titleBoiling} className="garden-ink" />
               </div>
             </div>
             {/* Under the title, in the subline's style (mono, ink-primary: 7.7:1 on the sand), a
@@ -1376,7 +1389,7 @@ export default function Garden({ layout }: { layout: Layout }) {
               height={588}
               draggable={false}
               unoptimized
-              className={`pointer-events-none absolute right-full top-[34%] mr-[calc(var(--u)*1)] h-auto w-[calc(var(--u)*13)] min-w-[104px] select-none transition-opacity duration-500 ease-out max-xl:hidden ${
+              className={`garden-ink pointer-events-none absolute right-full top-[34%] mr-[calc(var(--u)*1)] h-auto w-[calc(var(--u)*13)] min-w-[104px] select-none transition-opacity duration-500 ease-out max-xl:hidden ${
                 hintOn ? 'opacity-100' : 'opacity-0'
               }`}
             />
@@ -1415,7 +1428,7 @@ export default function Garden({ layout }: { layout: Layout }) {
             // Phones: 90% of the screen, up to 15% wider than the title like desktop (Kai, 2026-11-02:
             // "delight" fills 97% of its frame and touched the edges at full width), its middle on
             // the title's middle. The column starts at 148px and the title's top is at 184px.
-            className={`absolute aspect-[1440/540] w-[min(90vw,423px)] mt-[calc(36px+min(90vw,368px)*0.2422-min(90vw,423px)*0.1875)] md:mt-0 md:w-[calc(var(--u)*77)] mix-blend-multiply transition-[opacity,transform,filter] motion-reduce:scale-100 motion-reduce:blur-[0px] ${
+            className={`absolute aspect-[1440/540] w-[min(90vw,423px)] mt-[calc(36px+min(90vw,368px)*0.2422-min(90vw,423px)*0.1875)] md:mt-0 md:w-[calc(var(--u)*77)] garden-principle mix-blend-multiply transition-[opacity,transform,filter] motion-reduce:scale-100 motion-reduce:blur-[0px] ${
               sequencePhase === 'principle-in' || sequencePhase === 'principle-hold'
                 ? 'scale-100 opacity-100 blur-[0px] duration-[380ms] ease-[cubic-bezier(0.23,1,0.32,1)]'
                 : `scale-[0.98] opacity-0 duration-[600ms] ease-[cubic-bezier(0.45,0,0.55,1)] ${principleStill ? 'blur-[3px]' : ''}`

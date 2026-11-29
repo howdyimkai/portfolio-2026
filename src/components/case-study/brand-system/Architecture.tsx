@@ -8,7 +8,7 @@
 // output takes a washi blue tint. Side routes are dashed, the checks rail in washi blue.
 
 const EYEBROW = 'font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted'
-const CARD = 'rounded-[14px] border border-hairline bg-white p-4'
+const CARD = 'rounded-[14px] border border-hairline bg-surface p-4'
 const NODE_TITLE = 'font-display text-[16px] font-medium leading-[1.3] text-ink-primary'
 const NODE_DETAIL = 'mt-1 font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]'
 

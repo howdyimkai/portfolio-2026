@@ -107,7 +107,7 @@ export function RodeoSheet({
   }, [open, close, trigger])
 
   return (
-    <div className="rb-root">
+    <div className="rb-root theme-light">
       <div className="rs-scrim" data-open={open ? '' : undefined} onClick={close} aria-hidden="true" />
       <div className="rs-under" data-open={open ? '' : undefined} aria-hidden="true" />
       <div ref={sheet} role="dialog" aria-modal="true" aria-label="My career rodeo" className="rs-sheet" data-open={open ? '' : undefined} inert={!open}>

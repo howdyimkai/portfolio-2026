@@ -8,7 +8,7 @@
 // untested concept (Kai, 2026-11-15).
 
 const LABEL = 'mb-2 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
-const CARD = 'flex flex-1 flex-col rounded-[14px] border border-hairline bg-white p-5 md:p-7'
+const CARD = 'flex flex-1 flex-col rounded-[14px] border border-hairline bg-surface p-5 md:p-7'
 const LINE = 'font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]'
 const MARK = 'rounded-[4px] px-[3px] font-semibold text-ink-primary'
 

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./dark.css";
 
 @theme {
   /* Typography */
@@ -38,6 +39,11 @@
   --color-tag: #E9E1CF;
   --color-placeholder-stripe-a: #E7DDC9;
   --color-placeholder-stripe-b: #DED1B3;
+
+  /* Raised surfaces, and text on an ink fill (2026-11-28, for dark mode). */
+  --color-surface: #FFFFFF;
+  --color-surface-high: #FFFFFF;
+  --color-on-ink: #FFFFFF;
 
   /* Corner radii */
   --radius-plot: 34px;

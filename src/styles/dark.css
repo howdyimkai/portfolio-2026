@@ -1,0 +1,129 @@
+/* Dark theme (2026-11-28, values from the sprint's dark-mode-handoff.md): the same token names
+   with dark values. Every dark override lives in this file. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #1C1914;
+  --color-ink-primary: #F2EBE1;
+  --color-ink-body: #BDB3A1;
+  --color-ink-muted: #AEA491;
+  --color-ink-faint: #A09684;
+  --color-sand-light: #5A5140;
+  --color-sand-dark: #7A6E55;
+  --color-rock-highlight: #A39C8C;
+  --color-rock-mid: #7E7868;
+  --color-rock-shadow: #5A5547;
+  --color-brush-blue-light: #5F7E92;
+  --color-accent-orange: #E07A45;
+  --color-hairline: rgba(242, 235, 225, 0.12);
+  --color-chip-line: rgba(222, 209, 179, 0.45);
+  --color-tag: #332E24;
+  --color-placeholder-stripe-a: #332E24;
+  --color-placeholder-stripe-b: #26221B;
+  --color-surface: #26221B;
+  --color-surface-high: #312C23;
+  --color-on-ink: #1C1914;
+}
+
+/* Things that stay light in dark: paper (the résumé, specimens) and Design Garden's app mockups.
+   Re-declares the light values for everything inside. */
+:root[data-theme='dark'] .theme-light {
+  color-scheme: light;
+  --color-page: #F2EBE1;
+  --color-ink-primary: #3A3226;
+  --color-ink-body: #6B6152;
+  --color-ink-muted: #73695D;
+  --color-ink-faint: #7F725D;
+  --color-sand-light: #DED1B3;
+  --color-sand-dark: #C9B992;
+  --color-rock-highlight: #8F887A;
+  --color-rock-mid: #6F6A5D;
+  --color-rock-shadow: #4C483D;
+  --color-brush-blue-light: #AEC5D4;
+  --color-accent-orange: #C9622F;
+  --color-hairline: rgba(61, 50, 38, 0.12);
+  --color-chip-line: rgba(120, 100, 70, 0.3);
+  --color-tag: #E9E1CF;
+  --color-placeholder-stripe-a: #E7DDC9;
+  --color-placeholder-stripe-b: #DED1B3;
+  --color-surface: #FFFFFF;
+  --color-surface-high: #FFFFFF;
+  --color-on-ink: #FFFFFF;
+  color: var(--color-ink-body);
+}
+
+/* Grid paper: the same rhythm in tan lines (84px tile, 16.8px cells, plus marks at the corners).
+   The homepage's .grid-paper is also printed over its sand. */
+:root[data-theme='dark'] :is(body, .grid-sheet, .grid-paper) {
+  background-color: #1C1914;
+  background-size: 84px 84px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cpath d='M.5 0V84M17.3 0V84M34.1 0V84M50.9 0V84M67.7 0V84M0 .5H84M0 17.3H84M0 34.1H84M0 50.9H84M0 67.7H84' stroke='%23A59169' stroke-opacity='.09' fill='none'/%3E%3Cpath d='M0 .5H6M78 .5H84M.5 0V6M.5 78V84' stroke='%23A59169' stroke-opacity='.2' fill='none'/%3E%3C/svg%3E");
+}
+
+/* Nav ink, read by AppShell and SandboxHome (their rules are !important utilities, so they take
+   variables). The pages ink the wordmark and chips black over light paper; on dark they turn cream.
+   STANDIN until Kai approves the invert on the drawn wordmark. */
+:root, :root .theme-light {
+  --nav-art-filter: brightness(0);
+  --nav-chip-ink: rgb(0 0 0 / 0.85);
+}
+:root[data-theme='dark'] {
+  --nav-art-filter: brightness(0) invert(0.93);
+  --nav-chip-ink: var(--color-ink-primary);
+}
+:root[data-theme='dark'] :is(.pm-bar .pm-mark img, .pm-mark-img) { filter: brightness(0) invert(0.93); }
+
+/* Kai's black handwriting on a dark ground turns cream. STANDIN until Kai approves the invert. */
+:root[data-theme='dark'] .ink-art { filter: invert(0.93); }
+
+/* ── Surfaces and fills that were typed in as white or cream ── */
+:root[data-theme='dark'] :is(.about-panel, .about-caption, .about-caption::before) { background: var(--color-surface); }
+:root[data-theme='dark'] .cs-backdrop { background-color: rgb(28 25 20 / 0.85); }
+:root[data-theme='dark'] .tg-seg[aria-pressed='true'] { color: var(--color-on-ink); }
+:root[data-theme='dark'] .st-dialog { background: var(--color-surface); }
+:root[data-theme='dark'] .sp-btn:not(.sp-btn-primary) { background: var(--color-surface); }
+:root[data-theme='dark'] .sp-btn:not(.sp-btn-primary):hover { background: var(--color-surface-high); }
+:root[data-theme='dark'] .sp-btn-primary:hover,
+:root[data-theme='dark'] .about-cta:hover { background: color-mix(in oklch, var(--color-ink-primary) 88%, black); }
+/* The blue painted panels stay blue, so what's on them keeps the light theme's dark ink. */
+:root[data-theme='dark'] .cs-hero .cs-panel { color-scheme: light; --color-ink-primary: #3A3226; --color-ink-body: #6B6152; --color-ink-muted: #73695D; --color-ink-faint: #7F725D; --color-page: #F2EBE1; --color-surface: #FFFFFF; --color-surface-high: #FFFFFF; --color-on-ink: #FFFFFF; --color-hairline: rgba(61, 50, 38, 0.12); --color-tag: #E9E1CF; }
+/* Specimens set in the Cal Quiz's own dark type, and its art blended onto paper: they sit on paper. */
+:root[data-theme='dark'] .cs-paper { background: #FFFFFF; border-radius: 14px; padding-inline: 16px; }
+/* Cal's cut-out art blends into light paper with multiply, which turns it black on dark. */
+:root[data-theme='dark'] article img.mix-blend-multiply { mix-blend-mode: normal; }
+:root[data-theme='dark'] article .mix-blend-multiply:not(img):not(.st-art) { mix-blend-mode: normal; }
+/* The early sketches are ink drawings: on dark they sit on a sheet of paper. */
+:root[data-theme='dark'] .st-art { mix-blend-mode: normal; background: #FFFFFF; border-radius: 12px; }
+/* The playground title is Kai's lettering too (see .ink-art; STANDIN until approved). */
+:root[data-theme='dark'] .pl-title-art { filter: invert(0.93); }
+
+/* ── Zen garden: umber sand, #54442F (Kai's pick, lightened from #3B2F22). The sand art averages rgb(216 201 181), so
+   multiplying by this lands on it. The grid over the sand and the page behind it print in tan. */
+:root[data-theme='dark'] .garden-umber { display: block; background: rgb(99 86 66); }
+:root[data-theme='dark'] .bleed-shelf :is(.garden-plot .grid-paper) { mix-blend-mode: normal; background-color: transparent; }
+:root[data-theme='dark'] .home-fog-paper { background-color: #1C1914; }
+/* Kai's drawn ink turns cream; the hue turn keeps the blue brush strokes blue. STANDIN until Kai
+   approves the invert (or draws light versions). */
+:root[data-theme='dark'] .garden-ink { filter: invert(1) hue-rotate(180deg) brightness(0.93); }
+/* The principles are dark ink on white, multiplied onto light sand. Inverted they're light ink on
+   black, and screen drops the black. Pure invert(1): any lift would leave a faint box. */
+:root[data-theme='dark'] .garden-principle { mix-blend-mode: screen; }
+:root[data-theme='dark'] .garden-principle > * { filter: invert(1) hue-rotate(180deg) brightness(0.93); }
+/* The rake and eraser's thin wooden handles disappear on umber: a soft cream edge lifts them, in
+   the hand and on the tool rail. The art itself is unchanged. */
+:root[data-theme='dark'] :is(.garden-cursor.h-12, [role='toolbar'] button:is([aria-keyshortcuts='R'], [aria-keyshortcuts='E']) img) {
+  filter: drop-shadow(0 0 1px rgb(242 235 225 / 0.95)) drop-shadow(0 0 2px rgb(242 235 225 / 0.5));
+}
+/* The nav chips' focus ring is the wordmark's maroon, which is lost on dark. */
+:root[data-theme='dark'] :is(.shelf-broom, .shelf-sound, .shelf-theme):focus-visible { outline-color: var(--color-ink-primary); }
+/* The bookmark lives in the light résumé wrapper, but it hangs on the dark page: cream ring. */
+:root[data-theme='dark'] .rb:focus-visible { outline-color: #F2EBE1; }
+/* The mockup's Expand button sits on the dark panel, outside the mockup itself. */
+:root[data-theme='dark'] .ef-toggle[aria-expanded='false'] { color: #BDB3A1; outline-color: #F2EBE1; }
+:root[data-theme='dark'] .ef-toggle[aria-expanded='false']:hover { color: #F2EBE1; }
+
+/* ── Work cards: the light theme's 88% frost reads as a flat light grey on dark. Here the cover is
+   a faint see-through gray, so the grid shows through its blur: quiet over contrast (Kai,
+   2026-11-28, after trying tan). The drop shadow is lost on dark, so the edge is a faint ring. */
+:root[data-theme='dark'] .wk-cover { background-color: rgb(255 255 255 / 0.08); }
+:root[data-theme='dark'] a.wk-card:hover .wk-cover { background-color: rgb(255 255 255 / 0.11); }
+:root[data-theme='dark'] .wk-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09); }

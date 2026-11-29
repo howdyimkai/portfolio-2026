@@ -74,7 +74,7 @@ export default function ResumeBookmark() {
   }, [open, close])
 
   return (
-    <div className="rb-root">
+    <div className="rb-root theme-light">
       {/* STANDIN: the three felt pieces are SVG stand-ins (public/resume-bookmark/*-standin.svg);
           Kai's Paper art drops in 1:1 as 2x WebP, drawn at the 80px maximum width,
           with the tail 40/56 as tall as it is wide. */}

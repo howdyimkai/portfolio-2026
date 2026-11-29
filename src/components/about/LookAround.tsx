@@ -57,7 +57,7 @@ export default function LookAround({ className = '' }: { className?: string }) {
   }, [])
 
   return (
-    <div ref={root} className={`relative ${className}`}>
+    <div ref={root} className={`ink-art relative ${className}`}>
       <Image src={LOOK_ART.src} alt={LOOK_ART.alt} width={LOOK_ART.w} height={LOOK_ART.h} draggable={false} className="block h-auto w-full" />
       {EYES.map((e) => (
         <span

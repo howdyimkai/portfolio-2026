@@ -67,7 +67,7 @@ export default function GardenCompare({ visual }: { visual: Visual }) {
 
   return (
     <div role="group" aria-label={visual.label} className={`${inter.className} rounded-[14px] bg-tag px-3 pb-4 pt-4 md:px-10 md:pb-10 md:pt-8`}>
-      <div role="group" aria-label="Show" className="mb-4 inline-flex rounded-full border border-hairline bg-white p-0.5 md:mb-5">
+      <div role="group" aria-label="Show" className="mb-4 inline-flex rounded-full border border-hairline bg-surface p-0.5 md:mb-5">
         {(['before', 'after'] as const).map((k) => (
           <button key={k} type="button" aria-pressed={on === k} onClick={() => setOn(k)} className="tg-seg press-scale rounded-full px-3.5 py-1.5 font-body text-[14px] leading-none">
             {k === 'before' ? 'Before' : 'After'}
@@ -75,6 +75,7 @@ export default function GardenCompare({ visual }: { visual: Visual }) {
         ))}
       </div>
 
+      <div className="theme-light">
       <ExpandableFrame key={on} size={SIZE} label={on === 'before' ? 'Check in before' : 'Check in after'}>
         {on === 'before' ? (
           <TodayDashboard r={before} />
@@ -84,6 +85,7 @@ export default function GardenCompare({ visual }: { visual: Visual }) {
           </ShowLeadTip.Provider>
         )}
       </ExpandableFrame>
+      </div>
 
       {/* Both captions share one grid cell, so the panel keeps the taller one's height and doesn't
           jump when the switch flips. Only the current one shows. */}
@@ -99,7 +101,7 @@ export default function GardenCompare({ visual }: { visual: Visual }) {
                 aria-pressed={moment === m.key}
                 onClick={() => go(m)}
                 tabIndex={on === 'after' ? 0 : -1}
-                className="tg-seg press-scale inline-flex h-7 shrink-0 items-center gap-1.5 self-start rounded-full border border-hairline bg-white px-3 font-body text-[14px] leading-none md:w-[112px]"
+                className="tg-seg press-scale inline-flex h-7 shrink-0 items-center gap-1.5 self-start rounded-full border border-hairline bg-surface px-3 font-body text-[14px] leading-none md:w-[112px]"
               >
                 <span className="tabular-nums">{i + 1}</span>
                 {m.label}

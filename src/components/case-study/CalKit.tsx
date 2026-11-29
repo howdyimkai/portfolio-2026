@@ -54,7 +54,7 @@ export default function CalKit({ kit }: { kit: Kit }) {
         </ul>
       </div>
 
-      <dl className="border-t border-hairline">
+      <dl className="cs-paper theme-light border-t border-hairline">
         {kit.specimen.map((row, i) => {
           const f = FACE[row.face]
           return (
@@ -96,7 +96,7 @@ export default function CalKit({ kit }: { kit: Kit }) {
         <Head label="Palette" note={kit.paletteNote} />
         <ul className="mt-4 cs-tiles grid gap-2 md:gap-3" style={grid(3, 6)}>
           {kit.palette.map((c) => (
-            <li key={c.name} className="overflow-hidden rounded-[10px] border border-hairline bg-white">
+            <li key={c.name} className="overflow-hidden rounded-[10px] border border-hairline bg-surface">
               <div className="h-14 md:h-16" style={{ backgroundColor: c.hex }} />
               <div className="flex flex-col items-start gap-0.5 px-2.5 py-2">
                 <span className={`${CAPS} text-[14px]`}>{c.name}</span>

@@ -35,7 +35,7 @@ export default function Strip({
   feature?: boolean
   panel?: boolean
 }) {
-  const blend = look === 'art' ? 'mix-blend-multiply' : ''
+  const blend = look === 'art' ? 'st-art mix-blend-multiply' : ''
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(0)
   const show = (i: number) => {
@@ -84,7 +84,7 @@ export default function Strip({
 // The larger view. The caller opens it with showModal(); Escape, a tap anywhere, or the button
 // closes it.
 function Viewer({ dialog, item, aspect, look }: { dialog: RefObject<HTMLDialogElement | null>; item: Item; aspect: string; look: Look }) {
-  const blend = look === 'art' ? 'mix-blend-multiply' : ''
+  const blend = look === 'art' ? 'st-art mix-blend-multiply' : ''
   return (
     <dialog ref={dialog} onClick={() => dialog.current?.close()} aria-label={item.caption} className="st-dialog">
       <figure className="flex flex-col items-center gap-4 px-6 pb-6 pt-14">

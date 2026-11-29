@@ -41,7 +41,7 @@ export default function Handoff() {
 
       <div>
         <p className={LABEL}>The ripple notes, from the prompt</p>
-        <div className="grid grid-cols-1 gap-6 rounded-[14px] border border-hairline bg-white p-5 @min-[640px]:grid-cols-2 @min-[640px]:gap-8 md:p-7">
+        <div className="grid grid-cols-1 gap-6 rounded-[14px] border border-hairline bg-surface p-5 @min-[640px]:grid-cols-2 @min-[640px]:gap-8 md:p-7">
           <div>
             <p className="font-display text-[18px] font-medium leading-[1.3] text-ink-primary">When any dropdown changes</p>
             <ol className="mt-4 flex flex-col gap-2.5">

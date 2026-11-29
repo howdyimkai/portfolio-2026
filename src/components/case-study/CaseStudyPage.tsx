@@ -522,7 +522,7 @@ function Placeholder({ v }: { v: Visual }) {
     return (
       <div data-placeholder={v.label} className={`${slot} relative overflow-hidden ${v.frame === 'browser' ? 'pt-12' : ''}`} style={{ aspectRatio: v.aspect ?? '16 / 10' }}>
         {v.frame === 'browser' && (
-          <span className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-dashed border-chip-line bg-white/70 px-3" aria-hidden="true">
+          <span className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-dashed border-chip-line bg-surface/70 px-3" aria-hidden="true">
             {[0, 1, 2].map((d) => (
               <span key={d} className="size-2 rounded-full bg-chip-line" />
             ))}

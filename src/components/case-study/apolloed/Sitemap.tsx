@@ -148,7 +148,7 @@ function Legend() {
 
 export default function Sitemap() {
   return (
-    <div className="@container rounded-[14px] border border-hairline bg-white p-4 md:p-5">
+    <div className="@container rounded-[14px] border border-hairline bg-surface p-4 md:p-5">
       <Legend />
       <ul className="mt-4 flex flex-col gap-3" aria-label="ApolloEd site map, 2023">
         {/* The data agreement notice, above every page. */}

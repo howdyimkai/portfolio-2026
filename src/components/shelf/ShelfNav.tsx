@@ -6,6 +6,7 @@
 // Coordinates are 1× shelf units (394×104, measured off design-intent/pony-test/
 // Chalk inside shelf@2x.png); .shelf-nav scales the whole drawing by --zoom.
 import SoundToggle from '@/components/SoundToggle'
+import ThemeToggle from '@/components/ThemeToggle'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -222,6 +223,8 @@ export default function ShelfNav({ activeHref, onSelect }: { activeHref?: string
         <Link href="/" className="shelf-wordmark" aria-label="howdy im Kai, home">
           <Image src="/nav/shelf/wordmark.webp" alt="" width={309} height={130} draggable={false} priority unoptimized />
         </Link>
+
+        <ThemeToggle className="shelf-theme" />
 
         {/* Sound sits left of the broom (Kai, 2026-11-07), same chip. */}
         <SoundToggle iconOnly className="shelf-sound" />

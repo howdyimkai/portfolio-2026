@@ -153,6 +153,40 @@ About copy draft lives in the Positioning Brainstorm doc.
   custom ease-out curves, `scale(0.97)` press states, hover gated behind
   `(hover: hover) and (pointer: fine)`, `prefers-reduced-motion` handling.
 
+## Type (2026-11-28)
+
+- Body is **Atkinson Hyperlegible** (`--font-body`, 400 and 700 only, so 500 draws as 400 and 600 as
+  700), 16/26. It replaced CommitMono, which readers found hard to read. **`font-mono` is only for text
+  that reads as code**: inline code, code blocks (including the Lovable prompt), file trees, file output
+  lines and hex values.
+- Nothing reader facing under 14px. Exceptions: Design Garden's app mockups and text inside art.
+- Case studies: reading text, intro line, stat labels and header details 18px; eyebrows, attributions,
+  header labels and stat footnotes 16px. Shelf labels and the résumé ribbon 16px on screen.
+- Older notes below that call UI text "mono" predate this swap.
+
+## Light and dark (2026-11-28)
+
+- Follows the device until the visitor uses `ThemeToggle` (left of the wordmark; in the phone bar left
+  of sound). A choice that matches the device is forgotten. State: `src/lib/theme.ts`;
+  `themeScript.ts` sets `data-theme` in `<head>` before paint.
+- Same token names, dark values. **Every dark override lives in `src/styles/dark.css`.** New chrome uses
+  `bg-surface`, `bg-surface-high` and `text-on-ink`, never `bg-white` or `text-white` on an ink fill.
+- `.theme-light` keeps a subtree light: résumé and career rodeo sheets, Cal type specimens, Design
+  Garden app mockups. Blue painted hero panels keep dark ink. The early Cal sketches sit on white.
+  Nav ink uses `--nav-art-filter` and `--nav-chip-ink` (the shelf overrides are `!important` utilities).
+- Garden: sand is `#54442F` (Kai's pick; the handoff's `#3B2F22` was too dark), made by multiplying the
+  light sand art (`.garden-umber`). Groove colors are `GROOVES` in `SandGarden.tsx`, read at draw time.
+  HomeFog covers with the dark grid paper. The rake and eraser get a cream edge.
+- Work cards in dark: a faint see-through gray cover (8% white, 11% on hover) with a light ring.
+  Kai picked it over a solid tan and over the light frost, which read as flat grey: quiet over contrast.
+- Checks (2026-11-28): text contrast scanned on 10 pages at 390 and 1440; only three labels inside the
+  Design Garden mockup fall short. **Not checked in Safari or on a real phone.** To verify, use a
+  production build (`portfolio-prod` in launch.json): a long-running dev server served stale CSS.
+- **Stand-in:** Kai's drawn ink (wordmark, hero title, psst note, principles, About lettering,
+  playground title) is turned cream with a CSS invert (`.garden-ink` also turns the hue so the blue brush strokes stay blue). Not yet approved as final; drawn light versions would replace it.
+  Never redraw the art.
+- Source plan: the sprint folder's `dark-mode-handoff.md`.
+
 ## Key components
 
 - **`AppShell`** (`src/components/AppShell.tsx`) — route-aware shell used by

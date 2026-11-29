@@ -68,9 +68,9 @@ const SUMMARY =
   'A step-by-step walkthrough of the Tallo brand system setup. It asks whether you use Claude Code or Claude Cowork, how you like Claude to talk to you, and which of eight roles you do: social media, blog and SEO, copywriter, designer, events, developer, not sure, or executive. Each role gets its own brand context file.'
 
 const CHOICE =
-  'press-scale flex min-h-11 w-full items-center rounded-[10px] border border-hairline bg-white px-4 py-2.5 text-left font-body text-[14px] leading-[1.45] text-ink-primary transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-tag/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
+  'press-scale flex min-h-11 w-full items-center rounded-[10px] border border-hairline bg-surface px-4 py-2.5 text-left font-body text-[14px] leading-[1.45] text-ink-primary transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-tag/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
 const ACTION =
-  'press-scale flex min-h-11 w-full items-center justify-center rounded-[10px] bg-ink-primary px-4 py-2.5 font-body text-[14px] text-white transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
+  'press-scale flex min-h-11 w-full items-center justify-center rounded-[10px] bg-ink-primary px-4 py-2.5 font-body text-[14px] text-on-ink transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
 const TEXT_BUTTON =
   'press-scale -mx-1 inline-flex min-h-11 items-center px-1 font-body text-[14px] text-ink-body underline decoration-hairline underline-offset-4 focus-visible:outline-2 focus-visible:outline-accent-washi-blue'
 
@@ -305,7 +305,7 @@ export default function SetupWalkthrough() {
         ref={root}
         aria-label="Interactive demo: brand system setup"
         onKeyDown={onKeyDown}
-        className="sw-card max-w-[640px] rounded-[14px] border border-hairline bg-white p-5 print:hidden md:p-7"
+        className="sw-card max-w-[640px] rounded-[14px] border border-hairline bg-surface p-5 print:hidden md:p-7"
       >
         <div className="flex items-center gap-3" aria-hidden="true">
           <div className="flex flex-1 gap-1">

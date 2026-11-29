@@ -94,7 +94,7 @@ export default function MatchCard({ visual }: { visual: Visual }) {
   return (
     <div className="rounded-[14px] bg-tag px-5 pb-5 pt-6 md:px-10 md:pb-7 md:pt-10" role="group" aria-label={`${visual.label}: a demo designer, ${plants.label.toLowerCase()}, ${plants.count} of 5 plants`}>
       {/* The app's Card: bg-white rounded-xl shadow-sm border-secondary-200 p-6. */}
-      <div className={`${inter.className} mx-auto max-w-[560px] rounded-xl border border-[#DEE2E6] bg-white p-5 text-[#212529] shadow-sm md:p-6`}>
+      <div className={`theme-light ${inter.className} mx-auto max-w-[560px] rounded-xl border border-[#DEE2E6] bg-white p-5 text-[#212529] shadow-sm md:p-6`}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3 md:gap-4">
             <img src={THEM_AVATAR} alt="" width={56} height={56} draggable={false} className="size-12 shrink-0 rounded-full md:size-14" />

@@ -9,7 +9,7 @@ const LABEL = 'font-body text-[14px] font-semibold uppercase tracking-[0.08em] t
 
 export default function FlowQuote() {
   return (
-    <div className="@container flex flex-col gap-8 rounded-[14px] border border-hairline bg-white p-5 md:gap-10 md:p-8">
+    <div className="@container flex flex-col gap-8 rounded-[14px] border border-hairline bg-surface p-5 md:gap-10 md:p-8">
       <figure className="border-l-2 border-ink-primary pl-6">
         <blockquote className="font-display text-[22px] leading-[1.35] text-ink-primary [text-wrap:pretty] md:text-[28px]">
           “This is too easy... I just created a dashboard in three clicks.”
@@ -41,7 +41,7 @@ export default function FlowQuote() {
                   last ? 'border-accent-washi-blue bg-accent-washi-blue/30' : 'border-chip-line'
                 }`}
               >
-                <span className="font-body text-[14px] text-ink-muted">{i + 1}</span>
+                <span className={`font-body text-[14px] ${last ? 'text-ink-primary' : 'text-ink-muted'}`}>{i + 1}</span>
                 <span className="font-body text-[14px] leading-[1.5] text-ink-primary [text-wrap:balance]">{s}</span>
               </li>
             )
