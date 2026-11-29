@@ -6,7 +6,7 @@
 
 const CARD = 'rounded-[14px] border border-hairline bg-white p-4 @min-[640px]:flex-1'
 const TITLE = 'font-display text-[17px] font-medium leading-[1.3] text-ink-primary [text-wrap:balance]'
-const STEP = 'font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted mb-1.5'
+const STEP = 'font-body text-[14px] uppercase tracking-[0.08em] text-ink-muted mb-1.5'
 
 function Arrow() {
   return (
@@ -28,14 +28,14 @@ export default function Stall() {
         {/* The wait: a broken, dashed connector in the flag orange. Read out as part of the list. */}
         <li className="flex items-center justify-center gap-3 py-2 @min-[640px]:w-[120px] @min-[640px]:shrink-0 @min-[640px]:flex-col @min-[640px]:gap-2 @min-[640px]:py-0">
           <span aria-hidden="true" className="h-5 w-0 border-l-[1.5px] border-dashed border-accent-orange @min-[640px]:h-0 @min-[640px]:w-full @min-[640px]:border-l-0 @min-[640px]:border-t-[1.5px]" />
-          <span className="rounded-[4px] bg-accent-orange/18 px-1.5 py-0.5 font-mono text-[12px] font-semibold text-ink-primary">The wait</span>
+          <span className="rounded-[4px] bg-accent-orange/18 px-1.5 py-0.5 font-body text-[14px] font-semibold text-ink-primary">The wait</span>
           <span aria-hidden="true" className="h-5 w-0 border-l-[1.5px] border-dashed border-accent-orange @min-[640px]:h-0 @min-[640px]:w-full @min-[640px]:border-l-0 @min-[640px]:border-t-[1.5px]" />
         </li>
 
         <li className={CARD}>
           <p className={STEP}>Step 2</p>
           <p className={TITLE}>Data agreement</p>
-          <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-body [text-wrap:pretty]">Student records can’t flow until it’s signed.</p>
+          <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-body [text-wrap:pretty]">Student records can’t flow until it’s signed.</p>
         </li>
 
         <li aria-hidden="true" className="flex justify-center py-1 @min-[640px]:items-center @min-[640px]:px-3 @min-[640px]:py-0">

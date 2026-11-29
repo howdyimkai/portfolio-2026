@@ -154,12 +154,12 @@ const calKit: Kit = {
   label: 'Cal Kit',
   intro: 'Every outfit, pose and phrase has a name, so anyone on the team can use Cal without redrawing Cal.',
   personas: [
-    { name: 'The Builder', type: 'Realistic', src: `${K}/p-builder.webp`, alt: 'Cal as the Builder, in a yellow hard hat, flannel and overalls, holding a wrench.' },
-    { name: 'The Researcher', type: 'Investigative', src: `${K}/p-researcher.webp`, alt: 'Cal as the Researcher, in a fedora and trench coat, holding a magnifying glass.' },
-    { name: 'The Creator', type: 'Artistic', src: `${K}/p-creator.webp`, alt: 'Cal as the Creator, in a beret and striped sweater, holding a paintbrush.' },
-    { name: 'The Guide', type: 'Social', src: `${K}/p-guide.webp`, alt: 'Cal as the Guide, in round glasses and a plaid scarf, holding an open book.' },
-    { name: 'The Leader', type: 'Enterprising', src: `${K}/p-leader.webp`, alt: 'Cal as the Leader, in a white shirt and tie, gesturing forward with one hand.' },
-    { name: 'The Organizer', type: 'Conventional', src: `${K}/p-organizer.webp`, alt: 'Cal as the Organizer, in a grey blazer, holding a clipboard and waving.' },
+    { name: 'Builder', type: 'Realistic', src: `${K}/p-builder.webp`, alt: 'Cal as the Builder, in a yellow hard hat, flannel and overalls, holding a wrench.' },
+    { name: 'Researcher', type: 'Investigative', src: `${K}/p-researcher.webp`, alt: 'Cal as the Researcher, in a fedora and trench coat, holding a magnifying glass.' },
+    { name: 'Creator', type: 'Artistic', src: `${K}/p-creator.webp`, alt: 'Cal as the Creator, in a beret and striped sweater, holding a paintbrush.' },
+    { name: 'Guide', type: 'Social', src: `${K}/p-guide.webp`, alt: 'Cal as the Guide, in round glasses and a plaid scarf, holding an open book.' },
+    { name: 'Leader', type: 'Enterprising', src: `${K}/p-leader.webp`, alt: 'Cal as the Leader, in a white shirt and tie, gesturing forward with one hand.' },
+    { name: 'Organizer', type: 'Conventional', src: `${K}/p-organizer.webp`, alt: 'Cal as the Organizer, in a grey blazer, holding a clipboard and waving.' },
   ],
   specimen: [
     { scale: '1.1x', text: 'Welcome, Explorer!', face: 'adamina', note: 'Adamina · headlines' },

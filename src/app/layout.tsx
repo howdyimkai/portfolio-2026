@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
+import { Atkinson_Hyperlegible, Bricolage_Grotesque, Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 import '../styles/globals.css'
 import { Analytics } from '@vercel/analytics/next'
@@ -8,6 +8,16 @@ import AppShell from '@/components/AppShell'
 const bricolage = Bricolage_Grotesque({ 
   subsets: ['latin'],
   variable: '--font-bricolage',
+  display: 'swap',
+})
+
+// Body text (2026-11-28: the mono was hard to read for teachers). No medium weight exists, so 500
+// draws as 400 and 600 as 700. Italic is loaded for the résumé's one note (font-synthesis is off).
+const atkinson = Atkinson_Hyperlegible({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-body-loaded',
   display: 'swap',
 })
 
@@ -29,6 +39,7 @@ const commitMono = localFont({
   ],
   variable: '--font-commit-mono',
   display: 'swap',
+  preload: false, // only code blocks and hex values use it
 })
 
 export const metadata: Metadata = {
@@ -69,7 +80,7 @@ export default function RootLayout({
 }) {
   return (
     // Font variables live on <html> so the @theme tokens (resolved at :root) can see them.
-    <html lang="en" className={`${bricolage.variable} ${commitMono.variable} ${inter.variable} antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${atkinson.variable} ${commitMono.variable} ${inter.variable} antialiased`}>
       <body>
         <AppShell>{children}</AppShell>
         {/* Vercel Web Analytics: page views only, no cookies. Only sends on Vercel deployments. */}

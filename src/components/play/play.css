@@ -6,7 +6,7 @@
   --pl-radius: 22px; /* the selected works cards' radius */
   --pl-gap: 32px;
   --pl-lift: 3px;
-  --pl-cap: 13px;
+  --pl-cap: 14px;
   --pl-ratio: 1.06; /* tile height × column width */
   --pl-pad: 28px;
   container-type: inline-size;
@@ -273,13 +273,13 @@
   color: var(--color-ink-primary);
 }
 .pl-meta {
-  font-family: var(--font-mono);
-  font-size: calc(var(--pl-cap) * 0.88);
+  font-family: var(--font-body);
+  font-size: var(--pl-cap);
   color: var(--color-ink-muted);
 }
 .pl-line {
   max-width: 60ch;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   line-height: 1.6;
   color: var(--color-ink-body);
   text-wrap: pretty;

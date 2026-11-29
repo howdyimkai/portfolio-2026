@@ -6,7 +6,7 @@
 // The frame takes the column's full width so it reads; the notes card goes under it, two columns
 // from 640px of column width.
 
-const LABEL = 'mb-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
+const LABEL = 'mb-2.5 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
 
 const ORDER = [
   ['Preview mode strip dropdown', '0ms'],
@@ -46,8 +46,8 @@ export default function Handoff() {
             <p className="font-display text-[18px] font-medium leading-[1.3] text-ink-primary">When any dropdown changes</p>
             <ol className="mt-4 flex flex-col gap-2.5">
               {ORDER.map(([what, when], i) => (
-                <li key={what} className="flex items-baseline gap-3 font-mono text-[13px] leading-[1.5] text-ink-primary">
-                  <span className="inline-flex size-[22px] shrink-0 translate-y-[-1px] items-center justify-center self-center rounded-full bg-accent-washi-blue/45 text-[11.5px] font-semibold">
+                <li key={what} className="flex items-baseline gap-3 font-body text-[14px] leading-[1.5] text-ink-primary">
+                  <span className="inline-flex size-[22px] shrink-0 translate-y-[-1px] items-center justify-center self-center rounded-full bg-accent-washi-blue/45 text-[14px] font-semibold">
                     {i + 1}
                   </span>
                   <span>
@@ -57,7 +57,7 @@ export default function Handoff() {
               ))}
             </ol>
           </div>
-          <ul className="flex flex-col gap-2.5 border-t border-hairline pt-5 font-mono text-[12.5px] leading-[1.6] text-ink-body [text-wrap:pretty] @min-[640px]:border-l @min-[640px]:border-t-0 @min-[640px]:pl-8 @min-[640px]:pt-0">
+          <ul className="flex flex-col gap-2.5 border-t border-hairline pt-5 font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty] @min-[640px]:border-l @min-[640px]:border-t-0 @min-[640px]:pl-8 @min-[640px]:pt-0">
             {RULES.map((r) => (
               <li key={r}>{r}</li>
             ))}

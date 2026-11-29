@@ -85,7 +85,7 @@ export default function ShowdownWipe(_: { visual: Visual }) {
           </svg>
         </div>
       </div>
-      <div className="mx-auto mt-4 flex max-w-[340px] justify-between font-mono text-[12px] leading-[1.5] text-ink-body" aria-hidden="true">
+      <div className="mx-auto mt-4 flex max-w-[340px] justify-between font-body text-[14px] leading-[1.5] text-ink-body" aria-hidden="true">
         <span>Before</span>
         <span>After</span>
       </div>

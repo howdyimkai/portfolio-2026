@@ -82,7 +82,7 @@ export default function FolderTree() {
       </div>
       <pre
         aria-hidden="true"
-        className="overflow-hidden rounded-[12px] border border-hairline bg-tag/55 px-4 py-4 font-mono text-[13px] leading-[1.6] text-ink-primary md:px-6 md:py-5"
+        className="overflow-hidden rounded-[12px] border border-hairline bg-tag/55 px-4 py-4 font-mono text-[14px] leading-[1.6] text-ink-primary md:px-6 md:py-5"
       >
         <code className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-8">
           {ROWS.map(({ lead, under, entry, root }) => (

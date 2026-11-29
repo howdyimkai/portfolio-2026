@@ -12,7 +12,7 @@ export default function Inline({ text }: { text: string }) {
     if (at > last) out.push(text.slice(last, at))
     if (m[1] !== undefined) {
       out.push(
-        <code key={at} className="rounded-[4px] bg-tag px-1.5 py-0.5 font-mono text-[0.9em] text-ink-primary [overflow-wrap:anywhere]">
+        <code key={at} className="rounded-[4px] bg-tag px-1.5 py-0.5 font-mono text-[length:max(14px,0.9em)] text-ink-primary [overflow-wrap:anywhere]">
           {m[1]}
         </code>,
       )

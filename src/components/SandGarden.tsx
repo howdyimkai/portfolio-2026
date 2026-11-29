@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import EraseCanvas, { loadImage, type EraseHandle } from './EraseCanvas'
 import { play, playBlossom, sandVoice, type SandVoice } from '@/lib/sfx'
 
@@ -112,6 +113,10 @@ const TITLE_LOCATION_PHONE = 'Remote or Austin, Texas.'
 // Under the title: "Plant, rake, ship." always shows; the halfway line swaps in while erasing (it renders with
 // InfinityTrace before "infinity"). The first "psst, try the eraser" text hint was removed 2026-11-16.
 const TAGLINE = 'Plant, rake, ship.'
+// Joins the tagline once the first erase has revealed a principle, for visitors who want all five at
+// once: it goes to the "how I work" board on /about (Kai, 2026-11-28, from reviewer feedback).
+const PRINCIPLES_LINK = 'See how I work'
+const PRINCIPLES_HREF = '/about#how-i-work'
 // Where the drawn psst note doesn't fit (under 1280px), this line under the title says it instead (Kai, 2026-11-16).
 const ERASE_PROMPT = 'try to erase above'
 // Single-key tool shortcuts. Pressing the held tool's key puts it down, like clicking it.
@@ -259,7 +264,7 @@ const PRINCIPLE_IDLE_MS = 2500
 function InfinityTrace() {
   const d = 'M12 6C9.5 2.2 3 2.2 3 6s6.5 3.8 9 0 9-3.8 9 0-6.5 3.8-9 0Z'
   return (
-    <svg aria-hidden viewBox="0 0 24 12" className="inline-block h-[10px] w-[20px] -translate-y-px align-middle">
+    <svg aria-hidden viewBox="0 0 24 12" className="inline-block h-[12px] w-[24px] -translate-y-px align-middle">
       <path d={d} pathLength={100} fill="none" stroke="currentColor" strokeWidth={1.4} opacity={0.3} />
       <path d={d} pathLength={100} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" className="infinity-trace" />
     </svg>
@@ -479,6 +484,7 @@ export default function Garden({ layout }: { layout: Layout }) {
     setHintOn(false)
   }, [])
   const [keepGoing, setKeepGoing] = useState(false)
+  const [hasRevealed, setHasRevealed] = useState(false)
   const keepGoingShownRef = useRef(false)
 
   // Title boil (see BOIL_* above). Tracked apart from hoveringRef, which only follows
@@ -618,6 +624,7 @@ export default function Garden({ layout }: { layout: Layout }) {
     sequenceActiveRef.current = true
     keepGoingShownRef.current = true
     setKeepGoing(false)
+    setHasRevealed(true)
     if (titleElRef.current) {
       titleElRef.current.style.opacity = '0'
       titleElRef.current.style.filter = 'blur(3px)'
@@ -954,7 +961,8 @@ export default function Garden({ layout }: { layout: Layout }) {
   const inQuietZone = (x: number, y: number) => {
     for (const el of document.querySelectorAll(QUIET_ZONE_SELECTOR)) {
       const r = el.getBoundingClientRect()
-      if (x >= r.left - QUIET_ZONE_PAD && x <= r.right + QUIET_ZONE_PAD && y >= r.top - QUIET_ZONE_PAD && y <= r.bottom + QUIET_ZONE_PAD) return true
+      const pad = el.getAttribute('data-tool-quiet') === 'tight' ? 0 : QUIET_ZONE_PAD
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return true
     }
     return false
   }
@@ -1314,7 +1322,7 @@ export default function Garden({ layout }: { layout: Layout }) {
         {mode === 'tray' && (
           <div className={`pointer-events-none absolute left-1/2 z-10 aspect-[900/436] w-[90%] max-w-[368px] -translate-x-1/2 md:hidden ${D.mobileTitle}`}>
             <TitleArt boiling={titleBoiling} />
-            <p className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap font-mono text-[18px] font-bold text-ink-primary">
+            <p className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap font-body text-[18px] font-bold text-ink-primary">
               {TITLE_SUBLINE_PHONE}
               <span className="block text-center text-[15px] font-medium">{TITLE_LOCATION_PHONE}</span>
             </p>
@@ -1334,7 +1342,7 @@ export default function Garden({ layout }: { layout: Layout }) {
             {/* Above the title in mono bold, 20% up from 13px (Kai, 2026-10-29), a step up to 18px
                 on 2026-11-16 for legibility on the sand. Below 1280 the location goes on a second, lighter
                 line: one long line is wider than a phone, and from 768 to 1279 the moss covers its start. */}
-            <p className="mb-3 text-center font-mono text-[18px] font-bold text-ink-primary">
+            <p className="mb-3 text-center font-body text-[18px] font-bold text-ink-primary">
               <span className="xl:hidden">
                 {TITLE_SUBLINE_PHONE}
                 <span className="block text-[15px] font-medium">{TITLE_LOCATION_PHONE}</span>
@@ -1355,7 +1363,7 @@ export default function Garden({ layout }: { layout: Layout }) {
               </div>
             </div>
             {/* Under the title, in the subline's style (mono, ink-primary: 7.7:1 on the sand), a
-                step up to 14px with medium weight. "Plant, rake, ship." stays; the halfway line
+                step up to 16px. "Plant, rake, ship." stays; the halfway line
                 swaps in while erasing. */}
             {/* Kai's drawn psst note, its arrow aimed at the title from the left. Fades in after
                 HINT_DELAY_MS, gone for good once the eraser touches the title. From 1280px only for
@@ -1372,10 +1380,23 @@ export default function Garden({ layout }: { layout: Layout }) {
                 hintOn ? 'opacity-100' : 'opacity-0'
               }`}
             />
-            <p className="absolute left-1/2 top-full mt-4 -translate-x-1/2 whitespace-nowrap font-mono text-[14px] font-medium text-ink-primary">
+            <p className="absolute left-1/2 top-full mt-4 -translate-x-1/2 whitespace-nowrap font-body text-[16px] font-medium text-ink-primary">
               {keepGoing ? (
                 <>
                   keep going, try an <InfinityTrace /> infinity pattern
+                </>
+              ) : hasRevealed ? (
+                <>
+                  {TAGLINE}{' '}
+                  {/* The caption's layer ignores the pointer, so the link opts back in. A held tool goes
+                      quiet right on it, with no wider margin: that would cover the title it erases. */}
+                  <Link
+                    href={PRINCIPLES_HREF}
+                    data-tool-quiet="tight"
+                    className="pointer-events-auto -my-2.5 inline-block cursor-pointer py-2.5 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation]"
+                  >
+                    {PRINCIPLES_LINK}
+                  </Link>
                 </>
               ) : (
                 <>
@@ -1465,7 +1486,7 @@ export default function Garden({ layout }: { layout: Layout }) {
               type="button"
               onClick={() => pickTool(t.key)}
               aria-pressed={tool === t.key}
-              className={`tool-card press-scale flex w-32 flex-col items-center gap-4 overflow-hidden rounded-2xl border border-hairline bg-page px-4 pt-5 font-mono text-xs text-ink-body md:w-[140px] md:gap-3 md:pt-4 ${
+              className={`tool-card press-scale flex w-32 flex-col items-center gap-4 overflow-hidden rounded-2xl border border-hairline bg-page px-4 pt-5 font-body text-[14px] text-ink-body md:w-[140px] md:gap-3 md:pt-4 ${
                 tool === t.key ? 'is-selected' : ''
               }`}
             >
@@ -1532,7 +1553,7 @@ function ToolRail({
           onClick={() => onPick(t.key)}
           aria-pressed={tool === t.key}
           aria-keyshortcuts={SHORTCUT[t.key].toUpperCase()}
-          className={`press-scale flex w-[76px] flex-col items-center gap-1.5 rounded-2xl px-2 pb-2 pt-2.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-body transition-[background-color,box-shadow] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation] ${
+          className={`press-scale flex w-[76px] flex-col items-center gap-1.5 rounded-2xl px-0.5 pb-2 pt-2.5 font-body text-[14px] uppercase md:w-[104px] text-ink-body transition-[background-color,box-shadow] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation] ${
             tool === t.key
               ? 'bg-sand-light/70 shadow-[inset_0_0_0_1px_var(--color-accent-washi-blue)]'
               : 'hover:bg-sand-light/40'
@@ -1543,7 +1564,7 @@ function ToolRail({
           </span>
           <span className="flex items-center gap-1">
             {SHORT_LABEL[t.key]}
-            <kbd className="hidden rounded border border-hairline px-1 font-mono text-[9px] leading-[14px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:inline">
+            <kbd className="hidden rounded border border-hairline px-1 font-body text-[14px] leading-[18px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:inline">
               {SHORTCUT[t.key]}
             </kbd>
           </span>
@@ -1573,10 +1594,10 @@ function ToolRail({
               aria-label="Drop the tool"
               aria-keyshortcuts="Escape"
               // Inset focus ring: the folding wrapper clips anything drawn outside the button.
-              className="press-scale flex h-11 w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted transition-[background-color,color] duration-150 ease-out hover:bg-sand-light/40 hover:text-ink-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation]"
+              className="press-scale flex min-h-11 w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl text-center font-body text-[14px] uppercase leading-[1.3] md:w-[104px] text-ink-muted transition-[background-color,color] duration-150 ease-out hover:bg-sand-light/40 hover:text-ink-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation]"
             >
               drop tool
-              <kbd className="hidden rounded border border-hairline px-1 font-mono text-[9px] leading-[14px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:block">
+              <kbd className="hidden rounded border border-hairline px-1 font-body text-[14px] leading-[18px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:block">
                 esc
               </kbd>
             </button>

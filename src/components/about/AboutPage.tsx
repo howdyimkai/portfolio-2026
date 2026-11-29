@@ -17,7 +17,9 @@ import './about.css'
 // The five principles, chalked on the birch frame. Real text, sized to the frame with container units.
 function PrinciplesFrame({ className = '' }: { className?: string }) {
   return (
-    <div className={`about-frame relative ${className}`}>
+    // #how-i-work: the homepage's "See how I work" lands here. Phones scroll to it, clear of the bar;
+    // on desktop the large margin keeps the page at the top, where the board already shows.
+    <div id="how-i-work" className={`about-frame relative scroll-mt-20 lg:scroll-mt-[320px] ${className}`}>
       <Image src="/about/frame.webp" alt="" width={722} height={923} draggable={false} />
       <div className="about-chalk">
         <h2>how I work</h2>
@@ -61,7 +63,7 @@ export default function AboutPage() {
             <Image src={NAME_ART.src} alt={NAME_ART.alt} width={NAME_ART.w} height={NAME_ART.h} draggable={false} className="-mb-2 h-auto w-full max-w-[340px] lg:max-w-none" />
             <p className="font-display text-[26px] leading-[1.15] tracking-[-0.015em] text-ink-primary [text-wrap:balance] lg:text-[32px]">{HERO}</p>
           </div>
-          <div className="flex flex-col gap-[1.6em] font-mono text-[13px] leading-[1.6] text-ink-primary [text-wrap:pretty]">
+          <div className="flex flex-col gap-[1.6em] font-body text-[14px] leading-[1.6] text-ink-primary [text-wrap:pretty]">
             {BIO.map((p) => (
               <p key={p}>{p}</p>
             ))}

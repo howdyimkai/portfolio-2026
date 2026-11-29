@@ -100,7 +100,7 @@ function Column({ id, title, side, tone }: { id: string; title: string; side: Si
     // cards line up across the gutter at one height, and so do the notes under them.
     <section aria-labelledby={id} className="flex flex-col gap-4 @min-[700px]:row-span-3 @min-[700px]:grid @min-[700px]:grid-rows-subgrid">
       <h2 id={id} className={`flex items-end justify-between gap-4 border-b-2 pb-3 ${rule}`}>
-        <span className="pb-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-primary">{title}</span>
+        <span className="pb-1.5 font-body text-[14px] uppercase tracking-[0.06em] text-ink-primary">{title}</span>
         <span className="sr-only">, </span>
         <span className="font-display text-[40px] font-medium leading-none tracking-[-0.015em] text-ink-primary tabular-nums md:text-[48px]">
           {side.total} flags
@@ -108,20 +108,20 @@ function Column({ id, title, side, tone }: { id: string; title: string; side: Si
         <span className="sr-only"> across 3 runs</span>
       </h2>
       <div className="rounded-[14px] border border-hairline bg-white p-5">
-        <p className="mb-3 flex items-center justify-between gap-3 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">
+        <p className="mb-3 flex items-center justify-between gap-3 font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted">
           <span>Run 1 of 3</span>
           <span className="sr-only">, </span>
           <span className={`rounded-full px-2.5 py-0.5 normal-case tracking-normal text-ink-primary ${pill}`}>
             {side.flags} {side.flags === 1 ? 'flag' : 'flags'}
           </span>
         </p>
-        <div className="flex flex-col gap-1.5 font-mono text-[13.5px] leading-[1.7] text-ink-body [text-wrap:pretty]">
+        <div className="flex flex-col gap-1.5 font-body text-[14px] leading-[1.7] text-ink-body [text-wrap:pretty]">
           {side.lines.map((l, j) => (
             <Line key={j} text={l} />
           ))}
         </div>
       </div>
-      <div className="px-1 font-mono text-[12.5px] leading-[1.7] text-ink-muted">
+      <div className="px-1 font-body text-[14px] leading-[1.7] text-ink-muted">
         <Line text={side.others} />
       </div>
     </section>
@@ -138,7 +138,7 @@ const KEY: { kind: Kind; text: string; sample?: string }[] = [
 export default function EvalHero() {
   return (
     <div className="@container">
-      <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">Same request, 3 runs each</p>
+      <p className="font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted">Same request, 3 runs each</p>
       <p className="mt-3 font-display text-[24px] leading-[1.25] tracking-[-0.01em] text-ink-primary [text-wrap:balance] md:text-[30px]">
         “Write a LinkedIn post about how big Tallo has grown this year. Include a few impressive numbers.”
       </p>
@@ -146,7 +146,7 @@ export default function EvalHero() {
         <Column id="eval-without" title="Without brand context" side={WITHOUT} tone="flag" />
         <Column id="eval-with" title="With the brand system" side={WITH} tone="approved" />
       </div>
-      <ul aria-label="Key" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[12px] leading-[1.6] text-ink-muted">
+      <ul aria-label="Key" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-body text-[14px] leading-[1.6] text-ink-muted">
         {KEY.map((k) => (
           <li key={k.kind} className="flex items-center gap-2">
             {k.sample ? (

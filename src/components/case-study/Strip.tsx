@@ -63,16 +63,16 @@ export default function Strip({
                 <span className="sr-only">, enlarge</span>
               </button>
             )}
-            <p className={`mt-2 text-center font-mono text-[12px] leading-[1.5] ${panel ? 'text-ink-primary' : 'text-ink-muted'} [text-wrap:balance]`}>{it.caption}</p>
+            <p className={`mt-2 text-center font-body text-[14px] leading-[1.5] ${panel ? 'text-ink-primary' : 'text-ink-muted'} [text-wrap:balance]`}>{it.caption}</p>
             {it.href && (
-              <p className="mt-1.5 text-center font-mono text-[12px] leading-[1.5]">
+              <p className="mt-1.5 text-center font-body text-[14px] leading-[1.5]">
                 <a href={it.href} target="_blank" rel="noopener noreferrer" className="sf-link press-scale inline-block text-ink-primary">
                   {it.hrefLabel ?? 'Watch on YouTube'} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>
             )}
-            {it.note && <p className={`text-center font-mono text-[12px] leading-[1.5] ${panel ? 'text-ink-body' : 'text-ink-faint'} [text-wrap:balance]`}>{it.note}</p>}
+            {it.note && <p className={`text-center font-body text-[14px] leading-[1.5] ${panel ? 'text-ink-body' : 'text-ink-faint'} [text-wrap:balance]`}>{it.note}</p>}
           </li>
         ))}
       </ol>
@@ -89,9 +89,9 @@ function Viewer({ dialog, item, aspect, look }: { dialog: RefObject<HTMLDialogEl
     <dialog ref={dialog} onClick={() => dialog.current?.close()} aria-label={item.caption} className="st-dialog">
       <figure className="flex flex-col items-center gap-4 px-6 pb-6 pt-14">
         <Piece item={item} aspect={aspect} look={look} className={`max-h-[72dvh] w-auto max-w-full ${blend}`} />
-        <figcaption className="text-center font-mono text-[13px] text-ink-muted">
+        <figcaption className="text-center font-body text-[14px] text-ink-muted">
           {item.caption}
-          {item.note && <span className="block text-[12px] text-ink-faint">{item.note}</span>}
+          {item.note && <span className="block text-[14px] text-ink-faint">{item.note}</span>}
         </figcaption>
       </figure>
       <button type="button" className="st-close press-scale" aria-label="Close">

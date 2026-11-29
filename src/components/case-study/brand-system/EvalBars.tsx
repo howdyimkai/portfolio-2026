@@ -27,7 +27,7 @@ function Bar({ value, bar }: { value: number; bar: string }) {
         style={value === 0 ? undefined : { width: `${value}%` }}
       />
       <span
-        className="absolute top-1/2 -translate-y-1/2 pl-2 font-mono text-[13px] tabular-nums text-ink-primary"
+        className="absolute top-1/2 -translate-y-1/2 pl-2 font-body text-[14px] tabular-nums text-ink-primary"
         style={{ left: value === 0 ? '2px' : `${value}%` }}
       >
         {value}%
@@ -58,7 +58,7 @@ export default function EvalBars() {
               role="row"
               className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-hairline py-4 first:border-t-0 first:pt-0 md:grid-cols-[220px_minmax(0,1fr)] md:items-center"
             >
-              <th role="rowheader" scope="row" className="text-left font-mono text-[13px] font-normal leading-[1.5] text-ink-primary md:row-span-2">
+              <th role="rowheader" scope="row" className="text-left font-body text-[14px] font-normal leading-[1.5] text-ink-primary md:row-span-2">
                 {r.label}
               </th>
               {SERIES.map((s) => (
@@ -69,7 +69,7 @@ export default function EvalBars() {
         </tbody>
       </table>
 
-      <ul aria-hidden="true" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[12px] text-ink-muted">
+      <ul aria-hidden="true" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-body text-[14px] text-ink-muted">
         {SERIES.map((s) => (
           <li key={s.key} className="flex items-center gap-2">
             <span className={`inline-block h-3 w-5 rounded-full ${s.bar}`} />
@@ -77,7 +77,7 @@ export default function EvalBars() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 font-mono text-[12px] leading-[1.6] text-ink-faint">Average reading level: grade 11 without the system, grade 6.5 with it.</p>
+      <p className="mt-3 font-body text-[14px] leading-[1.6] text-ink-faint">Average reading level: grade 11 without the system, grade 6.5 with it.</p>
     </div>
   )
 }

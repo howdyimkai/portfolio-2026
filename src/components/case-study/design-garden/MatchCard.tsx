@@ -186,7 +186,7 @@ export default function MatchCard({ visual }: { visual: Visual }) {
         </div>
       </div>
       {/* The same cue row as the Cal quiz hero's "Tap to try it", gone once the breakdown is open. */}
-      <p className="mt-4 min-h-[18px] font-mono text-[12px] leading-[1.5] text-ink-body md:mt-5" aria-hidden={open}>
+      <p className="mt-4 min-h-[18px] font-body text-[14px] leading-[1.5] text-ink-body md:mt-5" aria-hidden={open}>
         {open ? '' : 'Tap to see the score'}
       </p>
     </div>

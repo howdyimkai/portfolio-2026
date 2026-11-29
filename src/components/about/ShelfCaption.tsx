@@ -59,9 +59,9 @@ export default function ShelfCaption({
             <div key={c.id} className="about-caption-swap flex flex-col gap-3">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.06em] text-ink-muted">{c.category}</p>
+                  <p className="font-body text-[14px] tracking-[0.06em] text-ink-muted">{c.category}</p>
                   <h2 className="font-display text-[22px] leading-tight tracking-[-0.01em] text-ink-primary [text-wrap:balance]">{c.title}</h2>
-                  <p className="mt-0.5 text-xs text-ink-muted">
+                  <p className="mt-0.5 text-[14px] text-ink-muted">
                     {c.subtitle} · {c.date}
                   </p>
                 </div>
@@ -69,10 +69,10 @@ export default function ShelfCaption({
                   <Cross />
                 </button>
               </div>
-              <p className="max-w-[56ch] text-[13px] leading-[1.6] text-ink-primary [text-wrap:pretty]">{c.note}</p>
+              <p className="max-w-[56ch] text-[14px] leading-[1.6] text-ink-primary [text-wrap:pretty]">{c.note}</p>
               <div className="flex items-center gap-3">
                 {c.cta && (
-                  <a href={c.cta.href} target="_blank" rel="noopener noreferrer" className="about-link font-mono text-xs">
+                  <a href={c.cta.href} target="_blank" rel="noopener noreferrer" className="about-link font-body text-[14px]">
                     {c.cta.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
                   </a>
                 )}
@@ -80,7 +80,7 @@ export default function ShelfCaption({
                   <button className="about-icon-btn" onClick={() => step(-1)} aria-label="Previous object">
                     ←
                   </button>
-                  <span className="font-mono text-[11px] tabular-nums text-ink-muted">
+                  <span className="font-body text-[14px] tabular-nums text-ink-muted">
                     {i + 1}/{ORDER.length}
                   </span>
                   <button className="about-icon-btn" onClick={() => step(1)} aria-label="Next object">

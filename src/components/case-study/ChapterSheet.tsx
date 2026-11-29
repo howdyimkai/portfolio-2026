@@ -54,7 +54,7 @@ export default function ChapterSheet({ chapters, labels, active }: { chapters: C
         onClick={() => setOpen(true)}
         className="cs-chip"
       >
-        <span className="tabular-nums opacity-60">{labels[i] || '00'}</span>
+        <span className="tabular-nums opacity-75">{labels[i] || '00'}</span>
         <span>{chapters[i].title}</span>
         <svg viewBox="0 0 12 12" aria-hidden="true" className="ml-1 size-3"><path d="M3 7.5L6 4.5L9 7.5" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" /></svg>
         <span className="sr-only">, open chapters</span>

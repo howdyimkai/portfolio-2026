@@ -81,7 +81,7 @@ function Compare({ name, before, after, eager }: { name: string; before: Still; 
             type="button"
             aria-pressed={i === on}
             onClick={() => setOn(i)}
-            className="tg-seg press-scale rounded-full px-3.5 py-1.5 font-mono text-[12px] leading-none"
+            className="tg-seg press-scale rounded-full px-3.5 py-1.5 font-body text-[14px] leading-none"
           >
             {label}
           </button>

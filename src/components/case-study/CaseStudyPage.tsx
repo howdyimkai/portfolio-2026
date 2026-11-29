@@ -25,7 +25,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0')
 // and charts use the full column. Body text is fluid, 16px on phones to 18px on large screens
 // (.cs-body), and the ch cap grows with it, so a line stays ~62 characters at every size.
 const PROSE = 'max-w-[62ch]'
-const BODY = 'cs-body font-mono text-ink-body [text-wrap:pretty]'
+const BODY = 'cs-body font-body text-ink-body [text-wrap:pretty]'
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   const s = useMemo(() => smartQuotes(study), [study])
@@ -75,17 +75,17 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           <div className="cs-backdrop" aria-hidden="true" />
           <header>
             {s.coldOpen && (
-              <p className={`mb-12 ${PROSE} font-mono text-[13px] leading-[1.7] text-ink-muted [text-wrap:pretty]`}>
+              <p className={`mb-12 ${PROSE} font-body text-[18px] leading-[1.7] text-ink-muted [text-wrap:pretty]`}>
                 {s.coldOpen.text}
               </p>
             )}
-            {s.eyebrow && <p className="mb-3 font-mono text-[12px] text-ink-faint">{s.eyebrow}</p>}
+            {s.eyebrow && <p className="mb-3 font-body text-[16px] text-ink-faint">{s.eyebrow}</p>}
             <h1 className="font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.015em] md:text-[68px]">{s.title}</h1>
             <p className="mt-5 max-w-[640px] font-display text-[20px] leading-[1.35] text-ink-body [text-wrap:balance] md:text-[26px]">{s.hook}</p>
-            <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-5 border-t border-hairline pt-6 font-mono text-[13px] leading-[1.6] sm:grid-cols-2">
+            <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-5 border-t border-hairline pt-6 font-body text-[18px] leading-[1.6] sm:grid-cols-2">
               {s.meta.map((m) => (
                 <div key={m.label}>
-                  <dt className="mb-1 text-[12px] text-ink-faint">{m.label}</dt>
+                  <dt className="mb-1 text-[16px] text-ink-faint">{m.label}</dt>
                   <dd className="text-ink-primary [text-wrap:pretty]">{m.value}</dd>
                 </div>
               ))}
@@ -117,7 +117,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
               {/* Chapter number as a quiet label above, so the title alone carries the weight. With a
                   hook, the label takes the short title ("02 THE PROBLEM") and the hook is the h2. */}
               {labels[i] && (
-                <p className={`mb-2 font-mono text-[13px] tabular-nums text-ink-faint ${c.hook ? 'uppercase' : ''}`}>
+                <p className={`mb-2 font-body text-[16px] tabular-nums text-ink-faint ${c.hook ? 'uppercase' : ''}`}>
                   {c.hook ? `${labels[i]} ${c.title}` : labels[i]}
                 </p>
               )}
@@ -136,13 +136,13 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           <nav aria-label="More work" className="mt-[77px] flex justify-center gap-2 border-t border-hairline pt-6 lg:hidden">
             <Link
               href="/"
-              className="press-scale inline-flex min-h-11 items-center px-3 font-mono text-[13px] text-ink-primary underline decoration-hairline underline-offset-4"
+              className="press-scale inline-flex min-h-11 items-center px-3 font-body text-[14px] text-ink-primary underline decoration-hairline underline-offset-4"
             >
               Back to Home
             </Link>
             <Link
               href="/works"
-              className="press-scale inline-flex min-h-11 items-center px-3 font-mono text-[13px] text-ink-primary underline decoration-hairline underline-offset-4"
+              className="press-scale inline-flex min-h-11 items-center px-3 font-body text-[14px] text-ink-primary underline decoration-hairline underline-offset-4"
             >
               Back to More Work
             </Link>
@@ -181,20 +181,20 @@ function StatStrip({ stats, link }: { stats: CaseStudy['stats']; link?: CaseStud
                 className={`block font-display text-[30px] font-semibold leading-[1.05] tracking-[-0.01em] text-ink-primary sm:text-[32px] sm:leading-none md:text-[40px] lg:text-[52px] ${st.value.length <= 12 ? 'whitespace-nowrap' : ''}`}
               >
                 {st.value}
-                {st.note && <span className="ml-1 align-top font-mono text-[13px] font-normal text-ink-faint">{mark(st)}</span>}
+                {st.note && <span className="ml-1 align-top font-body text-[18px] font-normal text-ink-faint">{mark(st)}</span>}
               </span>
-              <span className="block font-mono text-[13px] leading-[1.5] text-ink-body [text-wrap:pretty] sm:mx-auto sm:text-[12px] sm:mt-3 sm:max-w-[26ch] sm:[text-wrap:balance] md:text-[13px]">{st.label}</span>
+              <span className="block font-body text-[18px] leading-[1.5] text-ink-body [text-wrap:pretty] sm:mx-auto sm:mt-3 sm:max-w-[26ch] sm:[text-wrap:balance]">{st.label}</span>
             </dd>
           </div>
         ))}
       </dl>
       {notes.map((st) => (
-        <p key={st.label} className={`mt-4 ${PROSE} font-mono text-[12px] leading-[1.6] text-ink-faint`}>
+        <p key={st.label} className={`mt-4 ${PROSE} font-body text-[16px] leading-[1.6] text-ink-faint [text-wrap:pretty]`}>
           {mark(st)} {st.note}
         </p>
       ))}
       {link && (
-        <p className="mt-4 font-mono text-[13px] leading-[1.5]">
+        <p className="mt-4 font-body text-[18px] leading-[1.5]">
           <VisualLink link={link} />
         </p>
       )}
@@ -216,14 +216,14 @@ function BlockView({ b }: { b: Block }) {
         <pre
           tabIndex={0}
           aria-label={b.lang ? `${b.lang} excerpt` : 'Code excerpt'}
-          className="max-w-[62ch] overflow-x-auto rounded-[12px] border border-hairline bg-tag/55 p-4 font-mono text-[13px] leading-[1.6] text-ink-primary"
+          className="max-w-[62ch] overflow-x-auto rounded-[12px] border border-hairline bg-tag/55 p-4 font-mono text-[14px] leading-[1.6] text-ink-primary"
         >
           <code>{b.text}</code>
         </pre>
       )
     case 'owned':
       return (
-        <ol className={`${PROSE} cs-body flex flex-col gap-4 font-mono text-ink-body`}>
+        <ol className={`${PROSE} cs-body flex flex-col gap-4 font-body text-ink-body`}>
           {b.items.map((item, i) => (
             <li key={i} className="flex gap-4">
               <span className="tabular-nums text-ink-faint">{num(i)}</span>
@@ -235,7 +235,7 @@ function BlockView({ b }: { b: Block }) {
     case 'scene':
       return (
         <div className={PROSE}>
-          <h3 className="font-mono! text-[13px] font-normal text-ink-primary">{b.slug}</h3>
+          <h3 className="font-body! text-[14px] font-normal text-ink-primary">{b.slug}</h3>
           <p className={`mt-2 ${BODY}`}>
             <Inline text={b.text} />
           </p>
@@ -249,7 +249,7 @@ function BlockView({ b }: { b: Block }) {
         <div className="mt-2 flex flex-col gap-8 md:gap-10">
           <div className="max-w-[600px]">
             {/* The same uppercase label the device and browser rows use ("SHIPPED, IN TALLO"). */}
-            {b.label && <p className="mb-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{b.label}</p>}
+            {b.label && <p className="mb-2.5 font-body text-[16px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{b.label}</p>}
             <blockquote className="border-l-2 border-ink-primary pl-6 font-display text-[20px] leading-[1.4] text-ink-primary [text-wrap:pretty] md:text-[22px]">
               {b.text}
             </blockquote>
@@ -264,7 +264,7 @@ function BlockView({ b }: { b: Block }) {
             “{b.text}”
           </blockquote>
           {b.cite && (
-            <figcaption className="mt-2 font-mono text-[12px] text-ink-faint">
+            <figcaption className="mt-2 font-body text-[16px] text-ink-faint">
               <Inline text={b.cite} />
             </figcaption>
           )}
@@ -273,7 +273,7 @@ function BlockView({ b }: { b: Block }) {
     case 'callout':
       return (
         <p className="my-2 border-y border-hairline py-7 font-display text-[23px] leading-[1.3] tracking-[-0.005em] text-ink-primary [text-wrap:balance] md:py-8 md:text-[30px]">
-          {b.label && <span className="mb-2 block font-mono text-[12px] text-ink-faint">{b.label}</span>}
+          {b.label && <span className="mb-2 block font-body text-[16px] text-ink-faint">{b.label}</span>}
           {b.text}
         </p>
       )
@@ -285,7 +285,7 @@ function BlockView({ b }: { b: Block }) {
               <li key={i} className="grid grid-cols-1 gap-3 rounded-[14px] bg-tag/55 p-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:items-center sm:gap-7 sm:p-5">
                 {/* On phones the pose sits above the rule, so the text keeps the card's full width. */}
                 {r.pose ? <img loading="lazy" src={r.pose.src} alt={r.pose.alt} draggable={false} className={`${CAL} ml-0 sm:mx-auto`} style={{ aspectRatio: CAL_ASPECT }} /> : <span />}
-                <p className={`${PROSE} cs-body font-mono text-ink-body [text-wrap:pretty]`}>
+                <p className={`${PROSE} cs-body font-body text-ink-body [text-wrap:pretty]`}>
                   <span className="block font-semibold text-ink-primary">{r.title}</span>
                   <span className="mt-1 block">{r.text}</span>
                 </p>
@@ -294,7 +294,7 @@ function BlockView({ b }: { b: Block }) {
           </ul>
         )
       return (
-        <ul className={`${PROSE} cs-body flex flex-col gap-5 font-mono text-ink-body [text-wrap:pretty]`}>
+        <ul className={`${PROSE} cs-body flex flex-col gap-5 font-body text-ink-body [text-wrap:pretty]`}>
           {b.items.map((r, i) => (
             <li key={i} className="border-l border-hairline pl-5">
               <span className="block font-semibold text-ink-primary">{r.title}</span>
@@ -309,7 +309,7 @@ function BlockView({ b }: { b: Block }) {
           {b.items.map((item, i) => (
             <li key={i} className="flex flex-col gap-4">
               <VisualBlock v={{ aspect: '1 / 1', ...item.visual }} />
-              <p className="font-mono text-[14px] leading-[1.5] text-ink-primary [text-wrap:pretty]">{item.text}</p>
+              <p className="font-body text-[14px] leading-[1.5] text-ink-primary [text-wrap:pretty]">{item.text}</p>
             </li>
           ))}
         </ul>
@@ -321,7 +321,7 @@ function BlockView({ b }: { b: Block }) {
             <li key={i}>
               <figure>
                 <blockquote className="font-display text-[19px] leading-[1.4] text-ink-primary [text-wrap:pretty] md:text-[20px]">“{q.text}”</blockquote>
-                {q.cite && <figcaption className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-faint">{q.cite}</figcaption>}
+                {q.cite && <figcaption className="mt-2 font-body text-[16px] leading-[1.5] text-ink-faint">{q.cite}</figcaption>}
               </figure>
             </li>
           ))}
@@ -329,7 +329,7 @@ function BlockView({ b }: { b: Block }) {
       )
     case 'link':
       return (
-        <p className="font-mono text-[13px] leading-[1.5]">
+        <p className="font-body text-[14px] leading-[1.5]">
           <VisualLink link={b} />
         </p>
       )
@@ -402,11 +402,11 @@ function VisualBlock({ v, eager = false }: { v: Visual; eager?: boolean }) {
         <Placeholder v={v} />
       )}
       {v.link && !v.video && (
-        <div className="mt-4 font-mono text-[12px] leading-[1.5] md:mt-5">
+        <div className="mt-4 font-body text-[14px] leading-[1.5] md:mt-5">
           <VisualLink link={v.link} />
         </div>
       )}
-      {v.caption && <figcaption className="mt-4 font-mono text-[12px] leading-[1.6] text-ink-faint"><Inline text={v.caption} /></figcaption>}
+      {v.caption && <figcaption className="mt-4 font-body text-[14px] leading-[1.6] text-ink-faint"><Inline text={v.caption} /></figcaption>}
     </figure>
   )
 }
@@ -416,7 +416,10 @@ function VisualBlock({ v, eager = false }: { v: Visual; eager?: boolean }) {
 export function VisualLink({ link, cta }: { link: NonNullable<Visual['link']>; cta?: boolean }) {
   return (
     <a href={link.href} target="_blank" rel="noopener noreferrer" className={cta ? 'cs-cta' : 'sf-link press-scale text-ink-primary'}>
-      {link.label} <span aria-hidden="true" className={cta ? 'cs-cta-arrow' : undefined}>{'\u2197\uFE0E'}</span>
+      {/* A text link keeps its arrow with the last word, so it never wraps alone on a phone. */}
+      {link.label}
+      {cta ? ' ' : '\u00A0'}
+      <span aria-hidden="true" className={cta ? 'cs-cta-arrow' : undefined}>{'\u2197\uFE0E'}</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
@@ -436,7 +439,7 @@ function Pair({ items }: { items: NonNullable<Visual['pair']> }) {
     >
       {items.map((it) => (
         <li key={it.src} className="min-w-0">
-          <p className="mb-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{it.label}</p>
+          <p className="mb-2.5 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{it.label}</p>
           {it.mobile ? (
             <picture>
               <source media="(max-width: 1023px)" srcSet={it.mobile.src} />
@@ -461,7 +464,7 @@ function Pair({ items }: { items: NonNullable<Visual['pair']> }) {
               style={{ aspectRatio: `${it.width} / ${it.height}` }}
             />
           )}
-          {it.credit && <p className="mt-2.5 font-mono text-[12px] leading-[1.5] text-ink-faint [text-wrap:pretty]">{it.credit}</p>}
+          {it.credit && <p className="mt-2.5 font-body text-[14px] leading-[1.5] text-ink-faint [text-wrap:pretty]">{it.credit}</p>}
         </li>
       ))}
     </ul>
@@ -481,7 +484,7 @@ function Print({ v }: { v: Visual }) {
           <span className="cs-tape" aria-hidden="true" />
         </div>
       </div>
-      {v.caption && <figcaption className="mt-5 font-mono text-[12px] leading-[1.6] text-ink-faint">{v.caption}</figcaption>}
+      {v.caption && <figcaption className="mt-5 font-body text-[14px] leading-[1.6] text-ink-faint">{v.caption}</figcaption>}
     </figure>
   )
 }
@@ -492,14 +495,14 @@ function Browsers({ items, aspect, cols }: { items: NonNullable<Visual['browsers
     <ol className="cs-tiles grid items-start gap-x-5 gap-y-9 md:gap-y-10" style={{ '--cols': cols[0], '--cols-md': cols[1] } as CSSProperties}>
       {items.map((it) => (
         <li key={it.src}>
-          <p className="mb-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{it.label}</p>
+          <p className="mb-2.5 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary">{it.label}</p>
           <BrowserFrame>
             <img src={it.src} alt={it.alt} draggable={false} loading="lazy" className="block w-full" style={{ aspectRatio: aspect }} />
           </BrowserFrame>
-          <p className="mt-3 font-mono text-[13px] leading-[1.55] text-ink-body [text-wrap:pretty]">{it.caption}</p>
-          {it.note && <p className="mt-1.5 font-mono text-[12px] leading-[1.5] text-ink-faint [text-wrap:pretty]">{it.note}</p>}
+          <p className="mt-3 font-body text-[14px] leading-[1.55] text-ink-body [text-wrap:pretty]">{it.caption}</p>
+          {it.note && <p className="mt-1.5 font-body text-[14px] leading-[1.5] text-ink-faint [text-wrap:pretty]">{it.note}</p>}
           {it.link && (
-            <a href={it.link.href} target="_blank" rel="noopener noreferrer" className="sf-link press-scale mt-2 inline-block font-mono text-[12px] text-ink-primary">
+            <a href={it.link.href} target="_blank" rel="noopener noreferrer" className="sf-link press-scale mt-2 inline-block font-body text-[14px] text-ink-primary">
               {it.link.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
               {/* Every capture's link reads the same, so a screen reader's link list says which one. */}
               <span className="sr-only">: {it.label}</span>
@@ -514,7 +517,7 @@ function Browsers({ items, aspect, cols }: { items: NonNullable<Visual['browsers
 // A visual that isn't made yet, shaped roughly like the planned one. data-placeholder carries the
 // label, so every slot left on a page can be found with [data-placeholder].
 function Placeholder({ v }: { v: Visual }) {
-  const slot = 'cs-placeholder flex items-center justify-center rounded-[14px] border border-dashed border-chip-line p-4 text-center font-mono text-[12px] leading-[1.6] text-ink-muted'
+  const slot = 'cs-placeholder flex items-center justify-center rounded-[14px] border border-dashed border-chip-line p-4 text-center font-body text-[14px] leading-[1.6] text-ink-muted'
   if (!v.tiles) {
     return (
       <div data-placeholder={v.label} className={`${slot} relative overflow-hidden ${v.frame === 'browser' ? 'pt-12' : ''}`} style={{ aspectRatio: v.aspect ?? '16 / 10' }}>
@@ -532,7 +535,7 @@ function Placeholder({ v }: { v: Visual }) {
   const [base, md] = v.cols ?? [v.tiles.length, v.tiles.length]
   return (
     <div data-placeholder={v.label}>
-      <p className="mb-3 font-mono text-[12px] leading-[1.6] text-ink-muted">visual: {v.label}</p>
+      <p className="mb-3 font-body text-[14px] leading-[1.6] text-ink-muted">visual: {v.label}</p>
       <div className="cs-tiles grid items-start gap-3 md:gap-4" style={{ '--cols': base, '--cols-md': md } as CSSProperties}>
         {v.tiles.map((t, i) => (
           <div key={i} className={slot} style={{ aspectRatio: t.aspect }}>
@@ -553,7 +556,7 @@ function Funnel({ steps, caption }: { steps: { label: string; share: number; val
         {steps.map((st) => (
           <li key={st.label}>
             <div className="flex items-baseline justify-between gap-4">
-              <span className="font-mono text-[13px] leading-[1.4] text-ink-body">{st.label}</span>
+              <span className="font-body text-[14px] leading-[1.5] text-ink-body">{st.label}</span>
               <span className="font-display text-[20px] font-semibold leading-none tabular-nums text-ink-primary md:text-[24px]">
                 {st.value ?? `${st.share}%`}
               </span>
@@ -565,7 +568,7 @@ function Funnel({ steps, caption }: { steps: { label: string; share: number; val
           </li>
         ))}
       </ol>
-      {caption && <figcaption className="mt-5 font-mono text-[12px] leading-[1.6] text-ink-faint">{caption}</figcaption>}
+      {caption && <figcaption className="mt-5 font-body text-[14px] leading-[1.6] text-ink-faint">{caption}</figcaption>}
     </figure>
   )
 }

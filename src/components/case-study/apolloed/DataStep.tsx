@@ -7,9 +7,9 @@
 // dialog's "aggregated sample data from public records found on Third Street School": it was an
 // untested concept (Kai, 2026-11-15).
 
-const LABEL = 'mb-2 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
+const LABEL = 'mb-2 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
 const CARD = 'flex flex-1 flex-col rounded-[14px] border border-hairline bg-white p-5 md:p-7'
-const LINE = 'font-mono text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]'
+const LINE = 'font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]'
 const MARK = 'rounded-[4px] px-[3px] font-semibold text-ink-primary'
 
 export default function DataStep() {
@@ -34,7 +34,7 @@ export default function DataStep() {
             <p className={`mt-3 ${LINE}`}>
               In the meantime, explore our dashboard with <mark className={`${MARK} bg-accent-washi-blue/30`}>sample data</mark>.
             </p>
-            <p className="mt-5 font-mono text-[12px] leading-[1.5] text-ink-faint">
+            <p className="mt-5 font-body text-[14px] leading-[1.5] text-ink-faint">
               Let’s try it <span aria-hidden="true">·</span> <span className="sr-only">or</span> No thanks, skip to a blank dashboard
             </p>
           </div>

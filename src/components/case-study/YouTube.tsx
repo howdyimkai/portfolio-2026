@@ -50,7 +50,7 @@ export default function YouTube({
             <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
           </svg>
         </span>
-        <span aria-hidden="true" className="kit-play-chip absolute inset-x-0 bottom-4 mx-auto w-max rounded-full bg-[#211e1a]/80 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-white">
+        <span aria-hidden="true" className="kit-play-chip absolute inset-x-0 bottom-4 mx-auto w-max rounded-full bg-[#211e1a]/80 whitespace-nowrap px-2.5 py-1 font-body text-[14px] text-white">
           {chip}
         </span>
         <span className="sr-only">Play: {title}</span>
@@ -68,7 +68,7 @@ export default function YouTube({
               />
             )}
           </div>
-          <figcaption className="text-center font-mono text-[13px] text-ink-muted">{title}</figcaption>
+          <figcaption className="text-center font-body text-[14px] text-ink-muted">{title}</figcaption>
         </figure>
         <button type="button" className="st-close press-scale" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

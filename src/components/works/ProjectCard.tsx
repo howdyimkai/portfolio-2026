@@ -147,7 +147,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               <img src="/garden/tool-blossom.webp" alt="" draggable={false} className="wk-blossom wk-blossom-b" />
             </>
           ) : (
-            <div className="wk-window-empty flex items-center justify-center font-mono text-[12px] text-ink-faint">{!p.href && 'coming soon'}</div>
+            <div className="wk-window-empty flex items-center justify-center font-body text-[14px] text-ink-faint">{!p.href && 'coming soon'}</div>
           )}
         </div>
         {p.cover?.guest && <img src={p.cover.guest} alt="" loading="lazy" draggable={false} className="wk-guest" />}
@@ -157,7 +157,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       <div className="wk-board wk-chalkboard">
         {/* What it is, then my part in it. Each half stays whole; when both don't fit on a phone,
             the role and year drop to their own line. */}
-        <div className="wk-chalk-ink flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 font-mono text-[13px]">
+        <div className="wk-chalk-ink flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 font-body text-[14px]">
           <span className="whitespace-nowrap">{p.name}</span>
           <span className="whitespace-nowrap opacity-60">{[p.role, p.year].filter(Boolean).join(' · ')}</span>
         </div>
@@ -173,7 +173,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           )}
         </h2>
         {p.href && (
-          <span className="wk-chalk-ink mt-auto flex items-center gap-2 self-start pt-4 font-mono text-[13px]">
+          <span className="wk-chalk-ink mt-auto flex items-center gap-2 self-start pt-4 font-body text-[14px]">
             <span className="wk-link">{p.cta ?? 'read the story'}</span>
             <svg className="wk-arrow" width="16" height="10" viewBox="0 0 22 14" fill="none" aria-hidden="true">
               <path d="M1 7h18M14 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

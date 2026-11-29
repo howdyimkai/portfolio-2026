@@ -10,7 +10,7 @@ export default function WorksPill() {
     <Link
       href="/works"
       data-tool-quiet
-      className="group press-scale absolute bottom-[calc(max(16px,env(safe-area-inset-bottom))+116px)] left-1/2 z-40 flex w-max -translate-x-1/2 items-center gap-2 rounded-full border border-ink-primary/40 bg-page py-2 pl-2.5 pr-4 font-mono text-[14px] font-medium text-ink-primary shadow-[0_1px_2px_rgba(58,50,38,0.1),0_8px_24px_rgba(58,50,38,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary md:bottom-8 md:left-auto md:right-8 md:translate-x-0"
+      className="group press-scale absolute bottom-[calc(max(16px,env(safe-area-inset-bottom))+116px)] left-1/2 z-40 flex w-max -translate-x-1/2 items-center gap-2 rounded-full border border-ink-primary/40 bg-page py-2 pl-2.5 pr-4 font-body text-[14px] font-medium text-ink-primary shadow-[0_1px_2px_rgba(58,50,38,0.1),0_8px_24px_rgba(58,50,38,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary md:bottom-8 md:left-auto md:right-8 md:translate-x-0"
     >
       <Image src="/nav/shelf/cloud.webp" alt="" width={183} height={111} draggable={false} unoptimized className="h-auto w-10" />
       see selected works

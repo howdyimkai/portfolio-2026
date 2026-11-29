@@ -7,10 +7,10 @@
 // Specs takes the chalkboard slate of the chapter frame beside it, the strongest thing on the page;
 // output takes a washi blue tint. Side routes are dashed, the checks rail in washi blue.
 
-const EYEBROW = 'font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted'
+const EYEBROW = 'font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted'
 const CARD = 'rounded-[14px] border border-hairline bg-white p-4'
 const NODE_TITLE = 'font-display text-[16px] font-medium leading-[1.3] text-ink-primary'
-const NODE_DETAIL = 'mt-1 font-mono text-[12.5px] leading-[1.6] text-ink-body [text-wrap:pretty]'
+const NODE_DETAIL = 'mt-1 font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]'
 
 function Arrow({ dir, className = '' }: { dir: 'right' | 'down' | 'left' | 'up'; className?: string }) {
   const rotate = { right: '', down: 'rotate-90', left: 'rotate-180', up: '-rotate-90' }[dir]
@@ -59,8 +59,8 @@ export default function Architecture() {
             <p className={`${EYEBROW} mb-2`}>1 · Specs</p>
             <div className="flex flex-1 flex-col rounded-[14px] bg-[#262626] p-5 text-[rgb(240_236_226/0.9)] [text-shadow:0_0_1px_rgb(240_236_226/0.35)]">
               <p className="font-display text-[26px] font-medium leading-[1.1] tracking-[-0.01em]">Brand specs</p>
-              <p className="mt-2 font-mono text-[12.5px] leading-[1.6] opacity-80">The one source, stored as data.</p>
-              <ul className={`mt-5 flex flex-col gap-1 font-mono text-[12.5px] leading-[1.5] @min-[760px]:mt-auto @min-[760px]:pt-6`}>
+              <p className="mt-2 font-body text-[14px] leading-[1.6] opacity-80">The one source, stored as data.</p>
+              <ul className={`mt-5 flex flex-col gap-1 font-body text-[14px] leading-[1.5] @min-[760px]:mt-auto @min-[760px]:pt-6`}>
                 {SPECS.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -92,7 +92,7 @@ export default function Architecture() {
             <p className={`${EYEBROW} mb-2`}>4 · Team output</p>
             <div className="flex flex-1 flex-col rounded-[14px] border border-accent-washi-blue bg-accent-washi-blue/30 p-5 text-ink-primary">
               <p className="font-display text-[26px] font-medium leading-[1.1] tracking-[-0.01em] [text-wrap:balance]">First drafts on brand</p>
-              <ul className={`mt-5 flex flex-col gap-1 font-mono text-[12.5px] leading-[1.5] @min-[760px]:mt-auto @min-[760px]:pt-6`}>
+              <ul className={`mt-5 flex flex-col gap-1 font-body text-[14px] leading-[1.5] @min-[760px]:mt-auto @min-[760px]:pt-6`}>
                 {OUTPUT.map((o) => (
                   <li key={o}>{o}</li>
                 ))}
@@ -123,7 +123,7 @@ export default function Architecture() {
         </div>
 
         <div
-          className={`flex flex-col gap-2 rounded-[14px] border border-dashed border-accent-washi-blue p-4 font-mono text-[12.5px] leading-[1.5] text-ink-body @min-[760px]:col-span-7 @min-[760px]:row-start-3 @min-[760px]:grid @min-[760px]:grid-cols-[1fr_auto_1fr] @min-[760px]:items-center @min-[760px]:gap-4 @min-[760px]:px-5`}
+          className={`flex flex-col gap-2 rounded-[14px] border border-dashed border-accent-washi-blue p-4 font-body text-[14px] leading-[1.5] text-ink-body @min-[760px]:col-span-7 @min-[760px]:row-start-3 @min-[760px]:grid @min-[760px]:grid-cols-[1fr_auto_1fr] @min-[760px]:items-center @min-[760px]:gap-4 @min-[760px]:px-5`}
         >
           <p className={`order-first font-display text-[16px] font-medium text-ink-primary @min-[760px]:order-none @min-[760px]:col-start-2 @min-[760px]:row-start-1`}>Linter + eval</p>
           <p className={`flex items-center gap-2 @min-[760px]:col-start-1 @min-[760px]:row-start-1`}>

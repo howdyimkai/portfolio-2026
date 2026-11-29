@@ -42,7 +42,7 @@ const TILES = [
   { text: 'Lime on Purple', bg: '#7C3AED', fg: '#B3FF6A', verdict: 'Avoid', note: 'they buzz, keep a gap' },
 ]
 
-const EYEBROW = 'mb-3 font-mono text-[12px] uppercase leading-[1.4] tracking-[0.06em] text-ink-muted'
+const EYEBROW = 'mb-3 font-body text-[14px] uppercase leading-[1.5] tracking-[0.06em] text-ink-muted'
 const EDGE = 'shadow-[inset_0_0_0_1px_rgb(61_50_38/0.12)]'
 const ink = (s: Swatch) => (s.light ? 'text-[#1E0F41]' : 'text-white')
 
@@ -50,7 +50,7 @@ function Label({ s }: { s: Swatch }) {
   return (
     <>
       <span className="font-bold">{s.name}</span>
-      <span>{s.hex}</span>
+      <span className="font-mono">{s.hex}</span>
     </>
   )
 }
@@ -67,12 +67,12 @@ export default function SocialPalette(_: { visual: Visual }) {
             <div key={from.name} className="min-w-0 flex-1">
               <div className={`flex overflow-hidden rounded-[12px] ${EDGE}`}>
                 {[from, to].map((s) => (
-                  <div key={s.name} className={`flex h-32 min-w-0 flex-1 flex-col justify-end p-3 font-mono text-[12px] leading-[1.4] ${ink(s)}`} style={{ backgroundColor: s.hex }}>
+                  <div key={s.name} className={`flex h-32 min-w-0 flex-1 flex-col justify-end p-3 font-body text-[14px] leading-[1.5] ${ink(s)}`} style={{ backgroundColor: s.hex }}>
                     <Label s={s} />
                   </div>
                 ))}
               </div>
-              <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-primary">{delta}</p>
+              <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-primary">{delta}</p>
             </div>
           ))}
         </div>
@@ -83,10 +83,10 @@ export default function SocialPalette(_: { visual: Visual }) {
         <ul className="grid grid-cols-2 gap-x-3 gap-y-5 @min-[640px]:grid-cols-3">
           {PALETTE.map((s) => (
             <li key={s.name} className="min-w-0">
-              <div className={`flex h-[88px] flex-col justify-end rounded-[12px] p-3 font-mono text-[12px] leading-[1.4] ${ink(s)} ${EDGE}`} style={{ backgroundColor: s.hex }}>
+              <div className={`flex h-[88px] flex-col justify-end rounded-[12px] p-3 font-body text-[14px] leading-[1.5] ${ink(s)} ${EDGE}`} style={{ backgroundColor: s.hex }}>
                 <Label s={s} />
               </div>
-              <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-muted">{s.use}</p>
+              <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-muted">{s.use}</p>
             </li>
           ))}
         </ul>
@@ -103,7 +103,7 @@ export default function SocialPalette(_: { visual: Visual }) {
               >
                 {t.text}
               </div>
-              <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-muted">
+              <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-muted">
                 <b className="font-bold text-ink-primary">{t.verdict}:</b> {t.note}
               </p>
             </li>

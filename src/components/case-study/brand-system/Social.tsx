@@ -41,12 +41,12 @@ const BLUR = [1, 2, 4, 8, 16]
 function Chip({ s }: { s: Swatch }) {
   return (
     <div
-      className={`flex aspect-[3/2] min-w-0 flex-1 flex-col justify-end rounded-[12px] p-3 font-mono text-[12px] leading-[1.4] ${s.light ? 'text-[#1E0F41]' : 'text-white'}`}
+      className={`flex aspect-[3/2] min-w-0 flex-1 flex-col justify-end rounded-[12px] p-3 font-body text-[14px] leading-[1.5] ${s.light ? 'text-[#1E0F41]' : 'text-white'}`}
       style={{ backgroundColor: s.hex }}
     >
       <span className="font-semibold">{s.name}</span>
       <span>
-        {s.hex} · {s.layer}
+        <span className="font-mono">{s.hex}</span> · {s.layer}
       </span>
     </div>
   )
@@ -71,7 +71,7 @@ export default function Social() {
       <div className="mt-10 flex flex-col gap-10 @min-[640px]:grid @min-[640px]:grid-cols-2 @min-[640px]:gap-8">
         {GRIDS.map((g) => (
           <section key={g.id} aria-labelledby={`social-${g.id}`} className="min-w-0">
-            <h3 id={`social-${g.id}`} className="mb-3 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted">
+            <h3 id={`social-${g.id}`} className="mb-3 font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted">
               {g.label}
             </h3>
             <div className="relative [mask-image:linear-gradient(to_bottom,black_86%,transparent)] max-w-[606px] overflow-hidden rounded-[12px] border border-hairline">

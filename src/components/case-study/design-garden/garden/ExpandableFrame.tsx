@@ -50,7 +50,7 @@ export default function ExpandableFrame({ size, label, children }: { size: strin
             type="button"
             onClick={() => setBig((b) => !b)}
             aria-expanded={big}
-            className="absolute right-1 top-0 flex h-8 items-center gap-1.5 rounded-md px-2.5 font-mono text-[12px] text-ink-faint transition-colors duration-150 hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-black/40"
+            className="absolute right-1 top-0 flex h-8 items-center gap-1.5 rounded-md px-2.5 font-body text-[14px] text-ink-faint transition-colors duration-150 hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-black/40"
           >
             <span aria-hidden>{big ? '✕' : '⤢'}</span>
             {big ? 'Close' : 'Expand'}

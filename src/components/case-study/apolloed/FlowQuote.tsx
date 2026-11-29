@@ -5,7 +5,7 @@
 // of column width the squares wrap and the steps become a vertical list.
 
 const STEPS = ['Landing page', 'Sign up', 'Pick your role', 'Find your school', 'Data agreement check', 'Your first dashboard']
-const LABEL = 'font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
+const LABEL = 'font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-primary'
 
 export default function FlowQuote() {
   return (
@@ -14,14 +14,14 @@ export default function FlowQuote() {
         <blockquote className="font-display text-[22px] leading-[1.35] text-ink-primary [text-wrap:pretty] md:text-[28px]">
           “This is too easy... I just created a dashboard in three clicks.”
         </blockquote>
-        <figcaption className="mt-2 font-mono text-[12px] text-ink-faint">Executive director of data and technology</figcaption>
+        <figcaption className="mt-2 font-body text-[16px] text-ink-faint">Executive director of data and technology</figcaption>
       </figure>
 
       <p className="sr-only">13 screens before, 6 after.</p>
 
       <div aria-hidden="true">
         <p className={LABEL}>Before: 13 screens</p>
-        <p className="mt-1 font-mono text-[12px] leading-[1.5] text-ink-faint">Signup started on the company site. No progress bar.</p>
+        <p className="mt-1 font-body text-[14px] leading-[1.5] text-ink-faint">Signup started on the company site. No progress bar.</p>
         <ul className="mt-3 flex flex-wrap gap-1.5 @min-[640px]:flex-nowrap">
           {Array.from({ length: 13 }, (_, i) => (
             <li key={i} className="aspect-square w-[34px] rounded-[4px] border border-chip-line @min-[640px]:w-auto @min-[640px]:flex-1" />
@@ -41,8 +41,8 @@ export default function FlowQuote() {
                   last ? 'border-accent-washi-blue bg-accent-washi-blue/30' : 'border-chip-line'
                 }`}
               >
-                <span className="font-mono text-[11px] text-ink-muted">{i + 1}</span>
-                <span className="font-mono text-[12.5px] leading-[1.35] text-ink-primary [text-wrap:balance]">{s}</span>
+                <span className="font-body text-[14px] text-ink-muted">{i + 1}</span>
+                <span className="font-body text-[14px] leading-[1.5] text-ink-primary [text-wrap:balance]">{s}</span>
               </li>
             )
           })}

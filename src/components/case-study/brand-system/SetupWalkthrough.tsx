@@ -68,11 +68,11 @@ const SUMMARY =
   'A step-by-step walkthrough of the Tallo brand system setup. It asks whether you use Claude Code or Claude Cowork, how you like Claude to talk to you, and which of eight roles you do: social media, blog and SEO, copywriter, designer, events, developer, not sure, or executive. Each role gets its own brand context file.'
 
 const CHOICE =
-  'press-scale flex min-h-11 w-full items-center rounded-[10px] border border-hairline bg-white px-4 py-2.5 text-left font-mono text-[13px] leading-[1.45] text-ink-primary transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-tag/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
+  'press-scale flex min-h-11 w-full items-center rounded-[10px] border border-hairline bg-white px-4 py-2.5 text-left font-body text-[14px] leading-[1.45] text-ink-primary transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-tag/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
 const ACTION =
-  'press-scale flex min-h-11 w-full items-center justify-center rounded-[10px] bg-ink-primary px-4 py-2.5 font-mono text-[13px] text-white transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
+  'press-scale flex min-h-11 w-full items-center justify-center rounded-[10px] bg-ink-primary px-4 py-2.5 font-body text-[14px] text-white transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-washi-blue'
 const TEXT_BUTTON =
-  'press-scale -mx-1 inline-flex min-h-11 items-center px-1 font-mono text-[12px] text-ink-body underline decoration-hairline underline-offset-4 focus-visible:outline-2 focus-visible:outline-accent-washi-blue'
+  'press-scale -mx-1 inline-flex min-h-11 items-center px-1 font-body text-[14px] text-ink-body underline decoration-hairline underline-offset-4 focus-visible:outline-2 focus-visible:outline-accent-washi-blue'
 
 type Card = {
   eyebrow: string
@@ -226,11 +226,11 @@ export default function SetupWalkthrough() {
       body: (
         <>
           <p>Open the folder, start Claude, and it already knows the brand and your role.</p>
-          <p className="mt-3 font-mono text-[12.5px] leading-[1.6]">
+          <p className="mt-3 font-body text-[14px] leading-[1.6]">
             <span className="text-ink-body">How Claude will talk to you: </span>
             <span className="text-ink-primary">{s.line}</span>
           </p>
-          <pre className="mt-3 whitespace-pre-wrap font-mono text-[12.5px] leading-[1.6] text-ink-primary">
+          <pre className="mt-3 whitespace-pre-wrap font-mono text-[14px] leading-[1.6] text-ink-primary">
             {`Claude-Context/
 ├── ABOUT ME/
 ├── PROJECTS/
@@ -313,7 +313,7 @@ export default function SetupWalkthrough() {
               <span key={id} className={`h-1 flex-1 rounded-full transition-colors duration-200 ${i <= index ? 'bg-ink-primary' : 'bg-tag'}`} />
             ))}
           </div>
-          <span className="font-mono text-[12px] tabular-nums text-ink-body">
+          <span className="font-body text-[14px] tabular-nums text-ink-body">
             {index + 1} / {path.length}
           </span>
         </div>
@@ -341,7 +341,7 @@ export default function SetupWalkthrough() {
       <noscript>
         <style>{'.sw-card{display:none!important}.sw-fallback{display:block!important}'}</style>
       </noscript>
-      <div className="sw-fallback hidden font-mono text-[13px] leading-[1.6] text-ink-body print:block">
+      <div className="sw-fallback hidden font-body text-[14px] leading-[1.6] text-ink-body print:block">
         <p>{SUMMARY}</p>
         <ol className="mt-3 list-decimal pl-5">
           {CODE.map((id) => (
@@ -386,13 +386,13 @@ function StepLayer({ id, card, active, visit, onBack }: { id: StepId; card: Card
         active ? 'visible opacity-100 [transition:opacity_180ms_ease-out]' : 'invisible opacity-0 [transition:opacity_180ms_ease-out,visibility_0s_linear_180ms]'
       }`}
     >
-      <p className="font-mono text-[12px] leading-[1.5] text-ink-body">{card.eyebrow}</p>
+      <p className="font-body text-[14px] leading-[1.5] text-ink-body">{card.eyebrow}</p>
       <h3 tabIndex={-1} className="mt-2 font-display text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-ink-primary outline-none md:text-[26px]">
         {card.title}
       </h3>
-      <div className="mt-2 font-mono text-[13px] leading-[1.6] text-ink-body [text-wrap:pretty]">{card.body}</div>
+      <div className="mt-2 font-body text-[14px] leading-[1.6] text-ink-body [text-wrap:pretty]">{card.body}</div>
       {card.out && (
-        <div key={active ? visit : 'idle'} className="mt-4 flex flex-col gap-0.5 rounded-[10px] bg-tag/55 px-3 py-2.5 font-mono text-[12px] leading-[1.5] text-ink-primary">
+        <div key={active ? visit : 'idle'} className="mt-4 flex flex-col gap-0.5 rounded-[10px] bg-tag/55 px-3 py-2.5 font-mono text-[14px] leading-[1.5] text-ink-primary">
           {card.out.map((line, i) => (
             // Wrapped lines hang under the text, past the ✓.
             <p key={line} className="sw-line pl-[2ch] -indent-[2ch]" style={{ animationDelay: `${i * 150}ms` }}>
@@ -417,14 +417,14 @@ function StepLayer({ id, card, active, visit, onBack }: { id: StepId; card: Card
 function Ghost({ eyebrow, lines }: { eyebrow: string; lines: string[] }) {
   return (
     <>
-      <p className="font-mono text-[12px] leading-[1.5]">{eyebrow}</p>
+      <p className="font-body text-[14px] leading-[1.5]">{eyebrow}</p>
       <p className="mt-2 font-display text-[22px] font-medium leading-[1.2] md:text-[26px]">Here&apos;s what Claude knows now</p>
-      <ul className="mt-2 flex flex-col gap-1 font-mono text-[13px] leading-[1.6]">
+      <ul className="mt-2 flex flex-col gap-1 font-body text-[14px] leading-[1.6]">
         {lines.map((k) => (
           <li key={k}>· {k}</li>
         ))}
       </ul>
-      <div className="mt-4 rounded-[10px] px-3 py-2.5 font-mono text-[12px] leading-[1.5]">✓ Created CLAUDE.md</div>
+      <div className="mt-4 rounded-[10px] px-3 py-2.5 font-mono text-[14px] leading-[1.5]">✓ Created CLAUDE.md</div>
       <div className="mt-auto grid grid-cols-1 gap-2 pt-5 @min-[480px]:grid-cols-2">
         <div className="min-h-11" />
         <div className="min-h-11" />

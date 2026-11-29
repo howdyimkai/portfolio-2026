@@ -96,8 +96,8 @@ const OVERLAYS: Node[] = [
   },
 ]
 
-const CHIP = 'inline-block whitespace-nowrap rounded-[6px] px-2 py-[3px] font-mono text-[12px] leading-[1.4] text-ink-primary'
-const GROUP_LABEL = 'mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted'
+const CHIP = 'inline-block whitespace-nowrap rounded-[6px] px-2 py-[3px] font-body text-[14px] leading-[1.5] text-ink-primary'
+const GROUP_LABEL = 'mb-2 font-body text-[14px] uppercase tracking-[0.08em] text-ink-muted'
 
 function Chip({ node }: { node: Node }) {
   return <span className={`${CHIP} ${TINT[node.level]}`}>{node.label}</span>
@@ -135,7 +135,7 @@ function Group({ label, nodes, row, dotted, className = '' }: { label: string; n
 
 function Legend() {
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11.5px] text-ink-muted" aria-label="Legend">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-body text-[14px] text-ink-muted" aria-label="Legend">
       {([1, 2, 3, 4] as Level[]).map((l) => (
         <li key={l} className="flex items-center gap-1.5">
           <span aria-hidden="true" className={`h-3 w-5 rounded-[3px] border border-hairline ${TINT[l]}`} />

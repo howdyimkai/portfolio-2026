@@ -54,7 +54,7 @@ export default function StepFrame({ flow }: { flow: Flow }) {
       <p className="sr-only" aria-live="polite">
         Step {step + 1} of {last + 1}: {flow.mobile.screens[step].name}
       </p>
-      <div className="mt-4 flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-3 font-mono text-[12px] leading-[1.5] md:mt-5">
+      <div className="mt-4 flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-3 font-body text-[14px] leading-[1.5] md:mt-5">
         {step < last && <span className="text-ink-body">{flow.note ?? (step === 0 ? 'Tap to try it' : '')}</span>}
         {step === last && (
           <button type="button" data-start-over onClick={() => go(0)} className="sf-link press-scale text-ink-primary">

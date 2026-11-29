@@ -149,8 +149,8 @@
   position: absolute;
   left: 6px;
   top: 8px;
-  font-family: var(--font-commit-mono), ui-monospace, monospace;
-  font-size: 9.5px;
+  font-family: var(--font-body);
+  font-size: calc(16px / var(--zoom)); /* 16px on screen at any zoom */
   line-height: 0.95;
   letter-spacing: 0.01em;
   color: rgba(236, 232, 224, 0.82);
@@ -292,7 +292,7 @@ a.shelf-cubby:nth-of-type(5) { --right: 357px; --hit: 69ms; --lx: 318.5px; }
 [data-compact] .shelf-text { top: 10px; bottom: auto; align-items: flex-start; align-content: flex-start; }
 .shelf-text a {
   padding: 6px 5px; /* hit area */
-  font-family: var(--font-commit-mono), ui-monospace, monospace;
+  font-family: var(--font-body);
   font-size: calc(14px / var(--zoom)); /* 14px on screen at any zoom — the old bar's size */
   line-height: 1;
   white-space: nowrap;

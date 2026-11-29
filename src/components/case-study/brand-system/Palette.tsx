@@ -41,9 +41,9 @@ const TERTIARY: { job: string; swatches: Swatch[] }[] = [
   },
 ]
 
-const EYEBROW = 'font-mono text-[12px] uppercase tracking-[0.06em] text-ink-muted'
+const EYEBROW = 'font-body text-[14px] uppercase tracking-[0.06em] text-ink-muted'
 const HEADLINE = 'mt-2 font-display text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-ink-primary [text-wrap:balance] md:text-[26px]'
-const TIER = 'font-mono text-[12.5px] leading-[1.5] text-ink-primary'
+const TIER = 'font-body text-[14px] leading-[1.5] text-ink-primary'
 // A hairline on every swatch keeps the near-white ones (Panache) from melting into the page.
 const EDGE = 'shadow-[inset_0_0_0_1px_rgb(61_50_38/0.12)]'
 
@@ -81,11 +81,11 @@ export default function Palette() {
             {PRIMARY.map((s) => (
               <li
                 key={s.name}
-                className={`flex aspect-[2/1] flex-col @min-[480px]:aspect-[4/3] justify-end rounded-[12px] p-3 font-mono text-[12.5px] leading-[1.35] ${EDGE} ${ink(s)}`}
+                className={`flex aspect-[2/1] flex-col @min-[480px]:aspect-[4/3] justify-end rounded-[12px] p-3 font-body text-[14px] leading-[1.5] ${EDGE} ${ink(s)}`}
                 style={{ backgroundColor: s.hex }}
               >
                 <span className="font-semibold">{s.name}</span>
-                <span>{s.hex}</span>
+                <span className="font-mono">{s.hex}</span>
               </li>
             ))}
           </ul>
@@ -99,7 +99,7 @@ export default function Palette() {
                 {SECONDARY.map((s) => (
                   <li
                     key={s.name}
-                    className={`flex aspect-[5/4] items-end rounded-[10px] p-2 font-mono text-[11.5px] leading-none ${EDGE} ${ink(s)}`}
+                    className={`flex aspect-[5/4] items-end rounded-[10px] p-2 font-body text-[14px] leading-none ${EDGE} ${ink(s)}`}
                     style={{ backgroundColor: s.hex }}
                   >
                     {s.name}
@@ -107,7 +107,7 @@ export default function Palette() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-body">Education, informational</p>
+              <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-body">Education, informational</p>
             </div>
 
             <div className="min-w-0 @min-[480px]:flex-[3]">
@@ -126,7 +126,7 @@ export default function Palette() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 font-mono text-[12px] leading-[1.5] text-ink-body">{f.job}</p>
+                    <p className="mt-2 font-body text-[14px] leading-[1.5] text-ink-body">{f.job}</p>
                   </div>
                 ))}
               </div>
