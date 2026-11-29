@@ -100,7 +100,7 @@ const PROJECTS: Project[] = [
     name: 'ApolloEd',
     hook: 'Letting school leaders try the dashboard before anyone signs for the data.',
     mark: 'before anyone signs',
-    story: 'In 2023 I led a team of four designers on an onboarding redesign that took signup from 13 screens to 6 in testing. In 2026 I rebuilt the idea on my own as a working prototype.',
+    story: 'In 2023 I led a team of four designers, me included, on an onboarding redesign that took signup from 13 screens to 6 in testing. In 2026 I rebuilt the idea on my own as a working prototype.',
     role: 'product design',
     year: '2023 · 2026',
     // The case study hero's laptop lid (loop, still and corner mask), like Design Garden's laptop,

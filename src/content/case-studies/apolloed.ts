@@ -34,7 +34,7 @@ export const apolloed: CaseStudy = {
   title: 'ApolloEd',
   hook: 'Let school leaders try the dashboard before the district signs for the data.',
   meta: [
-    { label: 'Role', value: '2023, UX consultant and team lead (4 UX designers). 2026, solo.' },
+    { label: 'Role', value: '2023, UX consultant and team lead (team of four, me included). 2026, solo.' },
     { label: 'Timeline', value: '13 weeks, 2022 to 2023. Reimagined Nov 2026.' },
     { label: 'Status', value: '2023 design tested, not built. 2026 working prototype, not tested with users.' },
   ],
@@ -76,7 +76,7 @@ export const apolloed: CaseStudy = {
         {
           kind: 'owned',
           items: [
-            'I led 4 UX designers through research, testing, the client presentation, and the handoff',
+            'I led a team of four UX designers, me included, through research, testing, the client presentation, and the handoff',
             'I built the site map: every piece of content, how it connected, before the style guide existed',
           ],
         },
