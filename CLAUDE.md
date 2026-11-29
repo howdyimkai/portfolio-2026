@@ -61,8 +61,9 @@ case, no em dashes or hyphens in creative copy, no buzzwords).
 - **Never "Design Engineer"** in visible copy. Kai is a "designer and tinkerer."
   The title stays off the site until announced.
 - **H1:** Designer and tinkerer. I make learning feel like play.
-- **First card under the hero:** Design Garden, then Tallo. Don't put the
-  Tallo quiz numbers in the footer or hero.
+- **Card order:** Tallo's Cal Quiz leads `/works` as the featured card, then Design
+  Garden (Kai, 2026-11-28; was Design Garden first). Don't put the Tallo quiz
+  numbers in the footer or hero.
 - **Footer (every page):** I'm a designer and tinkerer who sweeps the gap
   between marketing and product, with roots in film and games. I translate
   pixels, stories and code, and I tinker and wrestle with AI until ideas
@@ -78,15 +79,18 @@ is the way in. `/works` uses the same `ShelfNav` on white grid paper
 System. Tallo's Cal Quiz links to the Cal case study (`/works/cal`, still noindex); Tallo Brand
 System links to `/works/brand-system` (noindex, built on `explore/brand-system`
 from `BUILD-PLAN_BrandSystem_ClaudeCode.md`). ApolloEd is the fifth card since 2026-11-16
-(`explore/apolloed`), its masked laptop loop playing on hover only (`video.hover`). From 1024px
-the cards sit three over two, the two centered (six column `.wk-grid`, page max 1440); two up
-(768 to 1023) the odd last card sits alone, centered (`project-card.css`). Balance pass
-2026-11-16: every product screen shows at 86% of its cover (`video.screen` = a laptop's screen share
+(`explore/apolloed`), its masked laptop loop playing on hover only (`video.hover`). The cards are a
+bento since 2026-11-28 (`/proto/works-bento`, "Cal steps out"): from 1024px the Cal Quiz is two
+columns wide with Design Garden beside it and the other three below (page max 1440); 768 to 1023
+it takes the first row over a 2×2; phones stack, Cal first. Its window is centered with the default
+Cal on screen, and the quiz's artist persona stands on the ledge at the right, from 768px only
+(`featured` + `cover.guest`, `project-card.css`). Balance pass
+2026-11-16: every other product screen shows at 86% of its cover (`video.screen` = a laptop's screen share
 of its image), one blossom per card on alternating corners, hooks wrap `pretty` with a highlight
 that may wrap, and Video System's still is the teaser's 2.25s frame, the episode cards fanned out. Cards are
 `src/components/works/ProjectCard.tsx`, promoted from `/proto/project-card`'s
 Chalkboard variant.
-Since 2026-11-09 the cards sit two up (five projects from 2026-11-16: two up from 768px, three over two from 1024px) with a larger cover that
+Since 2026-11-09 each card has a larger cover that
 holds only the product, the name and role on the chalkboard, and a hover that paints the cover
 blue (`CoverPaint.tsx`). Picked from `/proto/works-deck`; decision and rejected options in
 `design-intent/works-layout-exploration/NOTES.md`. Not yet checked in Safari or on a phone.

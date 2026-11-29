@@ -30,6 +30,9 @@ export type Project = {
     still: string
     alt: string
     float?: { src: string; box: [number, number, number, number] }
+    // A second character standing on the ledge in front of the window's right side. Featured card
+    // only, from 768px; its placement assumes the art's 400×392 canvas.
+    guest?: string
     device?: 'browser'
     // A muted loop in place of the animated image (`still` is its poster and the reduced motion
     // frame). The mask cuts it to its own device, so it takes no browser window of its own.
@@ -44,6 +47,8 @@ export type Project = {
   // No href → the card is a "coming soon" placeholder and isn't a link.
   href?: string
   cta?: string
+  // Two columns wide from 768px (the whole row until 1024).
+  featured?: boolean
 }
 
 export default function ProjectCard({ project: p }: { project: Project }) {
@@ -145,6 +150,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             <div className="wk-window-empty flex items-center justify-center font-mono text-[12px] text-ink-faint">{!p.href && 'coming soon'}</div>
           )}
         </div>
+        {p.cover?.guest && <img src={p.cover.guest} alt="" loading="lazy" draggable={false} className="wk-guest" />}
       </div>
 
       {/* The hook leads and the one action sits under it. The story stays in the data but isn't shown: nobody read it on the board. */}
@@ -179,18 +185,20 @@ export default function ProjectCard({ project: p }: { project: Project }) {
   )
 
   // Link, not <a>, so opening a case study is a client navigation and gets the page fade.
+  const className = p.featured ? 'wk-card wk-featured' : 'wk-card'
+
   return p.href ? (
     <Link
       ref={cardRef}
       href={p.href}
       data-teaser-host
-      className="wk-card group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
+      className={`${className} group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary`}
       aria-label={`${p.name} case study`}
     >
       {body}
     </Link>
   ) : (
-    <article ref={cardRef} className="wk-card" aria-label={`${p.name}, case study coming soon`}>
+    <article ref={cardRef} className={className} aria-label={`${p.name}, case study coming soon`}>
       {body}
     </article>
   )

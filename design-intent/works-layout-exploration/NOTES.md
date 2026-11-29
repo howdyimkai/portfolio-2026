@@ -77,3 +77,33 @@ Five cards (2026-11-16, explore/apolloed, 1ced297..d7bfe13):
 Open:
 - Not checked in Safari (a filter inside an SVG mask) or on a real phone
 - The five card layout and the hero button not checked on a real phone or in Safari
+
+# Bento — decided from /proto/works-bento (2026-11-28)
+
+Problem (Kai): five cards as three over two "feels strange". Replaces the three over two layout above.
+
+- Direction: "Cal steps out". From 1024px the Cal Quiz is a featured card two columns wide with
+  Design Garden beside it, and Brand System, Video System and ApolloEd below. 768 to 1023: Cal takes
+  the first row, the other four two by two. Phones: one column, Cal first, the regular card
+- Cal now comes before Design Garden (`PROJECTS` order; was Design Garden first since 2026-10-10)
+- The window is centered (76% of the cover inside 7.5% side padding), so the quiz intro is the focus.
+  It uses the hero's 1600px plate, and the welcome screen keeps the default Cal, bobbing
+- The artist persona (the Creator, `tallo-cover-artist.webp`) stands on the ledge at the right, 28%
+  of the cover, its glove 7.5% from the edge, starting about 78% across the window, clear of the
+  welcome copy. Not flipped, so the compass letters still read. Hops and tilts 3° on mouse hover.
+  Hidden below 768px
+- The featured card's one blossom is on the window's top left corner, away from the persona
+- Featured hook 32px, max 21em. Its board art is stretched sideways only, to one column's height
+  (`--wk-col`), so the wooden ledge matches its neighbor's
+
+Rejected:
+- Wide board (the same card two columns wide): calmest, but Cal Quiz didn't read as special enough
+- Side board (chalkboard left, screen right): fit above the fold, but the first row's ledges broke
+  and the screen was the smallest of the three
+- On "Cal steps out": the default Cal outside the window (it left the welcome screen empty); the
+  persona at 34% (too big); the persona on the left; the window pushed to the side opposite the
+  persona with only a slight overlap (the intro stopped being the focus, with spare white space)
+
+Open:
+- Not checked in Safari or on a real phone
+

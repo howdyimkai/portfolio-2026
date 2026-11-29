@@ -25,26 +25,27 @@
     grid-row: span 2;
   }
 }
-/* Two up (768 to 1023): an odd card out sits alone in the last row, centered at the usual card
-   width, half the row less half the grid's 32px column gap. */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .wk-card:last-child:nth-child(odd) {
+/* The bento (Kai, 2026-11-28): the featured card is two columns wide. From 768px it takes the whole
+   first row with the rest two up; from 1024px it's three columns, with one card beside it and three
+   below. --wk-col is one column's width, which the featured board needs below. */
+.wk-measure {
+  container-type: inline-size;
+}
+@media (min-width: 768px) {
+  .wk-grid {
+    --wk-col: calc((100cqw - 32px) / 2);
+  }
+  .wk-grid > .wk-featured {
     grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 16px);
   }
 }
-/* Three up from 1024 (Kai, 2026-11-16): five cards as three over two, the two centered under the
-   three. Six columns, each card spanning two, and the fourth card starting at column 2. */
 @media (min-width: 1024px) {
   .wk-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    --wk-col: calc((100cqw - 64px) / 3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .wk-grid > .wk-card {
+  .wk-grid > .wk-featured {
     grid-column: span 2;
-  }
-  .wk-grid > .wk-card:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: 2 / span 2;
   }
 }
 /* The cover: a frosted tray holding only the product's window. */
@@ -117,6 +118,10 @@
   aspect-ratio: 800 / 835;
   border: 1px dashed var(--color-chip-line);
   border-radius: 5px;
+}
+/* The guest only joins the featured card, where there's room beside the window. */
+.wk-guest {
+  display: none;
 }
 .wk-gif {
   transition: transform 500ms var(--ease-out-strong);
@@ -280,6 +285,62 @@ a.wk-card:focus-visible .wk-mark {
   }
 }
 
+/* The featured card from 768px ("Cal steps out", picked from /proto/works-bento, 2026-11-28). The
+   window stays centered, so the quiz intro is the focus. The guest stands on the ledge and laps over
+   the window's right side, clear of the welcome copy. */
+@media (min-width: 768px) {
+  .wk-featured .wk-cover {
+    /* --edge is the paper right of the guest's glove and --guest the art's width, in % of the card. */
+    --edge: 7.5%;
+    --guest: 28%;
+    padding-inline: var(--edge);
+  }
+  .wk-featured .wk-window-wide {
+    --wk-screen: 0.76;
+  }
+  .wk-featured .wk-guest {
+    display: block;
+    position: absolute;
+    /* The art has 23 of its 400px empty right of the glove. */
+    right: calc(var(--edge) - var(--guest) * 0.0575);
+    bottom: -3px;
+    width: var(--guest);
+    height: auto;
+    aspect-ratio: 400 / 392;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    transition: transform 300ms var(--ease-out-strong);
+  }
+  /* Its one blossom perches on the top left corner, away from the guest. */
+  .wk-featured .wk-blossom-a {
+    width: 9.5%;
+    right: auto;
+    left: -4.5%;
+  }
+  /* The board is two columns wide, but its ledge has to draw as thick as its neighbor's: the top
+     padding follows one column, and the art is stretched sideways only. */
+  .wk-featured .wk-board {
+    padding-top: calc(var(--wk-col) * 0.076 + 22px);
+  }
+  .wk-featured .wk-chalkboard {
+    background-size: 100% calc(var(--wk-col) * 750 / 706);
+  }
+  .wk-featured .wk-hook {
+    max-width: 21em;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  /* The guest hops, and the blossom lifts outward, up and to the left. */
+  a.wk-featured:hover .wk-guest {
+    transform: translateY(-8px) rotate(3deg);
+  }
+  a.wk-featured:hover .wk-blossom-a {
+    transform: translateZ(60px) translate(-10%, -12%) rotate(-24deg);
+  }
+}
+
 /* Entrance: each card eases up 12px as it arrives. In-view cards play it at load, the right one
    70ms behind the left; cards below the fold wait (data-wait, ProjectCard.tsx) and play when
    released. `backwards` fill only, so nothing keeps a transform once it has landed. */
@@ -311,6 +372,7 @@ a.wk-card:focus-visible .wk-mark {
   }
   .wk-arrow,
   .wk-cover,
+  .wk-featured .wk-guest,
   .wk-window,
   .wk-gif,
   .wk-blossom {

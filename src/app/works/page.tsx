@@ -1,9 +1,35 @@
 import ProjectCard, { type Project } from '@/components/works/ProjectCard'
 
-// Design Garden leads, then Tallo's Cal Quiz (positioning, 2026-10-10), Tallo Brand System, Tallo
-// Video System and ApolloEd. The Cal Quiz card links to the Cal case study. Five cards, so the last
-// one sits alone, centered at the cards' usual width (project-card.css).
+// The Cal Quiz leads as the featured card, two columns wide, with Design Garden beside it and Tallo
+// Brand System, Tallo Video System and ApolloEd in a row of three below (Kai, 2026-11-28). The Cal
+// Quiz card links to the Cal case study.
 const PROJECTS: Project[] = [
+  {
+    name: "Tallo's Cal Quiz",
+    hook: 'A career quiz teens actually want to finish, with a mascot to guide them.',
+    mark: 'actually want',
+    story: 'I created Cal, a compass mascot, and a three minute story quiz that gets teenagers started on career discovery. I built it with our community, tested it, and product adopted it into the core experience.',
+    role: 'brand and product',
+    year: '2026',
+    // The Cal hero's desktop Welcome in the hero's browser window (Kai, 2026-10-24, matching the case
+    // study hero): the 1600 wide plate, since the featured screen is wider than the others (a still,
+    // so it serves as both frames), with the hero's own Cal layer bobbing on top. Box is the hero's
+    // Cal box grown 20% from the feet, as the tablet cover did, so Cal stands off the screen (Kai,
+    // 2026-10-22). The guest is the quiz's artist persona (the Creator), standing on the ledge.
+    cover: {
+      anim: '/works/tallo-cover-plate.webp',
+      still: '/works/tallo-cover-plate.webp',
+      // Copies of the case study's art beside the other covers: under /works/cal/ the password gate
+      // caught them, so logged-out visitors got no Cal.
+      float: { src: '/works/tallo-cover-cal.webp', box: [40.24, 17.58, 21.98, 40.39] },
+      guest: '/works/tallo-cover-artist.webp',
+      device: 'browser',
+      alt: 'Cal\'s Career Quiz welcome screen on desktop: Cal the compass waving in front of a mountain trail, above a Begin Expedition button',
+    },
+    href: '/works/cal',
+    cta: 'meet cal',
+    featured: true,
+  },
   {
     name: 'Design Garden',
     hook: 'Helping designers ship the project they keep putting off, with a partner and a deadline.',
@@ -30,29 +56,6 @@ const PROJECTS: Project[] = [
     },
     href: '/works/design-garden',
     cta: 'see how it grew',
-  },
-  {
-    name: "Tallo's Cal Quiz",
-    hook: 'A career quiz teens actually want to finish, with a mascot to guide them.',
-    mark: 'actually want',
-    story: 'I created Cal, a compass mascot, and a three minute story quiz that gets teenagers started on career discovery. I built it with our community, tested it, and product adopted it into the core experience.',
-    role: 'brand and product',
-    year: '2026',
-    // The Cal hero's desktop Welcome in the hero's browser window (Kai, 2026-10-24, matching the case
-    // study hero): the plate at 1200 wide (a still, so it serves as both frames) with the hero's own
-    // Cal layer bobbing on top. Box is the hero's Cal box grown 20% from the feet, as the tablet
-    // cover did, so Cal stands off the screen (Kai, 2026-10-22).
-    cover: {
-      anim: '/works/tallo-cover-browser.webp',
-      still: '/works/tallo-cover-browser.webp',
-      // A copy of the hero's Cal layer beside the other covers: under /works/cal/ the password gate
-      // caught it, so logged-out visitors got no Cal.
-      float: { src: '/works/tallo-cover-cal.webp', box: [40.24, 17.58, 21.98, 40.39] },
-      device: 'browser',
-      alt: 'Cal\'s Career Quiz welcome screen on desktop: Cal the compass waving in front of a mountain trail, above a Begin Expedition button',
-    },
-    href: '/works/cal',
-    cta: 'meet cal',
   },
   {
     name: 'Tallo Brand System',
@@ -97,7 +100,7 @@ const PROJECTS: Project[] = [
     name: 'ApolloEd',
     hook: 'Letting school leaders try the dashboard before anyone signs for the data.',
     mark: 'before anyone signs',
-    story: 'In 2023 I led four designers on an onboarding redesign that took signup from 13 screens to 6 in testing. In 2026 I rebuilt the idea on my own as a working prototype.',
+    story: 'In 2023 I led a team of four designers on an onboarding redesign that took signup from 13 screens to 6 in testing. In 2026 I rebuilt the idea on my own as a working prototype.',
     role: 'product design',
     year: '2023 · 2026',
     // The case study hero's laptop lid (loop, still and corner mask), like Design Garden's laptop,
@@ -122,7 +125,7 @@ const PROJECTS: Project[] = [
   },
 ]
 
-// White grid paper, the same shelf nav as the homepage, and the cards two up (2026-11-09,
+// White grid paper, the same shelf nav as the homepage, and the cards in a bento (2026-11-28,
 // design-intent/works-layout-exploration/NOTES.md).
 export default function WorksPage() {
   return (
@@ -130,10 +133,13 @@ export default function WorksPage() {
     // the bottom padding is that much shorter.
     <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-10 md:px-10 md:pb-20 md:pt-6">
       <h1 className="sr-only">Selected works</h1>
-      <div className="wk-grid grid grid-cols-1 md:grid-cols-2 md:gap-x-8">
-        {PROJECTS.map((p) => (
-          <ProjectCard key={p.name} project={p} />
-        ))}
+      {/* The wrapper is what the grid's column width is measured from (--wk-col, project-card.css). */}
+      <div className="wk-measure">
+        <div className="wk-grid grid grid-cols-1 md:grid-cols-2 md:gap-x-8">
+          {PROJECTS.map((p) => (
+            <ProjectCard key={p.name} project={p} />
+          ))}
+        </div>
       </div>
     </div>
   )
