@@ -95,6 +95,9 @@
 :root[data-theme='dark'] .st-art { mix-blend-mode: normal; background: #FFFFFF; border-radius: 12px; }
 /* The playground title is Kai's lettering too (see .ink-art; STANDIN until approved). */
 :root[data-theme='dark'] .pl-title-art { filter: invert(0.93); }
+/* Moo Deng and the shoe are drawn on white and multiplied into their tile, which goes black on dark:
+   those two tiles keep the light page color. */
+:root[data-theme='dark'] :is(.pl-m-moodeng, .pl-m-bootcamp) { background-color: #F2EBE1; }
 
 /* ── Zen garden: umber sand, #54442F (Kai's pick, lightened from #3B2F22). The sand art averages rgb(216 201 181), so
    multiplying by this lands on it. The grid over the sand and the page behind it print in tan. */
