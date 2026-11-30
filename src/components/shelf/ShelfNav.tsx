@@ -5,6 +5,7 @@
 // broom crossing the shelf from /proto/broom-sweep (Broom pass, 2026-10-28).
 // Coordinates are 1× shelf units (394×104, measured off design-intent/pony-test/
 // Chalk inside shelf@2x.png); .shelf-nav scales the whole drawing by --zoom.
+import { replayHomeFog } from '@/components/HomeFog'
 import SoundToggle from '@/components/SoundToggle'
 import ThemeToggle from '@/components/ThemeToggle'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -220,7 +221,7 @@ export default function ShelfNav({ activeHref, onSelect }: { activeHref?: string
   return (
     <header ref={headerRef} className="shelf-nav">
       <div ref={drawRef} className="shelf-nav-draw" data-tidy={tidy ? '' : undefined} data-compact={compact ? '' : undefined}>
-        <Link href="/" className="shelf-wordmark" aria-label="howdy im Kai, home">
+        <Link href="/" className="shelf-wordmark" aria-label="howdy im Kai, home" onClick={replayHomeFog}>
           <Image src="/nav/shelf/wordmark.webp" alt="" width={309} height={130} draggable={false} priority unoptimized />
         </Link>
 

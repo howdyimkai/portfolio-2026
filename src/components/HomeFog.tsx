@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 // The homepage's first load (2026-11-07, after the "rug reveal" reference in the sprint's
 // inspiration folder): the garden develops out of the grid paper instead of popping in. The
 // paper clears outward from the hero title in soft, blotchy clumps, so the title lands first and
-// the edges of the screen arrive last. Only on a fresh load of `/`; a click back home from
-// another page gets AppShell's usual page fade. Nothing under reduced motion.
+// the edges of the screen arrive last. It plays on a fresh load of `/`, and replays when the
+// wordmark is clicked while already home (Kai, 2026-11-29); a click back home from another page
+// gets AppShell's usual page fade, so the fog keeps its sense of arrival. Nothing under reduced motion.
 //
 // How it draws: a coarse mask (one cell per CELL px) holds how much paper is left at each spot,
 // from distance to the title plus fractal noise, and is stretched over the screen with smoothing,
@@ -34,6 +35,18 @@ const LATE_MS = 3500
 const WAIT_MS = 1200
 // Share of the window cleared when the résumé bookmark starts its enter.
 const RB_AT = 0.8
+
+// On a replay the paper isn't there yet, so it fades in over the garden before clearing.
+const COVER_MS = 200
+const REPLAY_EVENT = 'home-fog-replay'
+
+// For the wordmark links. HomeFog is only mounted on `/` and claims the event there, so the click
+// replays the fog; anywhere else nothing claims it and the link goes home as usual. Modified
+// clicks (new tab or window) are left alone.
+export function replayHomeFog(e: MouseEvent) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  if (!window.dispatchEvent(new Event(REPLAY_EVENT, { cancelable: true }))) e.preventDefault()
+}
 
 // Seen the first load already in this document: client navigations back home skip the fog.
 let firstLoad = true
@@ -118,27 +131,52 @@ export default function HomeFog() {
     return firstLoad && new URL(entry?.name ?? location.href).pathname === '/'
   })
   const [handoff, setHandoff] = useState(false)
+  const [replay, setReplay] = useState(0)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const running = useRef(on)
+  useEffect(() => {
+    running.current = on
+  }, [on])
+
+  // Clicks during a run are swallowed, so the paper never snaps back mid reveal.
+  useEffect(() => {
+    const onReplay = (e: Event) => {
+      e.preventDefault()
+      if (running.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      running.current = true
+      setHandoff(true)
+      setOn(true)
+      setReplay((n) => n + 1)
+    }
+    window.addEventListener(REPLAY_EVENT, onReplay)
+    return () => window.removeEventListener(REPLAY_EVENT, onReplay)
+  }, [])
 
   useEffect(() => {
     const dark = document.documentElement.dataset.theme === 'dark'
-    if (!on || !firstLoad) return
-    firstLoad = false
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now() > LATE_MS) {
-      setOn(false)
-      return
+    if (!replay) {
+      if (!on || !firstLoad) return
+      firstLoad = false
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || performance.now() > LATE_MS) {
+        setOn(false)
+        return
+      }
     }
 
     // The script is here in time: the paper now waits for it instead of fading by itself.
     const paper = document.querySelector<HTMLElement>('.home-fog-paper')
     if (paper) paper.style.animation = 'none'
-    setHero('wait')
+    if (!replay) setHero('wait')
     let raf = 0
     let cancelled = false
     let finished = false
     ;(async () => {
       const late = new Promise<null>((r) => setTimeout(() => r(null), WAIT_MS))
-      const [grid] = await Promise.all([Promise.race([loadImage(dark ? DARK_GRID_SRC : GRID_SRC), late]), gardenPainted(WAIT_MS)])
+      // A replay's garden is already on screen, so only the grid texture is waited for.
+      const [grid] = await Promise.all([
+        Promise.race([loadImage(dark ? DARK_GRID_SRC : GRID_SRC), late]),
+        replay ? null : gardenPainted(WAIT_MS),
+      ])
       const canvas = canvasRef.current
       const ctx = canvas?.getContext('2d')
       if (cancelled) return
@@ -192,7 +230,6 @@ export default function HomeFog() {
       if (document.querySelector('.rb')) {
         const sorted = Float32Array.from(order).sort()
         rbAt = sorted[Math.floor(sorted.length * RB_AT)]
-        setBookmark('wait')
       }
 
       const pattern = grid ? ctx.createPattern(grid, 'repeat') : null
@@ -225,6 +262,14 @@ export default function HomeFog() {
 
       draw(0)
       setHandoff(true)
+      if (replay) {
+        await canvas
+          .animate([{ opacity: 0 }, { opacity: 1 }], { duration: COVER_MS, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' })
+          .finished.catch(() => {})
+        if (cancelled) return
+      }
+      // Only once the paper covers it, so the bookmark never blinks out in view.
+      if (rbAt >= 0) setBookmark('wait')
       setHero('go')
       const start = performance.now()
       const tick = (now: number) => {
@@ -252,7 +297,9 @@ export default function HomeFog() {
       cancelled = true
       cancelAnimationFrame(raf)
     }
-  }, [])
+    // `on` is only read for the first load; later runs are keyed on `replay` alone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [replay])
 
   if (!on) return null
   return (

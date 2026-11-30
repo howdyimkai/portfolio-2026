@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NewTabNote, TOYS, newTab } from './ShelfNav'
 import { SOCIALS } from './socials'
+import { replayHomeFog } from '@/components/HomeFog'
 import SoundToggle from '@/components/SoundToggle'
 import ThemeToggle from '@/components/ThemeToggle'
 import { play } from '@/lib/sfx'
@@ -27,7 +28,7 @@ export default function PhoneMenu() {
   return (
     <>
       <div className="pm-bar">
-        <Link href="/" className="pm-mark" aria-label="howdy im Kai, home">
+        <Link href="/" className="pm-mark" aria-label="howdy im Kai, home" onClick={replayHomeFog}>
           <Image src="/nav/shelf/wordmark.webp" alt="" width={309} height={130} draggable={false} unoptimized />
         </Link>
         <div className="pm-bar-end">
