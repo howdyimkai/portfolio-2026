@@ -42,11 +42,9 @@ export const ITEMS: Item[] = [
     name: 'Little Feltlings',
     type: 'Prototype',
     year: '2026',
-    surface: '#f6e1dc', // PLACEHOLDER tint, Kai to confirm
+    surface: '#f6e1dc',
     link: { href: 'https://lab.howdyimkai.com/p/felt-pet-ornament', frame: 'screen' },
-    // PLACEHOLDER line, Kai to write.
     line: 'Pick a pet, color its felt, print the pattern.',
-    // PLACEHOLDER: a still of the finished ornament until the coloring loop exists.
     piece: {
       kind: 'still',
       fit: 'object',

@@ -78,8 +78,7 @@ photo record. Still to check for these three cards: Safari and a real phone.
 Lineup is now Feltlings · Tastebook · Kitchen timer / Lenny's Lightning Round · AI for Humans (wide) /
 Hobonichi (wide) · Curiosity / Moo Deng · Claude & Cursor poster · Gengar Clefairy. Bootcamp Sprint
 Design book removed from `items.ts` (confirmed by Kai; `bootcamp-shoe.webp` is kept in
-`public/play/` to restore it). Feltlings URL is live (lab.howdyimkai.com/p/felt-pet-ornament); Bootcamp removal confirmed by Kai. Placeholders: line, still (stand-in for a coloring loop)
-and tint. Don't ship until the app is deployed and its footer credit line is live.
+`public/play/` to restore it). Feltlings URL is live (lab.howdyimkai.com/p/felt-pet-ornament); Bootcamp removal confirmed by Kai. Line, still and tint approved by Kai 2026-12-09 (still stands in until a coloring loop exists). App and its footer credit line are live.
 
 ## Sparkle cursor (Kai, 2026-12-09)
 Little Feltlings' glitter cursor and star trail run on /play only, for whimsy. `SparkleTrail.tsx` is a
