@@ -257,6 +257,8 @@ About copy draft lives in the Positioning Brainstorm doc.
   them if a prototype's look changes. All three link cards carry a two line blurb (about 85
   characters) so the first row balances. **Link arrows:** iOS draws a bare U+2197 as a blue emoji, so
   write it as `{'\u2197\uFE0E'}` anywhere it appears.
+  Little Feltlings leads the grid (2026-12-09; four link tiles now, Bootcamp removed). `SparkleTrail`
+  gives /play only a glitter cursor and star trail, desktop mouse only (`play.css`, `.play-sparkle`).
   Never use the Design Garden Harvest video here (crew faces).
 - **`Footer`** (`src/components/Footer.tsx` + `footer.css`) — every page but `/`: "Chalkboard", picked
   from `/works/proto-footer` on 2026-11-02 (decision + rejected options:

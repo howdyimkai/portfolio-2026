@@ -1,7 +1,7 @@
-// The /play lineup (Kai, 2026-11-02; two prototype links replaced the wide Ruler nav on 2026-11-28):
-// ten tiles in four rows. Copy is Kai's, from the playground brief (Claude-Workspace projects/2026-10-PortfolioSprint/playground/
+// The /play lineup (Kai, 2026-11-02; two prototype links replaced the wide Ruler nav on 2026-11-28;
+// Little Feltlings leads since 2026-12-09, Bootcamp entry removed): ten tiles in four rows. Copy is Kai's, from the playground brief (Claude-Workspace projects/2026-10-PortfolioSprint/playground/
 // IMPLEMENTATION_Playground.md); decisions in design-intent/play-exploration/NOTES.md. Media lives in
-// public/play/. Only the three live prototypes link out; every other tile is the whole story.
+// public/play/. Only the four live prototypes (Feltlings, Tastebook, timer, Lightning Round) link out; every other tile is the whole story.
 
 export type Loop = { src: string; poster: string; w: number; h: number; alt: string }
 export type Still = { src: string; w: number; h: number; alt: string }
@@ -37,6 +37,22 @@ const loop = (name: string, w: number, h: number, alt: string): Loop => ({
 })
 
 export const ITEMS: Item[] = [
+  {
+    id: 'feltlings',
+    name: 'Little Feltlings',
+    type: 'Prototype',
+    year: '2026',
+    surface: '#f6e1dc', // PLACEHOLDER tint, Kai to confirm
+    link: { href: 'https://lab.howdyimkai.com/p/felt-pet-ornament', frame: 'screen' },
+    // PLACEHOLDER line, Kai to write.
+    line: 'Pick a pet, color its felt, print the pattern.',
+    // PLACEHOLDER: a still of the finished ornament until the coloring loop exists.
+    piece: {
+      kind: 'still',
+      fit: 'object',
+      still: { src: '/play/feltlings-cover.webp', w: 700, h: 720, alt: 'Little Feltlings on a green cutting mat: a calico cat peeks out of a mustard felt star ornament with orange stitching and a red loop.' },
+    },
+  },
   {
     id: 'tastebook',
     name: 'Taiyaki Tastebook',
@@ -80,17 +96,6 @@ export const ITEMS: Item[] = [
     },
   },
   {
-    id: 'curiosity',
-    name: 'Curiosity creates possibilities',
-    type: 'Motion illustration',
-    year: '2025',
-    piece: {
-      kind: 'loop',
-      fit: 'bleed',
-      loop: loop('curiosity', 900, 898, 'Red paper stars tumble around the words "curiosity creates possibilities" on a peach gradient, with a thin orbit line.'),
-    },
-  },
-  {
     id: 'aih',
     name: 'AI for Humans',
     type: 'Concept roast',
@@ -117,16 +122,14 @@ export const ITEMS: Item[] = [
     },
   },
   {
-    id: 'gengar',
-    name: 'Gengar Clefairy mirror',
-    type: 'Illustration',
+    id: 'curiosity',
+    name: 'Curiosity creates possibilities',
+    type: 'Motion illustration',
     year: '2025',
-    line: 'Opposite of an identity crisis.',
-    surface: '#100C3F',
     piece: {
-      kind: 'still',
-      fit: 'contain',
-      still: { src: '/play/gengar-clefairy.webp', w: 773, h: 1000, alt: 'Gengar stands at a mirror in a small isometric room and sees Clefairy smiling back, above the words "not feeling like me, and I like it hehe".' },
+      kind: 'loop',
+      fit: 'bleed',
+      loop: loop('curiosity', 900, 898, 'Red paper stars tumble around the words "curiosity creates possibilities" on a peach gradient, with a thin orbit line.'),
     },
   },
   {
@@ -153,14 +156,16 @@ export const ITEMS: Item[] = [
     },
   },
   {
-    id: 'bootcamp',
-    name: 'Bootcamp Sprint Design book',
-    type: 'Commissioned illustration',
-    year: '2023',
+    id: 'gengar',
+    name: 'Gengar Clefairy mirror',
+    type: 'Illustration',
+    year: '2025',
+    line: 'Opposite of an identity crisis.',
+    surface: '#100C3F',
     piece: {
       kind: 'still',
-      fit: 'object',
-      still: { src: '/play/bootcamp-shoe.webp', w: 1400, h: 1200, alt: 'A red high top sneaker hand lettered with "Bootcamp Sprint Design" along its side.' },
+      fit: 'contain',
+      still: { src: '/play/gengar-clefairy.webp', w: 773, h: 1000, alt: 'Gengar stands at a mirror in a small isometric room and sees Clefairy smiling back, above the words "not feeling like me, and I like it hehe".' },
     },
   },
 ]

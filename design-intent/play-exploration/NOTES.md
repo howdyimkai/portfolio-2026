@@ -73,3 +73,16 @@ first row balances at 1440. Keep new ones to about 85 characters.
 Lenny's game itself lives in the separate `playground` repo (`app/prototypes/lightning-round`, live at
 `lab.howdyimkai.com/lightning` since 2026-11-28); its HOW_IT_WORKS.md holds the quote, title and
 photo record. Still to check for these three cards: Safari and a real phone.
+
+## Feltlings leads (2026-12-09)
+Lineup is now Feltlings · Tastebook · Kitchen timer / Lenny's Lightning Round · AI for Humans (wide) /
+Hobonichi (wide) · Curiosity / Moo Deng · Claude & Cursor poster · Gengar Clefairy. Bootcamp Sprint
+Design book removed from `items.ts` (confirmed by Kai; `bootcamp-shoe.webp` is kept in
+`public/play/` to restore it). Feltlings URL is live (lab.howdyimkai.com/p/felt-pet-ornament); Bootcamp removal confirmed by Kai. Placeholders: line, still (stand-in for a coloring loop)
+and tint. Don't ship until the app is deployed and its footer credit line is live.
+
+## Sparkle cursor (Kai, 2026-12-09)
+Little Feltlings' glitter cursor and star trail run on /play only, for whimsy. `SparkleTrail.tsx` is a
+port of the prototype's `sparkle-trail.tsx` (playground repo); art is `public/play/cursor-glitter*.png`.
+Mouse and 1024px+ only; reduced motion drops both. It flags `<html>` with `.play-sparkle` while mounted.
+Copied, not shared: a change in the prototype won't follow. Gold was tuned for the green mat; check it on cream.
