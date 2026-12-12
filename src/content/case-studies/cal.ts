@@ -1,11 +1,9 @@
 import type { CaseStudy, Flow, Kit } from '@/components/case-study/types'
 
-// The live Tallo career quiz, behind "Take the real quiz" under the hero.
-const TALLO_QUIZ_URL = 'https://tallo.com/talent/career/career-quiz'
-
 // The hero: the quiz's welcome, one path, Cal's reaction and the result, then where the result's
 // button goes, Tallo's Design and Media career hub (moved up from chapter 5, Kai 2026-10-22, so the
 // result isn't shown twice).
+// The `-large` desktop copies (full 3406px exports) are for the grown view only.
 // Desktop shows the whole 1703x952 desktop screen in the browser frame, not a crop of the quiz
 // column (Kai, 2026-10-24, picked "Browser, full" over the column crop and a laptop mockup: the
 // forest and paper on both sides are what read as desktop; a device frame doesn't say "demo", the
@@ -43,19 +41,19 @@ const quizFlow: Flow = {
     height: 952,
     select: { radius: 12, radio: { right: 21, size: 18 } },
     screens: [
-      { name: 'Welcome', src: `${H}/desktop-1-plate.webp`, alt: alt.welcome, float: { src: `${H}/desktop-1-cal.webp`, box: [43.6, 33.56, 15.27, 28.05] }, targets: [{ label: 'Begin Expedition', box: [34.44, 87.39, 31.18, 4.78], does: 'next' }] },
+      { name: 'Welcome', src: `${H}/desktop-1-plate.webp`, large: `${H}/desktop-1-plate-large.webp`, alt: alt.welcome, float: { src: `${H}/desktop-1-cal.webp`, large: `${H}/desktop-1-cal-large.webp`, box: [43.6, 33.56, 15.27, 28.05] }, targets: [{ label: 'Begin Expedition', box: [34.44, 87.39, 31.18, 4.78], does: 'next' }] },
       {
         name: 'Path 3 question',
-        src: `${H}/desktop-2-question.webp`,
+        src: `${H}/desktop-2-question.webp`, large: `${H}/desktop-2-question-large.webp`,
         alt: alt.question,
         targets: [
           ...options.map((label, i) => ({ label, box: [34.44, [46.64, 55.04, 63.55, 71.95][i], 31.18, 6.62] as [number, number, number, number], does: 'select' as const })),
           { label: 'Continue', box: [34.44, 80.99, 31.18, 4.78], does: 'next' },
         ],
       },
-      { name: "Cal's reaction", src: `${H}/desktop-3-response.webp`, alt: alt.response, targets: [{ label: 'Continue', box: [34.44, 59.24, 31.18, 4.78], does: 'next' }] },
-      { name: 'Result, The Creator', src: `${H}/desktop-4-result.webp`, alt: alt.result, targets: [{ label: 'Explore Creator Careers', box: [34.44, 83.61, 31.18, 4.78], does: 'next' }] },
-      { name: 'Design and Media career hub', src: `${H}/desktop-5-hub.webp`, alt: alt.hub },
+      { name: "Cal's reaction", src: `${H}/desktop-3-response.webp`, large: `${H}/desktop-3-response-large.webp`, alt: alt.response, targets: [{ label: 'Continue', box: [34.44, 59.24, 31.18, 4.78], does: 'next' }] },
+      { name: 'Result, The Creator', src: `${H}/desktop-4-result.webp`, large: `${H}/desktop-4-result-large.webp`, alt: alt.result, targets: [{ label: 'Explore Creator Careers', box: [34.44, 83.61, 31.18, 4.78], does: 'next' }] },
+      { name: 'Design and Media career hub', src: `${H}/desktop-5-hub.webp`, large: `${H}/desktop-5-hub-large.webp`, alt: alt.hub },
     ],
   },
   mobile: {
@@ -78,7 +76,8 @@ const quizFlow: Flow = {
       { name: 'Design and Media career hub', src: `${H}/mobile-5-hub.webp`, alt: alt.hub },
     ],
   },
-  link: { label: 'Take the real quiz', href: TALLO_QUIZ_URL },
+  // The live quiz is no longer public (2026-12-12), so the button enlarges the demo instead.
+  expand: 'See it full size',
   // Kai, 2026-10-24: make clear this is a condensed happy path, not the whole quiz.
   note: 'A short demo of one path. The real quiz has 9 questions.',
 }

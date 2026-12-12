@@ -411,7 +411,7 @@ function VisualBlock({ v, eager = false }: { v: Visual; eager?: boolean }) {
   )
 }
 
-// The same link as a flow's "Take the real quiz".
+// An outside link under a visual.
 // `cta`: the dark pill button under a hero (case-study.css), not an inline text link.
 export function VisualLink({ link, cta }: { link: NonNullable<Visual['link']>; cta?: boolean }) {
   return (

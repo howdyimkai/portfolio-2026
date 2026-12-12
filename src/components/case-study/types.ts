@@ -75,11 +75,13 @@ export type Screen = {
   // Read out when the step changes, like "Path 3 question".
   name: string
   src: string
+  // A sharper copy for the grown view (see Flow.expand).
+  large?: string
   alt: string
   // 'next' advances (the green button). 'select' marks one choice and stays put, no scoring.
   targets?: { label: string; box: Box; does: 'next' | 'select' }[]
   // A decorative layer over the screen that floats on its own (Cal on the welcome screen).
-  float?: { src: string; box: Box }
+  float?: { src: string; large?: string; box: Box }
 }
 
 // Width and height are the screens' size in design px (the Paper artboard), which the frame uses
@@ -98,8 +100,8 @@ export type ScreenSet = {
 export type Flow = {
   desktop: ScreenSet
   mobile: ScreenSet
-  // Opens the real thing in a new tab, under the frame.
-  link?: { label: string; href: string }
+  // The label of the button under the frame that grows the demo to fill the window.
+  expand?: string
   // Says what the demo leaves out, under the frame until the last step (in place of "Tap to try it").
   note?: string
 }

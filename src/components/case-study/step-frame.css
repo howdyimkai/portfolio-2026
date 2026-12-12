@@ -74,7 +74,7 @@
   background: radial-gradient(circle, #1e0f41 0 26%, #b4ec76 30%);
 }
 
-/* Start over and the real quiz link: plain text, underlined on hover. The text is 18px tall, so
+/* Start over and a flow's text links: plain text, underlined on hover. The text is 18px tall, so
    the hit area reaches 13px above and below to make 44px on a phone. */
 .sf-link {
   position: relative;
@@ -87,6 +87,32 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .sf-link:hover { text-decoration: underline; }
+}
+
+/* StepGrow: the flow grown to fill the window. Each screen is sized by whichever of width or height
+   runs out first; 144px holds the close button's row above and the note below. */
+.sg-dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; }
+.sg-dialog::backdrop { background: transparent; }
+.sg-scrim { position: absolute; inset: 0; background: rgb(33 30 26 / 0.78); }
+.sg-desktop { width: min(calc(100vw - 48px), calc((100dvh - 144px) * 1703 / 952)); }
+.sg-mobile { width: min(calc(100vw - 32px), calc((100dvh - 144px) * 375 / 812)); }
+.sg-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #f4f0e6;
+  background: rgb(255 255 255 / 0.1);
+  touch-action: manipulation;
+}
+.sg-close:focus-visible {
+  outline: 2px solid var(--color-accent-washi-blue);
+  outline-offset: 2px;
 }
 
 /* Toggle's segmented control: the shown capture's segment is filled ink. */

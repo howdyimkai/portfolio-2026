@@ -207,7 +207,7 @@
   color: #4a4236;
 }
 
-/* The way out under a hero (Take the real quiz, Try the live demo, Visit Design Garden): a dark ink
+/* The way out under a hero (See it full size, Try the live demo, Visit Design Garden): a dark ink
    pill, not a 12px text link, so nobody misses it (Kai, 2026-11-16). 44px tall on touch, 40px with a
    fine pointer; the arrow side gets 2px less padding so the label reads centered. */
 .cs-cta {
