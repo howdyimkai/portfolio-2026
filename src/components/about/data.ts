@@ -162,7 +162,7 @@ export const BIO = [
 export const PRINCIPLES = [
   'Learning should feel like discovery, and discovery should be delightful.',
   'I design interfaces to fade, so content can shine and shimmer.',
-  'The best designs remove friction rather than add it.',
+  'The best designs remove friction rather than add to it.',
   'Solid systems should be practical and save time.',
   'Great designs can be genius and stupid simple.',
 ]
