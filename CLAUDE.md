@@ -272,6 +272,9 @@ About copy draft lives in the Positioning Brainstorm doc.
   `design-intent/resume-bookmark-exploration/NOTES.md`). Its label matches the shelf's cubby
   labels and its width follows the label, both read from the shelf's top (36px) and `--shelf-zoom`.
   Since 2026-10-27 the homepage shelf uses the same size and top as /works on desktop. It's in the tools' quiet zone (`.rb`).
+  Below 768px the ribbon is a **woven label patch** inside the paper bar (Kai, 2026-12-12, so
+  nothing juts down over the page): `patch-standin.svg`, cream with dark lettering, `.rb-patch` in
+  `resume.css`. Stand-in art; Kai picked cream over red (2026-12-12).
   `Resume.tsx` is the one copy of the résumé text (from `Resume_2026-10_Draft.md`, site header
   without email or city); the sheet renders it with `online` for the longer speaking section.
   Felt art and paper are SVG stand-ins (`public/resume-bookmark/*-standin.svg`); the PDF at
@@ -363,6 +366,13 @@ About copy draft lives in the Positioning Brainstorm doc.
   until the reveal fires (`design-intent/hint-exploration/NOTES.md`). The 4s read clock starts when the video ends; the returns use an
   even ease-in-out, since the shared strong ease-out made a 900ms fade look
   like a snap.
+  **Phones have their own set** (2026-12-12): below 768px, `PHONE_PRINCIPLES` swaps in Kai's three
+  and four line redraws from `public/principles/phone/` (720×480, shown 3:2 at up to 300px wide,
+  centered on the title), with their own alt text ("rather than add to it", "shine and shimmer").
+  All five are cut from one video, `portfolio-mobile-loop.mp4` in Kai's iCloud `Content-hub/Portfolio`:
+  art in the 816×544 band from y=272; frames delight 55–114, content 116–167, removefriction 170–217,
+  solidsystems 221–262, simple 265–302 then 0. Levelled with `255*((v-25)/217)^1.15`, each block
+  centered on its ink.
   Videos live in `public/principles/` (`.mp4` + final-frame `.webp` poster,
   which is the whole reveal under reduced motion). They're blended onto the
   sand with `mix-blend-multiply` on the **wrapper**, not the `<video>` — the

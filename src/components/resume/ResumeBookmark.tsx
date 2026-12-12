@@ -95,6 +95,8 @@ export default function ResumeBookmark() {
       >
         <span className="rb-hang">
           <img className="rb-body" src="/resume-bookmark/ribbon-body-standin.svg" alt="" draggable={false} />
+          {/* Phones swap the ribbon for this woven patch (resume.css). STANDIN art. */}
+          <img className="rb-patch" src="/resume-bookmark/patch-standin.svg" alt="" draggable={false} />
           {/* STANDIN label: Kai may letter this on the felt instead. */}
           <span className="rb-label" aria-hidden="true">résumé</span>
           <span className="rb-tail">

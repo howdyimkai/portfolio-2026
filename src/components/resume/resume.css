@@ -95,6 +95,7 @@ html[data-rb-enter='go'] .rb { animation: rb-enter 360ms both; }
   text-shadow: 0 0 2px rgba(40, 14, 10, 0.75), 0 1px 1px rgba(40, 14, 10, 0.6);
   pointer-events: none;
 }
+.rb-patch { display: none; } /* phones only, see the max-width block */
 /* The V tail pivots from its top edge; past 90° its darker back would show. */
 .rb-tail {
   display: block;
@@ -323,12 +324,35 @@ html[data-rb-enter='go'] .rb { animation: rb-enter 360ms both; }
 /* ── Phone: hangs off the paper bar, left of the hamburger; the sheet goes full screen. ── */
 
 @media (max-width: 767px) {
-  /* Short: the label sits in the paper bar and the V tail dips only a little past it (Kai, 2026-11-01). */
-  .rb-root { --rb-w: 58px; --rb-body: 58px; }
-  /* Left of the theme and sound toggles and the hamburger (44px each, 2px apart, 8px bar padding). */
-  .rb { left: auto; right: 152px; }
-  .rb::before { content: ''; position: absolute; inset: 0 -2px; }
-  .rb-label { top: 25px; font-size: 14px; }
+  /* A sewn-on label sitting inside the paper bar, so nothing juts down over the page (Kai,
+     2026-12-12, after a woven clothing label). It replaces the ribbon below 768px. */
+  .rb-root { --rb-w: 72px; }
+  /* Left of the theme and sound toggles and the hamburger (44px each, 2px apart, 8px bar padding).
+     44px tall for the thumb; the patch is 32px of it. */
+  .rb { left: auto; right: 154px; top: calc(6px + env(safe-area-inset-top, 0px)); height: 44px; display: flex; align-items: center; }
+  .rb-hang { width: 100%; rotate: -2deg; transition: scale 150ms ease-out; }
+  .rb:active .rb-hang { scale: 0.97; }
+  .rb .rb-body { display: none; }
+  .rb .rb-tail { display: none; }
+  .rb .rb-patch { display: block; width: 100%; height: auto; }
+  .rb:focus-visible .rb-hang { translate: none; }
+  .rb-label {
+    top: 0;
+    bottom: 2px; /* the folded ends hang 2px below the face */
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-primary);
+    text-shadow: none;
+  }
+  /* It's pressed on rather than dropped from above on the homepage's first load. */
+  html[data-rb-enter='wait'] .rb { translate: none; opacity: 0; }
+  @keyframes rb-enter {
+    from { opacity: 0; scale: 1.12; }
+    to { opacity: 1; scale: 1; }
+  }
+  @media (max-width: 359px) { .rb-root { --rb-w: 60px; } .rb { right: 150px; } .rb-label { font-size: 14px; letter-spacing: 0.02em; } }
   .rs-sheet { top: 0; width: 100%; border-radius: 0; }
   .rs-under { display: none; }
   .rs-scroll { padding: calc(64px + env(safe-area-inset-top, 0px)) 20px calc(48px + env(safe-area-inset-bottom, 0px)); }
@@ -348,7 +372,7 @@ html[data-rb-enter='go'] .rb { animation: rb-enter 360ms both; }
 
 /* Reduced motion: no curl, dip or travel, just a fade. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-rb-enter] .rb { translate: none; animation: none; }
+  html[data-rb-enter] .rb { translate: none; animation: none; opacity: 1; }
   .rb .rb-flip, .rb .rb-hang { transform: none !important; translate: none !important; transition: none; }
   .rs-sheet, .rs-under, .rs-sheet[data-open], .rs-under[data-open] { translate: none; }
   .rs-sheet, .rs-under { opacity: 0; transition: opacity 160ms ease-out, visibility 0s linear 160ms; }

@@ -3,7 +3,7 @@
 // The homepage sandbox ('bleed', picked 2026-10-13): ZenGarden with a layout prop. The other
 // layouts stay for the /proto/garden-full comparison; drop them once that proto goes.
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import EraseCanvas, { loadImage, type EraseHandle } from './EraseCanvas'
@@ -213,6 +213,23 @@ const PRINCIPLES = [
   { text: 'solid systems should be practical and save time', src: '/principles/solidsystems' },
   { text: 'i design interfaces to fade, so content can shimmer and shine', src: '/principles/content' },
 ]
+
+// Phones get Kai's three and four line redraws (2026-12-12), in the same order, cut from one
+// write-on video into 720x480 clips. Their wording differs a little, so each carries its own text.
+const PHONE_PRINCIPLES: typeof PRINCIPLES = [
+  { text: 'learning should feel like discovery, and discovery should be delightful', src: '/principles/phone/delight' },
+  { text: 'the best designs remove friction rather than add to it', src: '/principles/phone/removefriction' },
+  { text: 'great designs can be genius and stupid simple', src: '/principles/phone/simple' },
+  { text: 'solid systems should be practical and save time', src: '/principles/phone/solidsystems' },
+  { text: 'i design interfaces to fade, so content can shine and shimmer', src: '/principles/phone/content' },
+]
+
+const PHONE_QUERY = '(max-width: 767px)'
+function subscribePhone(onChange: () => void) {
+  const mq = window.matchMedia(PHONE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
 
 // Pixel erase (picked from /proto/eraser-reveal, 2026-10-28): on desktop the title and each
 // principle's still are drawn into canvases (EraseCanvas) and the eraser wipes only the pixels
@@ -438,6 +455,9 @@ export default function Garden({ layout }: { layout: Layout }) {
   // picked up instead of downloading with the page (perf pass, 2026-11-16).
   const [revealMedia, setRevealMedia] = useState(false)
   if (tool === 'eraser' && !revealMedia) setRevealMedia(true)
+  // null until the screen width is known, so a phone never fetches the desktop principles.
+  const isPhone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => null)
+  const principles = isPhone ? PHONE_PRINCIPLES : PRINCIPLES
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
@@ -754,8 +774,9 @@ export default function Garden({ layout }: { layout: Layout }) {
 
   // Decode each principle's still now, so its canvas paints on its first frame.
   useEffect(() => {
-    PRINCIPLES.forEach((pr) => loadImage(`${pr.src}.webp`).catch(() => {}))
-  }, [])
+    if (isPhone === null) return
+    principles.forEach((pr) => loadImage(`${pr.src}.webp`).catch(() => {}))
+  }, [isPhone, principles])
 
   // Finalize the active chunk, push it into the live list, and stamp the gesture's
   // aging clock (gesture over — every chunk it owns starts holding/fading together).
@@ -1423,33 +1444,34 @@ export default function Garden({ layout }: { layout: Layout }) {
           <div
             ref={principleElRef}
             role="img"
-            aria-label={PRINCIPLES[principleIndex].text}
+            aria-label={principles[principleIndex].text}
             aria-hidden={sequencePhase === 'idle'}
-            // Phones: 90% of the screen, up to 15% wider than the title like desktop (Kai, 2026-11-02:
-            // "delight" fills 97% of its frame and touched the edges at full width), its middle on
-            // the title's middle. The column starts at 148px and the title's top is at 184px.
-            className={`absolute aspect-[1440/540] w-[min(90vw,423px)] mt-[calc(36px+min(90vw,368px)*0.2422-min(90vw,423px)*0.1875)] md:mt-0 md:w-[calc(var(--u)*77)] garden-principle mix-blend-multiply transition-[opacity,transform,filter] motion-reduce:scale-100 motion-reduce:blur-[0px] ${
+            // Phones: the three and four line art in a 3:2 box up to 300px wide, its middle on the
+            // title's middle. The title starts 66px into the column, under the two line subline.
+            className={`absolute aspect-[3/2] w-[min(80vw,300px)] mt-[calc(66px+min(90vw,368px)*0.2422-min(80vw,300px)/3)] md:mt-0 md:aspect-[1440/540] md:w-[calc(var(--u)*77)] garden-principle mix-blend-multiply transition-[opacity,transform,filter] motion-reduce:scale-100 motion-reduce:blur-[0px] ${
               sequencePhase === 'principle-in' || sequencePhase === 'principle-hold'
                 ? 'scale-100 opacity-100 blur-[0px] duration-[380ms] ease-[cubic-bezier(0.23,1,0.32,1)]'
                 : `scale-[0.98] opacity-0 duration-[600ms] ease-[cubic-bezier(0.45,0,0.55,1)] ${principleStill ? 'blur-[3px]' : ''}`
             }`}
           >
             {/* The still is a canvas (erasable), mounted per principle while the video writes. */}
-            <EraseCanvas
-              key={principleIndex}
-              ref={principleCanvasRef}
-              stillSrc={`${PRINCIPLES[principleIndex].src}.webp`}
-              ink="dark"
-              className={principleStill ? '' : 'invisible'}
-            />
-            {PRINCIPLES.map((p, i) => (
+            {isPhone !== null && (
+              <EraseCanvas
+                key={principles[principleIndex].src}
+                ref={principleCanvasRef}
+                stillSrc={`${principles[principleIndex].src}.webp`}
+                ink="dark"
+                className={principleStill ? '' : 'invisible'}
+              />
+            )}
+            {principles.map((p, i) => (
               <video
                 key={p.src}
                 ref={(el) => {
                   principleVideoRefs.current[i] = el
                 }}
-                src={`${p.src}.mp4`}
-                poster={`${p.src}.webp`}
+                src={isPhone === null ? undefined : `${p.src}.mp4`}
+                poster={isPhone === null ? undefined : `${p.src}.webp`}
                 muted
                 playsInline
                 preload={revealMedia ? 'auto' : 'none'}
@@ -1549,12 +1571,12 @@ function ToolRail({
     <div
       role="toolbar"
       aria-label="Garden tools"
-      // Desktop: while the drop slot is open the rail moves down by half its height (53px),
+      // Desktop: while the drop slot is open the rail moves down by half its height (95px),
       // in step with it, so the tools stay put under the cursor and the slot grows below them.
       className={`flex items-center gap-1 ${
         floating
           ? `absolute bottom-[max(16px,env(safe-area-inset-bottom))] left-1/2 z-40 w-max -translate-x-1/2 rounded-[22px] border border-hairline bg-page/85 p-1.5 shadow-[0_1px_2px_rgba(58,50,38,0.06),0_8px_24px_rgba(58,50,38,0.12)] backdrop-blur-md transition-[translate] duration-200 ease-[var(--ease-out-strong)] motion-reduce:transition-none md:bottom-auto md:left-6 md:top-1/2 md:-translate-x-0 md:flex-col ${
-              onDone && tool ? 'md:translate-y-[calc(-50%+26.5px)]' : 'md:-translate-y-1/2'
+              onDone && tool ? 'md:translate-y-[calc(-50%+47.5px)]' : 'md:-translate-y-1/2'
             }`
           : 'shrink-0 justify-center md:flex-col md:justify-center'
       }`}
@@ -1566,7 +1588,7 @@ function ToolRail({
           onClick={() => onPick(t.key)}
           aria-pressed={tool === t.key}
           aria-keyshortcuts={SHORTCUT[t.key].toUpperCase()}
-          className={`press-scale flex w-[76px] flex-col items-center gap-1.5 rounded-2xl px-0.5 pb-2 pt-2.5 font-body text-[14px] uppercase md:w-[104px] text-ink-body transition-[background-color,box-shadow] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation] ${
+          className={`press-scale flex w-[76px] flex-col items-center gap-1.5 rounded-2xl max-[359px]:w-[68px] px-0.5 pb-2 pt-2.5 font-body text-[14px] uppercase md:w-[104px] text-ink-body transition-[background-color,box-shadow] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation] ${
             tool === t.key
               ? 'bg-sand-light/70 shadow-[inset_0_0_0_1px_var(--color-accent-washi-blue)]'
               : 'hover:bg-sand-light/40'
@@ -1607,9 +1629,17 @@ function ToolRail({
               aria-label="Drop the tool"
               aria-keyshortcuts="Escape"
               // Inset focus ring: the folding wrapper clips anything drawn outside the button.
-              className="press-scale flex min-h-11 w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl text-center font-body text-[14px] uppercase leading-[1.3] md:w-[104px] text-ink-muted transition-[background-color,color] duration-150 ease-out hover:bg-sand-light/40 hover:text-ink-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation]"
+              className="press-scale flex min-h-11 w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl py-1 max-[359px]:w-[68px] text-center font-body text-[14px] uppercase leading-[1.3] md:w-[104px] text-ink-muted transition-[background-color,color] duration-150 ease-out hover:bg-sand-light/40 hover:text-ink-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-primary [touch-action:manipulation]"
             >
-              drop tool
+              {/* Central Icons' IconCrossMedium (round outlined, radius 2, stroke 1.5). */}
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M6.25 6.25L17.75 17.75M17.75 6.25L6.25 17.75" />
+              </svg>
+              {/* Two lines in the phone rail, one in the wider desktop column. */}
+              <span>
+                drop <br className="md:hidden" />
+                tool
+              </span>
               <kbd className="hidden rounded border border-hairline px-1 font-body text-[14px] leading-[18px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:block">
                 esc
               </kbd>
