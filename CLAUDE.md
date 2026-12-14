@@ -424,6 +424,10 @@ Change the `.ts` first; if the two disagree, the `.ts` wins.
   cards' blue paint (`cover-paint.webp`) instead of beige, with muted text darkened to #4A4236 for
   contrast. Chapter panels stay beige. Brand System and Video System heroes have no tag panel.
   Its outside link is a dark ink pill (`.cs-cta`, `VisualLink cta`), 40px tall with a mouse, 44 on touch.
+- **Cal quiz hero (2026-12-12):** the live quiz is no longer public, so don't link to it. "See it full
+  size" grows the tap-through demo to fill the window (`StepGrow`, decision record
+  `design-intent/quiz-view-exploration/NOTES.md`). Its sharp desktop screens are the `-large` webps in
+  `public/works/cal/hero/`; re-export both sizes if a screen changes.
 - **Phone images (2026-11-15, ApolloEd):** a `src` visual or a `pair` item can carry `mobile`
   (`MobileImage` in `types.ts`): a phone version that swaps in under 640px (src) or 1024px (pair item),
   since desktop captures shrink to about a quarter on a phone. `device: true` marks a phone screen with
