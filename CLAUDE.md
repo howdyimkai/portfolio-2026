@@ -219,6 +219,9 @@ About copy draft lives in the Positioning Brainstorm doc.
   it; the per-cubby `--right`/`--hit`/`--lx` values in `shelf-nav.css` are solved from
   `TOYS`, so moving a toy means redoing them. The swept broom is a stand-in (the chip's
   glyph, straw); it wants felt art (`design-intent/broom-sweep-exploration/NOTES.md`).
+  Since 2026-12-13 `BroomNotes` explains the broom, right of its chip: Kai's handwritten "let's tidy
+  up this nav" on hover or keyboard focus, then the "remove friction" principle on a paper slip after
+  each sweep. Below 1100px both sit under the shelf's right end. Touch devices get only the slip.
   Taller than the old bar, so `Hero.tsx` shrinks the garden on short desktop screens to
   keep the tool cards at the fold. "field notes" (the pencil) is `external` in `TOYS` and opens
   Kai's Substack in a new tab from the shelf, the swept text row and `PhoneMenu` (2026-11-02). The "howdy im Kai" wordmark links home on every shelf page

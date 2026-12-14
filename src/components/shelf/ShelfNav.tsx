@@ -14,6 +14,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { enter, leave, tap, type Rig, type Tic } from './shelfMotion'
 import './shelf-nav.css'
+import BroomNotes from './BroomNotes'
 import { play } from '@/lib/sfx'
 
 type Toy = { label: string; href: string; src: string; w: number; h: number; x0: number; x1: number; floor: number; width: number; tic: Tic; external?: boolean }
@@ -233,6 +234,7 @@ export default function ShelfNav({ activeHref, onSelect }: { activeHref?: string
         <button ref={broomRef} type="button" className="shelf-broom" aria-pressed={tidy} aria-label="Tidy up navigation" onClick={toggle}>
           <Broom />
         </button>
+        <BroomNotes tidy={tidy} />
 
         <div className="shelf-box">
           <Image src="/nav/shelf/shelf.webp" alt="" width={788} height={208} className="shelf-wood" draggable={false} priority unoptimized />

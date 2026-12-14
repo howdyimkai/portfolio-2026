@@ -60,17 +60,20 @@
 }
 
 /* Nav ink, read by AppShell and SandboxHome (their rules are !important utilities, so they take
-   variables). The pages ink the wordmark and chips black over light paper; on dark they turn cream.
+   variables). The pages ink the wordmark and chips black over light paper; on dark the chips turn cream
+   and the wordmark solid white (Kai, 2026-12-13).
    STANDIN until Kai approves the invert on the drawn wordmark. */
 :root, :root .theme-light {
   --nav-art-filter: brightness(0);
   --nav-chip-ink: rgb(0 0 0 / 0.85);
 }
 :root[data-theme='dark'] {
-  --nav-art-filter: brightness(0) invert(0.93);
+  --nav-art-filter: brightness(0) invert(1);
   --nav-chip-ink: var(--color-ink-primary);
 }
-:root[data-theme='dark'] :is(.pm-bar .pm-mark img, .pm-mark-img) { filter: brightness(0) invert(0.93); }
+:root[data-theme='dark'] :is(.pm-bar .pm-mark img, .pm-mark-img) { filter: var(--nav-art-filter); opacity: 1; }
+/* Over AppShell's and SandboxHome's 85%. */
+:root[data-theme='dark'] .shelf-wordmark { opacity: 1; }
 
 /* Kai's black handwriting on a dark ground turns cream. STANDIN until Kai approves the invert. */
 :root[data-theme='dark'] .ink-art { filter: invert(0.93); }

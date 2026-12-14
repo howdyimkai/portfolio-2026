@@ -137,6 +137,58 @@
 /* Tidied: the sparkles go out — they come back when the mess does. */
 [data-tidy] .shelf-spark { opacity: 0; scale: 0.4; }
 
+/* ---- Broom notes (BroomNotes.tsx): the hover note and the swept slip share one spot ---- */
+.shelf-note,
+.shelf-slip {
+  position: absolute;
+  left: calc(394px + 6px);
+  top: 36px;
+  width: calc(200px / var(--zoom)); /* 200px on screen at any zoom */
+  max-width: none;
+  pointer-events: none;
+}
+/* Writes on left to right while the broom is hovered or keyboard focused. */
+.shelf-note {
+  height: auto;
+  translate: 0 -40%; /* the arrow, not the box's middle, lines up with the chip */
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 120ms ease-out, clip-path 0ms 120ms;
+}
+.shelf-broom:focus-visible ~ .shelf-note {
+  opacity: 1;
+  clip-path: inset(0);
+  transition: opacity 0ms, clip-path 450ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shelf-broom:hover ~ .shelf-note {
+    opacity: 1;
+    clip-path: inset(0);
+    transition: opacity 0ms, clip-path 450ms cubic-bezier(0.45, 0, 0.55, 1);
+  }
+}
+/* "let's tidy up" is done once it's tidy; the slip takes its place. */
+[data-tidy] .shelf-note { visibility: hidden; }
+.shelf-slip {
+  aspect-ratio: 8 / 3;
+  overflow: hidden;
+  translate: 0 -50%;
+  rotate: -2deg;
+  border: 1px solid var(--color-hairline);
+  border-radius: calc(10px / var(--zoom));
+  background: #fff; /* the principle is dark ink on white, in both themes */
+  box-shadow: 0 1px 1.5px rgba(58, 50, 38, 0.06), 0 5px 14px rgba(58, 50, 38, 0.12);
+  opacity: 0;
+  transition: opacity 300ms ease-in-out;
+}
+.shelf-slip[data-on] { opacity: 1; }
+.shelf-slip :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* No room beside the chip on narrower screens: both drop under the shelf's right end. */
+@media (max-width: 1099px) {
+  .shelf-note,
+  .shelf-slip { left: auto; right: 0; top: 164px; translate: none; }
+}
+
 /* ---- Cubbies ---- */
 .shelf-cubby {
   position: absolute;

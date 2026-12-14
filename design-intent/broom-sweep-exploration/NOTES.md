@@ -75,3 +75,19 @@ hit, fade and the collapse (440ms) scaled with it. Not promoted yet.
 Broom pass is live in `ShelfNav` + `shelf-nav.css` (Sweep section). The prototype route, the
 `sweep` prop, the Chalk eraser variant and its stand-in mask are deleted. Still open: felt broom
 art, an iPhone performance check, and the mid-pass untidy snap.
+
+## Broom notes (2026-12-13)
+
+Feedback: the broom button wasn't clear. Kai also wanted a whimsical moment showing that Kai
+simplifies designs to cut friction. Prototyped at `/proto/broom-hint` (since deleted).
+
+**Picked:** Kai's handwritten "let's tidy up this nav" (`tidy-note.png`) on hover, arrow mirrored
+to point at the broom, then the "remove friction" principle on a paper slip after a sweep, in the
+same spot.
+
+**Rejected:** an always visible "tidy up" label; a typed hover tag; a dry run where the broom peeks
+in and the toys lean; the slip centered under the swept text row (Kai: awkward); the arrow as drawn
+(pointed away from the broom).
+
+**Open:** touch devices never see the hover note (idea: write it on once after the eraser hint). A
+redrawn arrow would replace the mirrored one. Not checked in Safari or on an iPad.
