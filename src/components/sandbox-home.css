@@ -57,3 +57,11 @@ html[data-hero-enter='go'] .hero-enter { animation: hero-enter 400ms cubic-bezie
 @media (prefers-reduced-motion: reduce) {
   html[data-hero-enter] .hero-enter { opacity: 1; animation: none; }
 }
+
+/* Raked rest state (2026-12-17): each stone sits in the sand with a soft contact shadow under it, its
+   strength from the saved pattern (--rest-shadow, src/lib/rest-pattern.json). Dark: dark.css. */
+.bleed-shelf [data-stone] img {
+  filter: drop-shadow(4px 6px 5px rgb(60 38 16 / calc(0.42 * var(--rest-shadow, 0))))
+    drop-shadow(1px 2px 1.5px rgb(60 38 16 / calc(0.4 * var(--rest-shadow, 0))));
+}
+.rest-nogrid .garden-plot .grid-paper { display: none; }
