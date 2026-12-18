@@ -326,6 +326,14 @@ About copy draft lives in the Positioning Brainstorm doc.
   plot geometry, and since every chunk fades out within 13s regardless,
   this is never a jarring loss.
 
+  **Raked rest state (2026-12-17):** the sand is never blank. Rings of grooves sit around each stone
+  (`[data-stone]`), drawn under the live grooves from Kai's saved keeper `src/lib/rest-pattern.json`
+  (`renderRest` in `src/lib/restPattern.ts`, seeded, a pure function of the config). The rake carves
+  through them and they heal back in as the groove fades; the eraser restores them at once. Each stone
+  has a soft contact shadow (`--rest-shadow`). Tune on `/proto/raked-rest` (Save rewrites the keeper);
+  field line modes exist there but Kai kept rings only. Groove anatomy lives in `src/lib/grooves.ts`.
+  Notes: `design-intent/raked-rest-exploration/NOTES.md`.
+
   **Pulled, not pushed (2026-07-13):** the rake/eraser head is a towed
   point, not the raw pointer. It trails `RAKE_FOLLOW_DIST` (24px) behind
   the pointer along the head→pointer line — caster/tractrix follow, the

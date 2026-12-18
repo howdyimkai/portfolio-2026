@@ -8,6 +8,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import EraseCanvas, { loadImage, type EraseHandle } from './EraseCanvas'
 import { play, playBlossom, sandVoice, type SandVoice } from '@/lib/sfx'
+import { measureScene, renderRest, type RestConfig } from '@/lib/restPattern'
+import { GROOVES, GROOVE_OFFSET, LIGHT_WIDTH, RAKE_SCALE, TINES, TINE_PITCH, VALLEY_SOFTNESS, VALLEY_WIDTH } from '@/lib/grooves'
 
 type Tool = 'rake' | 'eraser' | 'blossom'
 
@@ -34,44 +36,6 @@ type Stroke = {
 type Blossom = { id: number; x: number; y: number; rotation: number; scale: number }
 type Rect = { left: number; top: number; width: number; height: number }
 
-// Groove anatomy: a soft valley down each tine's center plus a faint light lip offset
-// 1px toward the top-left. The valley is a faint wide halo under a darker core, so it
-// reads as a shallow dip pressed into the sand rather than the old crisp dark pinstripe
-// (Kai picked it from /proto/groove, 2026-10-24, after studying
-// design-intent/zenvideorake-example.mp4; notes in design-intent/groove-exploration/).
-// Still well short of the heavy trench+ridge stack reverted on 2026-07-13.
-//
-// TINES/TINE_PITCH/CARVE_WIDTH stay from that carve-over iteration: the mark must look
-// like it was made by the ~40px 4-prong cursor asset (design-intent/Teethrake4prongs-2x.png,
-// 198x348 @2x). That asset has 4 prongs; at the cursor's 40x40 object-contain box
-// (scale ≈ 40/348 ≈ 0.115) the outer prong centers land ≈13.4px apart, hence 4 tines at
-// a 4.4px pitch (3 * 4.4 ≈ 13.2px outer span). Values are fixed CSS px at every
-// breakpoint because the cursor is too. Rake and eraser were scaled up 20% (Kai,
-// 2026-10-24): the cursor box is 48px for them (blossom stays 40px), so the pitch and
-// erase radius carry the same 1.2x.
-const TINES = 4
-const RAKE_SCALE = 1.2
-const TINE_PITCH = 4.4 * RAKE_SCALE // outer tine centers ≈ 3 * 5.28 ≈ 15.8px apart, matching the 48px asset
-const GROOVE_OFFSET = 1 // the light lip shifts -x/-y off the tine center
-// Valley: core width, peak darkness and halo spread (px either side of the core). The
-// halo and core overlap to about VALLEY_DEPTH at the center. Two plain strokes, not a
-// canvas blur filter: blur redrawn for every live chunk every frame made the rake lag.
-const VALLEY_WIDTH = 1.6
-const VALLEY_DEPTH = 0.24
-const VALLEY_SOFTNESS = 0.8
-// Groove colors per theme. A canvas can't read CSS variables, and every chunk is redrawn each frame,
-// so reading the theme at draw time also recolors live grooves the moment it changes. On the umber
-// sand the brown valley vanishes, so it goes near black and the ridge light softens (2026-11-28).
-const groove = (valley: string, light: string) => ({
-  halo: `rgba(${valley},${VALLEY_DEPTH * 0.45})`,
-  core: `rgba(${valley},${VALLEY_DEPTH * 0.6})`,
-  light,
-})
-const GROOVES = {
-  light: groove('70,55,38', 'rgba(255,248,232,0.21)'),
-  dark: { ...groove('0,0,0', 'rgba(255,248,232,0.12)'), halo: `rgba(0,0,0,${VALLEY_DEPTH * 0.9})`, core: `rgba(0,0,0,${VALLEY_DEPTH * 1.3})` },
-}
-const LIGHT_WIDTH = 1.2
 // The rake head flattens a band slightly wider than the tine span as it carves,
 // erasing whatever pattern it crosses (the carve-over moment in the study video).
 const CARVE_WIDTH = (TINES - 1) * TINE_PITCH + 4
@@ -417,11 +381,14 @@ function finalizeStroke(stroke: Stroke) {
 // strength regardless of alpha — every chunk only ever draws over strictly older chunks
 // (strokesRef is chronological), so a fading chunk carving at full strength can never
 // wipe something newer.
-function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, alpha: number) {
+// carveAlpha: with a raked rest pattern under the grooves, the carve fades with
+// the chunk, so the pattern heals back in as the groove goes instead of popping back at the end.
+function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, alpha: number, carveAlpha = 1) {
   ctx.save()
   ctx.lineJoin = 'round'
 
   ctx.lineCap = 'butt'
+  ctx.globalAlpha = carveAlpha
   ctx.globalCompositeOperation = 'destination-out'
   ctx.strokeStyle = '#000'
   ctx.lineWidth = CARVE_WIDTH
@@ -449,7 +416,13 @@ function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, alpha: number
 
 export type Layout = 'home' | 'bleed' | 'tray' | 'expand'
 
-export default function Garden({ layout }: { layout: Layout }) {
+// rest: the raked rest state (rings around the stones, design-intent/raked-rest-exploration/NOTES.md),
+// rendered into an offscreen canvas on resize and theme change, and drawn under the grooves every
+// frame so the rake carves through it and it heals back as the groove fades.
+export default function Garden({ layout, rest }: { layout: Layout; rest?: RestConfig }) {
+  const restRef = useRef(rest)
+  restRef.current = rest
+  const restCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const [tool, setTool] = useState<Tool | null>(null)
   // The principle videos (~190KB) only play after an erase, so they wait until the eraser is first
   // picked up instead of downloading with the page (perf pass, 2026-11-16).
@@ -844,6 +817,37 @@ export default function Garden({ layout }: { layout: Layout }) {
     blossomImgRef.current = img
   }, [])
 
+  // Measured from the stones' boxes and the title block (both laid out before any image loads).
+  const drawRest = useCallback(() => {
+    const wrap = wrapRef.current
+    const config = restRef.current
+    if (!wrap || !config) {
+      restCanvasRef.current = null
+      return
+    }
+    const scene = measureScene(wrap)
+    if (!scene.width) return
+    const canvas = (restCanvasRef.current ??= document.createElement('canvas'))
+    const dpr = window.devicePixelRatio || 1
+    canvas.width = Math.round(scene.width * dpr)
+    canvas.height = Math.round(scene.height * dpr)
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    renderRest(ctx, scene, config, document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+  }, [])
+
+  useEffect(drawRest, [rest, drawRest])
+
+  // The pattern's colors follow the theme, and the title block can move once the sub line's font loads.
+  useEffect(() => {
+    if (!rest) return
+    const mo = new MutationObserver(drawRest)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    document.fonts?.ready.then(drawRest)
+    return () => mo.disconnect()
+  }, [rest, drawRest])
+
   const resizeRef = useRef<() => void>(() => {})
   const resize = useCallback(() => {
     const wrap = wrapRef.current
@@ -911,7 +915,8 @@ export default function Garden({ layout }: { layout: Layout }) {
     } else {
       titleRectRef.current = { left: 0, top: 0, width: 0, height: 0 }
     }
-  }, [resetTitleErase, layout])
+    drawRest()
+  }, [resetTitleErase, layout, drawRest])
 
   useEffect(() => {
     resizeRef.current = resize
@@ -931,6 +936,8 @@ export default function Garden({ layout }: { layout: Layout }) {
       if (canvas && ctx) {
         const { width, height } = rectRef.current
         ctx.clearRect(0, 0, width, height)
+        const rest = restCanvasRef.current
+        if (rest) ctx.drawImage(rest, 0, 0, width, height)
 
         const now = Date.now()
         // A gesture's chunks never age while it's still active (gesture.active stays
@@ -948,7 +955,7 @@ export default function Garden({ layout }: { layout: Layout }) {
           const age = g.active ? 0 : now - g.born
           const alpha = age < HOLD_MS ? 1 : Math.max(0, 1 - (age - HOLD_MS) / FADE_MS)
           if (alpha <= 0) return
-          drawStroke(ctx, chunk, alpha)
+          drawStroke(ctx, chunk, alpha, rest ? alpha : 1)
         })
         const active = activeStrokeRef.current
         if (active) drawStroke(ctx, active, 1)
@@ -1487,17 +1494,18 @@ export default function Garden({ layout }: { layout: Layout }) {
           </div>
         </div>
 
-        <div className={`pointer-events-none absolute z-10 ${D.moss}`} style={{ aspectRatio: 268 / 248 }}>
+        {/* data-stone: where the raked rest rings go (restPattern.ts measureScene). */}
+        <div data-stone="moss" className={`pointer-events-none absolute z-10 ${D.moss}`} style={{ aspectRatio: 268 / 248 }}>
           <Image src="/garden/mossy-island-rock.webp" alt="" fill draggable={false} sizes="210px" className="object-contain" />
         </div>
 
         {ROCKS.map((r, i) => (
-          <div key={i} className={`rock pointer-events-none absolute z-10 ${D.rocks[i]}`} style={{ aspectRatio: r.ratio }}>
+          <div key={i} data-stone="rock" className={`rock pointer-events-none absolute z-10 ${D.rocks[i]}`} style={{ aspectRatio: r.ratio }}>
             <Image src={r.src} alt="" fill draggable={false} sizes="180px" className="object-contain" />
           </div>
         ))}
 
-        <div className={`pointer-events-none absolute z-20 ${D.bonsai}`} style={{ aspectRatio: 674 / 522 }}>
+        <div data-stone="bonsai" className={`pointer-events-none absolute z-20 ${D.bonsai}`} style={{ aspectRatio: 674 / 522 }}>
           <Image src="/garden/bonsai.webp" alt="" fill draggable={false} sizes="440px" className="object-contain" />
         </div>
 

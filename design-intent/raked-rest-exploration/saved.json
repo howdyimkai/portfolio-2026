@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 1,
+    "mode": "rings",
+    "angle": 0,
+    "depth": 0.55,
+    "lip": 0.95,
+    "wave": 1,
+    "wavelength": 520,
+    "drift": 0.15,
+    "hand": 0.65,
+    "stoneRings": 7,
+    "ringGap": 1.7,
+    "stonePad": 11,
+    "squash": 0.76,
+    "titleRings": 0,
+    "titlePadX": 0,
+    "titlePadY": 0,
+    "titleSquare": 6.25,
+    "flow": 0.6,
+    "cell": 140,
+    "shadow": 0.55,
+    "grid": true,
+    "savedAt": "2026-12-17T22:11:48.449Z"
+  }
+]
