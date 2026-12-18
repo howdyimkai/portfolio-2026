@@ -52,28 +52,28 @@ function ShelfItem({
         {o.hover === 'swing' ? (
           <span className="about-book">
             <span className="about-pages" aria-hidden="true">
-              <Image src="/about/book-page.webp" alt="" width={255} height={283} draggable={false} />
+              <Image src="/about/book-page.webp" alt="" width={255} height={283} draggable={false} loading="eager" />
               <span>currently reading →</span>
             </span>
             <span className="about-cover">
-              <Image src={o.src} alt="" width={o.w} height={o.h} draggable={false} />
+              <Image src={o.src} alt="" width={o.w} height={o.h} draggable={false} loading="eager" />
             </span>
           </span>
         ) : o.open ? (
           <>
-            <Image className="about-closed" src={o.src} alt="" width={o.w} height={o.h} draggable={false} />
+            <Image className="about-closed" src={o.src} alt="" width={o.w} height={o.h} draggable={false} loading="eager" />
             <Image
               className="about-open"
               src={o.open.src}
               alt=""
               width={o.open.w}
               height={o.open.h}
-              draggable={false}
+              draggable={false} loading="eager"
               style={{ left: `${o.open.box[0]}%`, top: `${o.open.box[1]}%`, width: `${o.open.box[2]}%`, height: `${o.open.box[3]}%` }}
             />
           </>
         ) : (
-          <Image src={o.src} alt="" width={o.w} height={o.h} draggable={false} />
+          <Image src={o.src} alt="" width={o.w} height={o.h} draggable={false} loading="eager" />
         )}
         {o.bloom && (
           <Image
@@ -82,7 +82,7 @@ function ShelfItem({
             alt=""
             width={o.bloom.w}
             height={o.bloom.h}
-            draggable={false}
+            draggable={false} loading="eager"
             style={{ left: `${o.bloom.box[0]}%`, top: `${o.bloom.box[1]}%`, width: `${o.bloom.box[2]}%`, height: `${o.bloom.box[3]}%` }}
           />
         )}
@@ -122,7 +122,7 @@ export default function AboutShelf({
               <ShelfItem key={o.id} o={o} active={activeCard === o.card} onPick={onPick} />
             ))}
           </div>
-          <Image className="about-plank" src="/about/plank.webp" alt="" width={1333} height={66} draggable={false} />
+          <Image className="about-plank" src="/about/plank.webp" alt="" width={1333} height={66} draggable={false} loading="eager" />
           {after?.(s)}
         </div>
       ))}

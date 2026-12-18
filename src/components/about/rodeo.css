@@ -8,7 +8,7 @@
   --dash-on: 11px;
   --dash-gap: 12px;
   --card-rise: 11px;
-  --card-fade: 700ms;
+  --card-fade: 600ms;
   --card-tilt: 2deg;
   --trail-x: 2px;
   position: relative;
@@ -78,7 +78,6 @@
   top: 0;
   left: 0;
 }
-.rodeo-card:not([data-shown]) { cursor: pointer; }
 
 .rodeo-print {
   --tilt-dir: -1;
@@ -96,7 +95,7 @@
 .rodeo-card[data-side='right'] .rodeo-print { --tilt-dir: 1; rotate: 1.4deg; }
 .rodeo-card[data-era='learning'] .rodeo-print { rotate: -0.6deg; }
 
-/* Until the hat reaches it, a card waits as a dashed outline with its label on. */
+/* Before the sheet's photos fade in (once, together, as it opens) a card is a dashed outline with its label on. */
 .rodeo-card:not([data-shown]) .rodeo-print {
   background-color: transparent;
   box-shadow: none;
@@ -132,7 +131,7 @@
 .rodeo-pair-back { top: 0; left: 0; width: 76%; rotate: -1.5deg; }
 .rodeo-pair-front { right: 0; bottom: 0; width: 44%; rotate: 3deg; }
 
-/* The reveal is a reward, so it takes its time: a gentle ease out over 700ms, the photo settling up
+/* All the photos fade in together as the sheet opens: a gentle ease out over 600ms, each settling up
    from 0.97, the line following 90ms later. */
 .rodeo-photo > :not(.rodeo-tag),
 .rodeo-line {
@@ -257,7 +256,6 @@
   width: 76px;
   margin-left: var(--trail-x);
   border-radius: 12px;
-  cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -269,10 +267,6 @@
   filter: drop-shadow(0 4px 5px rgba(58, 40, 20, 0.22));
   transition: scale 160ms var(--ease-out-strong);
 }
-/* A bigger grab area than the felt. */
-.rodeo-hat::before { content: ''; position: absolute; inset: -14px -10px; }
-.rodeo-hat[data-dragging] { cursor: grabbing; }
-.rodeo-hat[data-dragging] img { scale: 1.08; filter: drop-shadow(0 9px 8px rgba(58, 40, 20, 0.24)); }
 .rodeo-hat:focus-visible { outline: 2px solid var(--color-ink-primary); outline-offset: 4px; }
 
 /* Until it's first moved, the hat nudges down the rope now and then. */

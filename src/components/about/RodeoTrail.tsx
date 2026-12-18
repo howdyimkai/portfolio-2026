@@ -4,7 +4,7 @@
 // /proto/career-rodeo 2026-10-30; design-intent/career-rodeo-exploration/NOTES.md). It sits in a
 // sheet over /about (CareerRodeo.tsx). The rope, pins and chalk era labels show from the start; each
 // photo and line appear when the hat reaches its pin. The sheet never scrolls by itself: the hat holds
-// a line about 40% down and the rope reels up past it, whether you drag the hat, scroll or swipe, so
+// a line about 40% down and the rope reels up past it, whether you scroll or swipe, so
 // the two never fight. Tapping a pin or a waiting card sends the hat there.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import SayHowdy from '@/components/resume/SayHowdy'
@@ -103,13 +103,13 @@ function Art({ era }: { era: Era }) {
   if (a.kind === 'pair') {
     return (
       <div className="rodeo-pair">
-        <img className="rodeo-pair-back" src={a.back.src} alt={a.back.alt} width={a.back.w} height={a.back.h} draggable={false} />
-        <img className="rodeo-pair-front" src={a.front.src} alt={a.front.alt} width={a.front.w} height={a.front.h} draggable={false} />
+        <img className="rodeo-pair-back" src={a.back.src} alt={a.back.alt} width={a.back.w} height={a.back.h} draggable={false} fetchPriority="low" />
+        <img className="rodeo-pair-front" src={a.front.src} alt={a.front.alt} width={a.front.w} height={a.front.h} draggable={false} fetchPriority="low" />
       </div>
     )
   }
   if (a.kind === 'video') return <Loop art={a} />
-  return <img className="rodeo-img" src={a.src} alt={a.alt} width={a.w} height={a.h} draggable={false} />
+  return <img className="rodeo-img" src={a.src} alt={a.alt} width={a.w} height={a.h} draggable={false} fetchPriority="low" />
 }
 
 // The Story card's 6s loop: muted, no controls, plays only while on screen. Reduced motion gets the still.
@@ -130,7 +130,7 @@ function Loop({ art }: { art: Extract<Era['art'], { kind: 'video' }> }) {
     io.observe(v)
     return () => io.disconnect()
   }, [still])
-  if (still) return <img className="rodeo-img" src={art.poster} alt={art.alt} width={art.w} height={art.h} draggable={false} />
+  if (still) return <img className="rodeo-img" src={art.poster} alt={art.alt} width={art.w} height={art.h} draggable={false} fetchPriority="low" />
   return (
     <video ref={ref} className="rodeo-img" poster={art.poster} width={art.w} height={art.h} muted loop playsInline disableRemotePlayback preload="metadata" aria-label={art.alt}>
       <source src={art.webm} type="video/webm" />
@@ -147,6 +147,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
   const mask = useRef<SVGPathElement>(null)
   const rope = useRef<SVGPathElement>(null)
   const hat = useRef<HTMLDivElement>(null)
+  const revealed = useRef(false)
   const hatAt = useRef(0) // the hat's place along the rope, 0 to 1, kept across re-plans
   const [layout, setLayout] = useState<Layout | null>(null)
   const [armed, setArmed] = useState(false)
@@ -206,7 +207,14 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
       return best
     })
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-    cards.current.forEach((c) => c?.removeAttribute('data-shown'))
+    // Every photo fades in together when the sheet opens, once (a resize re-plans without replaying it).
+    let reveal = 0
+    if (!revealed.current) {
+      reveal = window.setTimeout(() => {
+        revealed.current = true
+        cards.current.forEach((c) => c?.setAttribute('data-shown', ''))
+      }, 150)
+    }
     mask.current?.setAttribute('stroke-dasharray', `${total} ${total + 10}`)
 
     // The camera eases the sheet toward keeping the hat on the line. Only ever moved from here.
@@ -236,10 +244,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
       mask.current?.setAttribute('stroke-dashoffset', String(total - cur))
       let reached = -1
       stops.forEach((s, i) => {
-        if (cur >= s - 2) {
-          cards.current[i]?.setAttribute('data-shown', '')
-          reached = i
-        }
+        if (cur >= s - 2) reached = i
       })
       const done = cur >= total - 2
       el.toggleAttribute('data-done', done)
@@ -277,59 +282,8 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
       if (t && el.contains(t)) send(stops[Number(t.dataset.stop)])
     }
 
-    // Dragging the hat. The pointer is tracked in rope coordinates (screen movement added up), so the
-    // camera moving the rope can't feed back into where the hat goes. Each frame the hat moves to the
-    // rope point nearest that pointer, searching only a short way either side of where it is, so it
-    // can't jump across a bend to another stretch.
-    const local = (cx: number, cy: number) => {
-      const r = el.getBoundingClientRect()
-      return { x: cx - r.left, y: cy - r.top }
-    }
-    let pointer: { x: number; y: number } | null = null
-    let virt = { x: 0, y: 0 }
-    let raf = 0
-    const tick = () => {
-      raf = 0
-      if (!pointer) return
-      let best = cur
-      let bd = Infinity
-      for (const p of samples) {
-        if (Math.abs(p.s - cur) > 220) continue
-        const d = (p.x - virt.x) ** 2 + (p.y - virt.y) ** 2
-        if (d < bd) {
-          bd = d
-          best = p.s
-        }
-      }
-      place(best)
-      raf = requestAnimationFrame(tick)
-    }
-    const down = (e: PointerEvent) => {
-      if (e.button !== 0) return
-      e.preventDefault()
-      e.stopPropagation()
-      stopMotion()
-      try {
-        h.setPointerCapture(e.pointerId)
-      } catch {}
-      el.setAttribute('data-moved', '')
-      h.setAttribute('data-dragging', '')
-      pointer = { x: e.clientX, y: e.clientY }
-      virt = local(e.clientX, e.clientY)
-      if (!raf) raf = requestAnimationFrame(tick)
-    }
-    const up = () => {
-      pointer = null
-      h.removeAttribute('data-dragging')
-    }
-    const move = (e: PointerEvent) => {
-      if (!pointer) return
-      if (e.pointerType === 'mouse' && e.buttons === 0) return up() // released somewhere we didn't hear
-      virt = { x: virt.x + e.clientX - pointer.x, y: virt.y + e.clientY - pointer.y }
-      pointer = { x: e.clientX, y: e.clientY }
-    }
-
-    // The wheel and a swipe anywhere on the sheet move the hat along the rope.
+    // Scrolling is how the hat rides the rope: the wheel, or a swipe anywhere on the sheet. (Dragging
+    // the hat itself came out 2026-12-17: clunky.)
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
       stopMotion()
@@ -339,7 +293,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
     }
     let swipe: { y: number; v: number; id: number } | null = null
     const swipeDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' || h.contains(e.target as Node)) return
+      if (e.pointerType === 'mouse') return
       stopMotion()
       swipe = { y: e.clientY, v: 0, id: e.pointerId }
     }
@@ -384,10 +338,6 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
       place(to)
     }
 
-    h.addEventListener('pointerdown', down)
-    h.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up)
-    window.addEventListener('pointercancel', up)
     h.addEventListener('keydown', key)
     el.addEventListener('click', onClick)
     sc.addEventListener('wheel', wheel, { passive: false })
@@ -396,13 +346,9 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
     sc.addEventListener('pointerup', swipeUp)
     sc.addEventListener('pointercancel', swipeUp)
     return () => {
-      cancelAnimationFrame(raf)
       cancelAnimationFrame(cam)
+      clearTimeout(reveal)
       stopMotion()
-      h.removeEventListener('pointerdown', down)
-      h.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerup', up)
-      window.removeEventListener('pointercancel', up)
       h.removeEventListener('keydown', key)
       el.removeEventListener('click', onClick)
       sc.removeEventListener('wheel', wheel)
@@ -484,7 +430,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
                   <div className="rodeo-photo">
                     <Art era={e} />
                     <h3 className="rodeo-tag">
-                      <img src={e.label.src} alt={e.name} width={e.label.w} height={e.label.h} draggable={false} />
+                      <img src={e.label.src} alt={e.name} width={e.label.w} height={e.label.h} draggable={false} fetchPriority="low" />
                     </h3>
                   </div>
                   <figcaption className="rodeo-line">{e.line}</figcaption>
@@ -515,7 +461,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
               className="rodeo-hat"
               role="slider"
               tabIndex={0}
-              aria-label="Hat on the rope. Drag it down to visit each era"
+              aria-label="Hat on the rope. Scroll, or use the arrow keys, to visit each era"
               aria-orientation="vertical"
               aria-valuemin={0}
               aria-valuemax={100}
@@ -528,7 +474,7 @@ export default function RodeoTrail({ scroller }: { scroller: React.RefObject<HTM
               style={column ? { left: layout.head.x + 2, top: layout.start.y - 56 } : { left: layout.start.x + 46, top: layout.start.y - 6 }}
               aria-hidden="true"
             >
-              drag the hat or scroll to ride the rope
+              scroll to ride the rope
               <svg viewBox="0 0 16 24" aria-hidden="true">
                 <path d="M8 2v18M2 14l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
