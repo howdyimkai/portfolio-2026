@@ -137,3 +137,9 @@
 :root[data-theme='dark'] .wk-cover { background-color: rgb(255 255 255 / 0.08); }
 :root[data-theme='dark'] a.wk-card:hover .wk-cover { background-color: rgb(255 255 255 / 0.11); }
 :root[data-theme='dark'] .wk-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09); }
+
+/* The swept nav row's hover was the wordmark's maroon, 1.2:1 on the dark page. The washi blue is the
+   nav's hover accent (7.9:1). */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='dark'] .shelf-text a:hover { color: var(--color-accent-washi-blue); }
+}

@@ -1363,9 +1363,9 @@ export default function Garden({ layout, rest }: { layout: Layout; rest?: RestCo
         {mode === 'tray' && (
           <div className={`pointer-events-none absolute left-1/2 z-10 aspect-[900/436] w-[90%] max-w-[368px] -translate-x-1/2 md:hidden ${D.mobileTitle}`}>
             <TitleArt boiling={titleBoiling} />
-            <p className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap font-body text-[18px] font-bold text-ink-primary">
+            <p className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap font-body text-[20px] font-normal text-ink-primary">
               {TITLE_SUBLINE_PHONE}
-              <span className="block text-center text-[15px] font-medium">{TITLE_LOCATION_PHONE}</span>
+              <span className="block text-center text-[16px] font-normal">{TITLE_LOCATION_PHONE}</span>
             </p>
           </div>
         )}
@@ -1383,10 +1383,10 @@ export default function Garden({ layout, rest }: { layout: Layout; rest?: RestCo
             {/* Above the title in mono bold, 20% up from 13px (Kai, 2026-10-29), a step up to 18px
                 on 2026-11-16 for legibility on the sand. Below 1280 the location goes on a second, lighter
                 line: one long line is wider than a phone, and from 768 to 1279 the moss covers its start. */}
-            <p className="mb-3 text-center font-body text-[18px] font-bold text-ink-primary">
+            <p className="mb-3 text-center font-body text-[22px] font-normal text-ink-primary">
               <span className="xl:hidden">
                 {TITLE_SUBLINE_PHONE}
-                <span className="block text-[15px] font-medium">{TITLE_LOCATION_PHONE}</span>
+                <span className="block text-[16px] font-normal">{TITLE_LOCATION_PHONE}</span>
               </span>
               <span className="max-xl:hidden">{TITLE_SUBLINE}</span>
             </p>
